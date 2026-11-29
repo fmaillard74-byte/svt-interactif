@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Révisions interactives – Chapitre 1 : Les corps purs et les mélanges</title>
+<style>
+
+:root{
+  --bg:#fbf9f6; --card:#ffffff; --ink:#23303a; --muted:#5f6d78; --line:#e4ddd3;
+  --accent:#d9730d; --accent-soft:#fdf1e3; --teal:#17707d; --teal-soft:#e6f3f4;
+  --ok:#1d8a4b; --ok-soft:#e5f5ec; --ko:#c2392f; --ko-soft:#fbe9e7; --warn-soft:#fff6d9;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header.top{background:linear-gradient(135deg,#17707d,#1f8f9e);color:#fff;padding:22px 16px 18px}
+header.top .in{max-width:860px;margin:0 auto}
+header.top small{opacity:.85;letter-spacing:.04em;text-transform:uppercase;font-size:.75rem}
+header.top h1{margin:.2em 0 .3em;font-size:1.55rem;line-height:1.2}
+header.top p{margin:0;opacity:.92}
+nav.bar{position:sticky;top:0;z-index:20;background:rgba(251,249,246,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.bar .in{max-width:860px;margin:0 auto;padding:8px 16px}
+.links{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.links::-webkit-scrollbar{display:none}
+.links a{flex:none;font-size:.82rem;text-decoration:none;color:var(--teal);background:var(--teal-soft);padding:4px 10px;border-radius:999px;white-space:nowrap}
+.progress{display:flex;align-items:center;gap:10px;font-size:.82rem;color:var(--muted)}
+.track{flex:1;height:8px;background:#e9e3da;border-radius:99px;overflow:hidden}
+#pbar{height:100%;width:0;background:linear-gradient(90deg,var(--accent),#f0a04b);transition:width .4s}
+main{max-width:860px;margin:0 auto;padding:8px 16px 60px}
+section{margin-top:34px;scroll-margin-top:84px}
+h2{font-size:1.3rem;margin:0 0 4px;padding-bottom:6px;border-bottom:3px solid var(--accent);display:flex;gap:10px;align-items:center}
+h2 .tag{font-size:.7rem;background:var(--accent);color:#fff;padding:2px 9px;border-radius:99px;text-transform:uppercase;letter-spacing:.05em}
+h2 .tag.teal{background:var(--teal)}
+h3{font-size:1.05rem;margin:22px 0 8px;color:var(--teal)}
+.lead{color:var(--muted);margin:8px 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.enonce{background:var(--accent-soft);border-left:5px solid var(--accent);border-radius:10px;padding:12px 16px;margin:12px 0}
+.enonce b.t{display:block;margin-bottom:4px;color:#9a4f05}
+.must{background:var(--warn-soft);border-left:5px solid #e0b400;border-radius:10px;padding:10px 14px;margin:12px 0}
+.tip{background:var(--teal-soft);border-left:5px solid var(--teal);border-radius:10px;padding:10px 14px;margin:12px 0}
+details.ret{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:10px 0;overflow:hidden}
+details.ret>summary{cursor:pointer;padding:12px 16px;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center;background:#fff}
+details.ret>summary::-webkit-details-marker{display:none}
+details.ret>summary::after{content:"＋";color:var(--accent);font-size:1.2rem}
+details.ret[open]>summary::after{content:"－"}
+details.ret .body{padding:2px 16px 14px}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--accent-soft)}
+ul{margin:6px 0;padding-left:1.2em}
+li{margin:3px 0}
+.formula{text-align:center;font-weight:700;font-size:1.15rem;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:8px;margin:10px auto;max-width:360px}
+.vec{position:relative;display:inline-block}
+.vec::before{content:"→";position:absolute;top:-.68em;left:.02em;font-size:.8em;line-height:1}
+sub{font-size:.72em}
+/* Questions */
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;transition:border-color .2s,background .2s}
+.q.ok{border-color:var(--ok);background:var(--ok-soft)}
+.q.seen{border-color:#c9a227;background:#fffaf0}
+.qp{margin-bottom:8px}
+.qa{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.opts{display:flex;flex-direction:column;gap:7px;width:100%}
+.opt{text-align:left;font:inherit;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;cursor:pointer;color:inherit}
+.opt:hover:not(:disabled){border-color:var(--teal);background:var(--teal-soft)}
+.opt.ko{border-color:var(--ko);background:var(--ko-soft);text-decoration:line-through;opacity:.8}
+.opt.ok{border-color:var(--ok);background:#d4f0df;font-weight:600}
+.opt:disabled{cursor:default}
+select,input[type=text]{font:inherit;padding:6px 8px;border:1.5px solid #c8c0b4;border-radius:8px;background:#fff;color:inherit;max-width:100%}
+input[type=text]{width:7.5em;text-align:right}
+select.ok,input.ok{border-color:var(--ok);background:#d4f0df}
+select.ko,input.ko{border-color:var(--ko);background:var(--ko-soft)}
+.btn{font:inherit;font-weight:600;background:var(--teal);color:#fff;border:none;border-radius:9px;padding:7px 14px;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.btn.sec{background:#fff;color:var(--teal);border:1.5px solid var(--teal)}
+.btn:disabled{opacity:.45;cursor:default}
+.fb{margin-top:8px;font-size:.95rem}
+.fb .bad{color:var(--ko)} .fb .good{color:var(--ok);font-weight:600}
+.fb .hint{display:block;margin-top:4px;color:#7a5c00}
+.ex{margin-top:8px;font-size:.93rem;background:rgba(255,255,255,.7);border-radius:8px;padding:8px 10px;border:1px dashed #b9c9cc}
+.step{border-left:4px solid var(--teal);padding-left:12px;margin:18px 0 6px}
+.step .sh{display:flex;gap:9px;align-items:center;margin-bottom:2px}
+.step .num{background:var(--teal);color:#fff;width:24px;height:24px;border-radius:50%;display:inline-grid;place-items:center;font-size:.8rem;font-weight:700}
+.step .q{margin-top:6px}
+details.corr{margin:12px 0;border:1.5px dashed var(--accent);border-radius:12px;padding:8px 14px;background:#fff}
+details.corr summary{cursor:pointer;font-weight:700;color:#9a4f05}
+.done-banner{margin:14px 0;padding:12px 14px;border-radius:12px;background:var(--ok-soft);border:1.5px solid var(--ok);font-weight:600}
+/* Chronophotographie */
+.figure{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px;margin:10px 0}
+svg.chrono{width:100%;height:auto;display:block;background:#fcfdfd;border-radius:8px}
+svg.chrono.arrowmode{touch-action:none;cursor:crosshair}
+.chrono .g{stroke:#dbe5e7;stroke-width:1}
+.chrono .g5{stroke:#b9cbcf}
+.chrono .gl{font-size:12px;fill:#8aa0a6}
+.chrono .dot{fill:#17707d}
+.chrono .hit{fill:transparent;cursor:pointer}
+.chrono .pt.sel .dot{fill:var(--accent)}
+.chrono .lbl{font-size:21px;font-weight:700;fill:#10353c;paint-order:stroke;stroke:#fff;stroke-width:3px}
+.chrono .arrow{stroke:#c2392f;stroke-width:3.2;fill:none}
+.chrono .exp{stroke:#1d8a4b;stroke-width:3.2;stroke-dasharray:7 5;fill:none}
+.chrono .rule{stroke:var(--accent);stroke-width:2;stroke-dasharray:5 4}
+.chrono .chord{stroke:#7b8a90;stroke-width:1.6;stroke-dasharray:3 4}
+.chrono .rt{font-size:19px;font-weight:700;fill:#9a4f05;paint-order:stroke;stroke:#fff;stroke-width:3px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 8px}
+.tools .btn.on{background:var(--accent)}
+.readout{font-size:.9rem;color:var(--muted);min-height:1.3em;margin-top:4px}
+svg.strip{width:100%;max-width:330px;height:auto;display:block}
+.strips{display:grid;gap:2px;margin:6px 0 10px}
+.strips .row{display:flex;gap:8px;align-items:center}
+.strips .row b{width:2em}
+.drill{background:var(--teal-soft);border-radius:14px;padding:14px 16px}
+.drill .big{font-size:1.15rem;font-weight:700;margin-bottom:8px}
+.streak{float:right;font-size:.85rem;color:var(--teal);font-weight:700}
+footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font-size:.82rem}
+.reset{margin-top:10px}
+@media (max-width:520px){h2{font-size:1.15rem} header.top h1{font-size:1.3rem}}
+@media print{nav.bar{display:none}}
+
+/* Plaque de chromatographie */
+.figure{text-align:center}
+svg.plate{display:block;width:100%;height:auto;margin:0 auto;background:#fff;border-radius:8px}
+.plate .pl{font-size:12px;fill:#5f6d78}
+.plate .ln{font-size:17px;font-weight:700;fill:#10353c;text-anchor:middle}
+.plate .spot{fill:#5a4a86}
+.plate .spot.sel{fill:var(--accent)}
+.plate .hit{fill:transparent;cursor:pointer}
+.plate .fr{stroke:#17707d;stroke-width:2;stroke-dasharray:6 4}
+.plate .hl{stroke:var(--accent);stroke-width:1.6;stroke-dasharray:4 3}
+.plate .cross{stroke:#6b7780;stroke-width:1.6}
+.plate .tag{font-size:11px;fill:#17707d}
+svg.schema,svg.curve{width:100%;max-width:380px;height:auto;display:block;margin:6px auto;background:#fff;border:1px solid var(--line);border-radius:8px}
+.schema text,.curve text{font-family:inherit}
+.legend-note{font-size:.85rem;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="in">
+    <small>Physique-Chimie · 2de · Thème « Constitution et transformations de la matière »</small>
+    <h1>Chapitre 1 – Les corps purs et les mélanges</h1>
+    <p>Fiche de révision interactive et autocorrective : cours en bref, quiz, puis trois paires d'exercices (<b>guidé</b> puis <b>sans aide</b>).</p>
+  </div>
+</header>
+
+<nav class="bar">
+  <div class="in">
+    <div class="links">
+      <a href="#retenir">À retenir</a><a href="#quiz">Quiz</a><a href="#densite">Masse volumique</a><a href="#pourcent">Pourcentage</a><a href="#ccm">Chromatographie</a><a href="#defi">Défi</a><a href="#express">Express</a>
+    </div>
+    <div class="progress"><div class="track"><div id="pbar"></div></div><span id="ptxt">0 / 0 réussies</span></div>
+  </div>
+</nav>
+
+<main>
+
+<!-- ============ À RETENIR ============ -->
+<section id="retenir">
+  <h2>À retenir</h2>
+  <p class="lead">Question fil rouge : <b>comment savoir ce que contient un échantillon de matière ?</b> → ① Observer · ② Identifier · ③ Quantifier. Touche un titre pour l'ouvrir.</p>
+
+  <details class="ret" open>
+    <summary>I – Observer : corps pur ou mélange ?</summary>
+    <div class="body">
+      <ul>
+        <li><b>Entité chimique</b> (microscopique) : un <b>atome</b>, une <b>molécule</b> ou un <b>ion</b> (C, H<sub>2</sub>O, Na⁺).</li>
+        <li><b>Espèce chimique</b> (macroscopique) : un ensemble d'entités chimiques <b>identiques</b> (l'eau, le cuivre, le chlorure de sodium).</li>
+      </ul>
+      <table>
+        <tr><th>Corps pur</th><th>Mélange</th></tr>
+        <tr><td>Une <b>seule</b> espèce chimique (eau distillée, cuivre, dioxygène)</td><td><b>Au moins deux</b> espèces chimiques (eau sucrée, air, eau minérale, bronze)</td></tr>
+      </table>
+      <ul>
+        <li><b>Mélange homogène</b> : on ne distingue pas les constituants à l'œil nu, une seule <b>phase</b> (air, eau minérale, eau sucrée, acier).</li>
+        <li><b>Mélange hétérogène</b> : constituants visibles, plusieurs phases (eau + huile, eau + terre). Des liquides <b>miscibles</b> forment un mélange homogène (eau + éthanol) ; <b>non miscibles</b>, un mélange hétérogène (eau + huile : l'huile surnage car moins dense).</li>
+      </ul>
+      <div class="must"><b>Attention :</b> un liquide transparent n'est pas forcément pur. Un <b>corps pur peut être hétérogène</b> (eau + glaçons : une seule espèce, deux phases) et un <b>mélange peut être homogène</b> (eau minérale).</div>
+    </div>
+  </details>
+
+  <details class="ret">
+    <summary>II – Identifier une espèce chimique</summary>
+    <div class="body">
+      <h3>Chromatographie sur couche mince (CCM)</h3>
+      <ul>
+        <li><b>Phase fixe</b> : la plaque (silice ou papier). <b>Phase mobile</b> : l'éluant, qui monte par capillarité.</li>
+        <li>Une tache = une espèce. Un <b>corps pur</b> donne <b>une seule tache</b> ; un mélange en donne plusieurs.</li>
+        <li><b>Lecture horizontale</b> : deux taches à la même hauteur (mêmes conditions) → compatibles avec la <b>même espèce</b>.</li>
+        <li>Espèces incolores : révélation à la lampe UV, aux vapeurs de diiode ou avec un révélateur chimique.</li>
+      </ul>
+      <div class="formula">R<sub>f</sub> = h / H</div>
+      <p>h : distance parcourue par la tache ; H : distance parcourue par le front de l'éluant (toutes deux mesurées <b>depuis la ligne de dépôt</b>, même unité). R<sub>f</sub> est <b>sans unité</b> et 0 ≤ R<sub>f</sub> ≤ 1.</p>
+      <h3>Tests chimiques à connaître</h3>
+      <table>
+        <tr><th>Espèce</th><th>Test</th><th>Résultat positif</th></tr>
+        <tr><td>Eau H<sub>2</sub>O</td><td>sulfate de cuivre anhydre</td><td>poudre blanche → <b>bleue</b></td></tr>
+        <tr><td>Dioxyde de carbone CO<sub>2</sub></td><td>eau de chaux</td><td>l'eau de chaux <b>se trouble</b></td></tr>
+        <tr><td>Dioxygène O<sub>2</sub></td><td>bûchette incandescente</td><td>combustion <b>ravivée</b></td></tr>
+        <tr><td>Dihydrogène H<sub>2</sub></td><td>allumette enflammée</td><td>petite détonation (« pop »)</td></tr>
+      </table>
+      <h3>Grandeurs physiques</h3>
+      <ul>
+        <li><b>T<sub>fus</sub></b> (solide → liquide), <b>T<sub>éb</sub></b> (liquide → gaz) : T &lt; T<sub>fus</sub> → solide ; T &gt; T<sub>fus</sub> → liquide. T<sub>fus</sub>(eau) = 0 °C ; T<sub>éb</sub>(eau) = 100 °C.</li>
+        <li><b>Palier de température</b> : un <b>corps pur</b> change d'état à température <b>constante</b> (palier). Pour un <b>mélange</b>, la température évolue pendant le changement d'état (pas de palier).</li>
+      </ul>
+      <div class="formula">ρ = m / V</div>
+      <p>Avec m en g et V en mL → ρ en g·mL⁻¹. ρ(eau) = 1,00 g·mL⁻¹ = 1000 g·L⁻¹ = 1000 kg·m⁻³. 1 mL = 1 cm³ ; 1 L = 1000 mL.</p>
+      <div class="formula">d = ρ / ρ<sub>eau</sub></div>
+      <p>La densité est <b>sans unité</b> (ρ et ρ<sub>eau</sub> dans la même unité). d &lt; 1 : flotte sur l'eau ; d &gt; 1 : coule.</p>
+    </div>
+  </details>
+
+  <details class="ret">
+    <summary>III – Quantifier : composition d'un mélange</summary>
+    <div class="body">
+      <div class="formula">%m(E) = (m<sub>E</sub> / m<sub>tot</sub>) × 100</div>
+      <div class="formula">%V(E) = (V<sub>E</sub> / V<sub>tot</sub>) × 100</div>
+      <p>Les grandeurs doivent être dans <b>la même unité</b>. Pour retrouver une masse : m<sub>E</sub> = %m ÷ 100 × m<sub>tot</sub>.</p>
+      <p><b>L'air</b> (en volume) : ≈ <b>78 %</b> de diazote N<sub>2</sub>, ≈ <b>21 %</b> de dioxygène O<sub>2</sub>, ≈ <b>1 %</b> d'autres gaz.</p>
+      <div class="tip"><b>Méthode pour un calcul :</b> ① écrire la formule adaptée · ② convertir si besoin · ③ remplacer et calculer · ④ conclure avec l'unité (ou « sans unité »). Donner autant de chiffres significatifs que la donnée la moins précise.</div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section id="quiz">
+  <h2>Quiz de connaissances</h2>
+  <p class="lead">Réponds : la correction est immédiate. Les questions 📖 s'inspirent des exercices du livre.</p>
+  <h3>I – Observer</h3>
+  <div id="quiz1"></div>
+  <h3>II – Identifier</h3>
+  <div id="quiz2"></div>
+  <h3>III – Quantifier</h3>
+  <div id="quiz3"></div>
+</section>
+
+<!-- ============ MASSE VOLUMIQUE ============ -->
+<section id="densite">
+  <h2><span class="tag">Exercice 1</span>Masse volumique et densité – guidé</h2>
+  <div class="enonce"><b class="t">Énoncé</b>Pour identifier un liquide, on utilise une fiole jaugée de volume <b>V = 50,0 mL</b>. Vide, elle a une masse <b>m<sub>0</sub> = 61,5 g</b> ; remplie du liquide, la balance indique <b>m = 104,9 g</b>.<br>Déterminer la masse volumique du liquide (en g·mL⁻¹), puis sa densité. Flotte-t-il sur l'eau ? (ρ<sub>eau</sub> = 1,00 g·mL⁻¹)</div>
+  <p class="lead">Chaque étape se débloque quand la précédente est réussie.</p>
+  <div id="ex1"></div>
+
+  <h2 style="margin-top:40px"><span class="tag teal">Exercice 2</span>Masse volumique et densité – sans aide</h2>
+  <div class="enonce"><b class="t">Énoncé</b>On remplit une fiole jaugée de <b>25,0 mL</b> avec un autre liquide. La fiole vide a une masse de <b>48,2 g</b> ; remplie, elle a une masse de <b>82,7 g</b>.</div>
+  <div id="ex2"></div>
+  <details class="corr"><summary>Voir la correction détaillée (essaie d'abord !)</summary>
+    <p><b>Q1 :</b> m<sub>liquide</sub> = 82,7 − 48,2 = 34,5 g ; ρ = m / V = 34,5 / 25,0 = <b>1,38 g·mL⁻¹</b>.</p>
+    <p><b>Q2 :</b> d = ρ / ρ<sub>eau</sub> = 1,38 / 1,00 = <b>1,38</b> (sans unité).</p>
+    <p><b>Q3 :</b> d &gt; 1 : le liquide est plus dense que l'eau, il <b>coule</b>.</p>
+    <p><b>Q4 :</b> m = ρ × V = 1,38 × 200 = <b>276 g</b>.</p>
+    <p><b>Q5 :</b> V = m / ρ = 100 / 1,38 ≈ <b>72,5 mL</b>.</p>
+  </details>
+</section>
+
+<!-- ============ POURCENTAGE ============ -->
+<section id="pourcent">
+  <h2><span class="tag">Exercice 3</span>Pourcentage massique – guidé</h2>
+  <div class="enonce"><b class="t">Énoncé</b>L'étiquette d'un nettoyant ménager indique : « acide citrique <b>12 %</b> » (pourcentage massique). Sa densité est <b>d = 1,15</b> et le flacon contient <b>V = 500 mL</b> de produit.<br>Quelle masse d'acide citrique contient le flacon ?</div>
+  <div id="ex3"></div>
+
+  <h2 style="margin-top:40px"><span class="tag teal">Exercice 4</span>Pourcentage massique – sans aide</h2>
+  <div class="enonce"><b class="t">Énoncé</b>Un désinfectant a une densité <b>d = 1,05</b> et contient <b>30 %</b> en masse de principe actif. Un bidon contient <b>2,0 L</b> de ce produit.</div>
+  <div id="ex4"></div>
+  <details class="corr"><summary>Voir la correction détaillée (essaie d'abord !)</summary>
+    <p><b>Q1 :</b> ρ = d × ρ<sub>eau</sub> = 1,05 g·mL⁻¹ ; V = 2,0 L = 2000 mL ; m<sub>produit</sub> = ρ × V = 1,05 × 2000 = <b>2,1 × 10³ g</b>.</p>
+    <p><b>Q2 :</b> m<sub>actif</sub> = 30 % × m<sub>produit</sub> = 0,30 × 2100 = <b>6,3 × 10² g</b> (2 chiffres significatifs, comme 30 %).</p>
+    <p><b>Q3 :</b> %m(sel) = (15 / 250) × 100 = <b>6,0 %</b>.</p>
+  </details>
+</section>
+
+<!-- ============ CCM ============ -->
+<section id="ccm">
+  <h2><span class="tag">Exercice 5</span>Chromatographie – guidé</h2>
+  <div class="enonce"><b class="t">Énoncé</b>On dépose sur une plaque la substance A (voie A), la substance B (voie B) et une solution inconnue M (voie M). Après élution et révélation, on obtient le chromatogramme ci-dessous.<br>
+  <small>Touche une tache ou le front de l'éluant : la distance depuis la ligne de dépôt s'affiche (graduations en cm).</small></div>
+  <div class="figure" id="fig5"></div>
+  <div id="ex5"></div>
+
+  <h2 style="margin-top:40px"><span class="tag teal">Exercice 6</span>Chromatographie – sans aide</h2>
+  <div class="enonce"><b class="t">Énoncé</b>On analyse une solution S par CCM, avec quatre espèces de référence : citral (C), menthol (M), eucalyptol (E) et limonène (L).</div>
+  <div class="figure" id="fig6"></div>
+  <div id="ex6"></div>
+  <details class="corr"><summary>Voir la correction détaillée (essaie d'abord !)</summary>
+    <p><b>Q1 :</b> les taches de S à 5,6 cm et 6,3 cm sont à la même hauteur que celles du citral et du limonène → <b>citral et limonène présents</b>. Aucune tache de S à 2,1 cm (menthol) ni à 3,5 cm (eucalyptol) → <b>absents</b>.</p>
+    <p><b>Q2 :</b> H = 7,0 cm ; h(limonène) = 6,3 cm → R<sub>f</sub> = 6,3 / 7,0 = <b>0,90</b> (sans unité).</p>
+    <p><b>Q3 :</b> S donne 4 taches : c'est un <b>mélange</b>.</p>
+    <p><b>Q4 :</b> deux taches (à 1,4 cm et 4,2 cm) ne correspondent à aucune référence : S contient <b>d'autres espèces</b> non identifiées.</p>
+  </details>
+</section>
+
+<!-- ============ DÉFI ============ -->
+<section id="defi">
+  <h2><span class="tag teal">Défi</span>Répression des fraudes : le lait est-il coupé ?</h2>
+  <div class="enonce"><b class="t">Énoncé</b>Des contrôleurs vérifient qu'un lait n'est pas coupé avec de l'eau. Un bidon contenant <b>5,0 L</b> de lait a une masse m = <b>8,15 kg</b>, le bidon vide pèse <b>3,05 kg</b>. Un lait à 40 g·L⁻¹ de matières grasses a une masse volumique ρ<sub>lait</sub> = <b>1,03 × 10³ g·L⁻¹</b>.</div>
+  <div id="defiq"></div>
+
+  <h2 style="margin-top:34px"><span class="tag teal">Défi</span>Protocole : retrouver le pourcentage d'une eau oxygénée</h2>
+  <div class="enonce"><b class="t">Énoncé</b>La densité d'une solution d'eau oxygénée augmente avec son pourcentage massique en peroxyde d'hydrogène (courbe de référence donnée). On veut déterminer le pourcentage d'une solution inconnue.</div>
+  <div id="defiq2"></div>
+</section>
+
+<!-- ============ EXPRESS ============ -->
+<section id="express">
+  <h2>Entraînement express : conversions et calculs</h2>
+  <p class="lead">Des petits calculs à enchaîner jusqu'à ce que ça devienne un réflexe.</p>
+  <div class="drill">
+    <span class="streak" id="streak">Série : 0</span>
+    <div class="big" id="dq">…</div>
+    <div class="qa">
+      <input type="text" id="di" inputmode="decimal" autocomplete="off" aria-label="Ta réponse">
+      <span id="du"></span>
+      <button class="btn" id="dv">Vérifier</button>
+      <button class="btn sec" id="dn">Passer</button>
+    </div>
+    <div class="fb" id="dfb"></div>
+  </div>
+  <button class="btn sec reset" onclick="location.reload()">↻ Tout recommencer</button>
+</section>
+</main>
+
+<footer>Page de révision construite d'après le diaporama de cours « Les corps purs et les mélanges », le diaporama d'exercices corrigés et les exercices du livre (p. 24-27, exercices résolus 1 et 2, « côté maths »).</footer>
+
+<script>
+"use strict";
+/* ---------- utilitaires ---------- */
+const $ = (s, r=document) => r.querySelector(s);
+const h = html => { const t=document.createElement('template'); t.innerHTML=html.trim(); return t.content.firstChild; };
+const fmt = (x,d=1) => x.toFixed(d).replace('.',',');
+const V = (s,sub) => `<span class="vec">${s}${sub?`<sub>${sub}</sub>`:''}</span>`;
+function parseNum(s){
+  if(s==null) return NaN;
+  s=String(s).trim().replace(/\s/g,'').replace(',','.');
+  return /^[-+]?(\d+\.?\d*|\.\d+)$/.test(s) ? parseFloat(s) : NaN;
+}
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+
+/* ---------- progression ---------- */
+const Prog={total:0,done:0,
+  add(n){this.total+=n;this.paint();},
+  ok(){this.done++;this.paint();},
+  paint(){ $('#pbar').style.width=(this.total?this.done/this.total*100:0)+'%'; $('#ptxt').textContent=this.done+' / '+this.total+' réussies'; }
+};
+
+/* ---------- fabrique de questions ---------- */
+function makeQ(q, ctx, opts={}){
+  const root=h(`<div class="q"><div class="qp">${q.prompt||''}</div><div class="qa"></div><div class="fb" aria-live="polite"></div></div>`);
+  const qa=$('.qa',root), fb=$('.fb',root);
+  let fails=0, finished=false;
+  const msg=(html,cls='bad')=>{ fb.innerHTML=`<span class="${cls}">${html}</span>`; };
+  const hintHtml=()=> q.hint?`<span class="hint">💡 Coup de pouce : ${q.hint}</span>`:'';
+  let revealBtn=null;
+
+  function finish(status){
+    if(finished) return; finished=true;
+    root.classList.add(status);
+    if(revealBtn) revealBtn.remove();
+    if(status==='ok'){ fb.innerHTML='<span class="good">✔ Correct !</span>'; Prog.ok(); }
+    else { fb.innerHTML='<span class="bad">Réponse affichée – à retravailler.</span>'; }
+    if(q.explain){ const e=h(`<div class="ex">${q.explain}</div>`); root.appendChild(e); }
+    qa.querySelectorAll('button,select,input').forEach(x=>{ if(!x.classList.contains('keep')) x.disabled=true; });
+    if(opts.onDone) opts.onDone(status);
+  }
+  function fail(text){
+    fails++;
+    let html=`<span class="bad">${text}</span>`;
+    if(fails>=2) html+=hintHtml();
+    fb.innerHTML=html;
+    if(fails>=2 && !revealBtn && !finished){
+      revealBtn=h('<button class="btn sec" style="margin-top:8px">Voir la réponse</button>');
+      revealBtn.addEventListener('click',()=>reveal());
+      root.insertBefore(revealBtn, fb.nextSibling);
+    }
+  }
+  let reveal=()=>finish('seen');
+
+  /* --- QCM --- */
+  if(q.type==='mcq'){
+    const list=q.fixed? q.options : shuffle(q.options);
+    const box=h('<div class="opts"></div>'); qa.appendChild(box);
+    const btns=list.map(o=>{
+      const b=h(`<button class="opt">${o.t}</button>`);
+      b.addEventListener('click',()=>{
+        if(finished) return;
+        if(o.ok){ b.classList.add('ok'); finish('ok'); }
+        else { b.classList.add('ko'); b.disabled=true; fail(o.why||'Ce n\'est pas ça, essaie encore.'); }
+      });
+      box.appendChild(b); return {b,o};
+    });
+    reveal=()=>{ btns.forEach(x=>{ if(x.o.ok) x.b.classList.add('ok'); }); finish('seen'); };
+  }
+
+  /* --- texte à trous --- */
+  else if(q.type==='cloze'){
+    const wrap=h('<div style="width:100%;line-height:2.2"></div>'); qa.appendChild(wrap);
+    wrap.innerHTML=q.text.replace(/\{(\d+)\}/g,(m,k)=>{
+      const s=q.slots[+k];
+      return `<select data-k="${k}"><option value="">…</option>${shuffle(s.opts).map(o=>`<option>${o}</option>`).join('')}</select>`;
+    });
+    const sels=[...wrap.querySelectorAll('select')];
+    const check=h('<button class="btn">Vérifier</button>'); qa.appendChild(check);
+    check.addEventListener('click',()=>{
+      if(finished) return;
+      if(sels.some(s=>!s.value)){ msg('Complète tous les trous avant de vérifier.'); return; }
+      let all=true;
+      sels.forEach(s=>{ const good=s.value===q.slots[+s.dataset.k].ans; s.classList.remove('ok','ko'); s.classList.add(good?'ok':'ko'); if(!good) all=false; });
+      if(all) finish('ok'); else fail('Il y a au moins une erreur (en rouge). Corrige-la et revérifie.');
+    });
+    reveal=()=>{ sels.forEach(s=>{ s.value=q.slots[+s.dataset.k].ans; s.classList.remove('ko'); s.classList.add('ok'); }); finish('seen'); };
+  }
+
+  /* --- réponse numérique --- */
+  else if(q.type==='num'){
+    const inp=h('<input type="text" inputmode="decimal" autocomplete="off" aria-label="Ta réponse">');
+    qa.appendChild(inp);
+    let sel=null;
+    if(q.units){ sel=h(`<select><option value="">unité ?</option>${q.units.map(u=>`<option>${u}</option>`).join('')}</select>`); qa.appendChild(sel); }
+    else if(q.unitText){ qa.appendChild(h(`<span>${q.unitText}</span>`)); }
+    const check=h('<button class="btn">Vérifier</button>'); qa.appendChild(check);
+    const answers=()=> typeof q.answers==='function'? q.answers(ctx) : q.answers;
+    const tolOf=a=> a.tol!=null? a.tol : (q.tol!=null? q.tol : Math.max(0.01,Math.abs(a.v)*0.01));
+    const run=()=>{
+      if(finished) return;
+      const v=parseNum(inp.value);
+      if(isNaN(v)){ msg('Écris un nombre (par exemple 12,5).'); return; }
+      const A=answers();
+      const valueOk=A.filter(a=>Math.abs(v-a.v)<=tolOf(a));
+      if(sel && !sel.value){ msg('Choisis aussi une unité.'); return; }
+      const good=valueOk.some(a=> !sel || !a.u || a.u===sel.value);
+      inp.classList.remove('ok','ko');
+      if(good){ inp.classList.add('ok'); if(q.store) ctx[q.store]=v; finish('ok'); return; }
+      inp.classList.add('ko');
+      if(valueOk.length){ fail('La valeur est bonne, mais vérifie l\'<b>unité</b>.'); return; }
+      const trap=(q.traps||[]).find(t=>Math.abs(v-t.v)<=(t.tol!=null?t.tol:Math.max(0.01,Math.abs(t.v)*0.01)));
+      fail(trap? trap.msg : 'Ce n\'est pas la bonne valeur. Revérifie ton calcul et tes conversions.');
+    };
+    check.addEventListener('click',run);
+    inp.addEventListener('keydown',e=>{ if(e.key==='Enter') run(); });
+    reveal=()=>{ const a=answers()[0]; if(q.store) ctx[q.store]=a.v;
+      inp.value=(a.txt||String(a.v)).replace('.',','); if(sel&&a.u) sel.value=a.u; inp.classList.add('ok'); finish('seen'); };
+  }
+
+  /* --- tracé de flèche --- */
+  else if(q.type==='arrow'){
+    const check=h('<button class="btn">Vérifier ma flèche</button>'); qa.appendChild(check);
+    check.addEventListener('click',()=>{
+      if(finished) return;
+      const r=q.chrono.checkArrow();
+      if(r.ok) finish('ok'); else if(r.noTip) msg(r.msg); else fail(r.msg);
+    });
+    reveal=()=>{ q.chrono.showExpected(); finish('seen'); };
+  }
+  return {el:root};
+}
+
+/* ---------- exercices guidés / libres ---------- */
+function guided(host, steps, ctx){
+  Prog.add(steps.length);
+  let i=0;
+  (function next(){
+    if(i>=steps.length){ host.appendChild(h('<div class="done-banner">🎉 Exercice terminé ! Passe maintenant à l\'exercice suivant, sans les étapes.</div>')); return; }
+    const s=steps[i];
+    const card=h(`<div class="step"><div class="sh"><span class="num">${i+1}</span><b>${s.title}</b></div></div>`);
+    host.appendChild(card);
+    card.appendChild(makeQ(s.q,ctx,{onDone:()=>{ i++; setTimeout(next,450); }}).el);
+    if(i>0) card.scrollIntoView({behavior:'smooth',block:'center'});
+  })();
+}
+function listQ(host, qs, ctx={}){
+  Prog.add(qs.length);
+  qs.forEach((q,k)=>{ const w=h(`<div><b style="color:var(--teal)">Question ${k+1}</b></div>`); w.appendChild(makeQ(q,ctx).el); host.appendChild(w); });
+}
+
+
+/* ---------- schémas statiques ---------- */
+function cuveSVG(){
+  const L=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#7b8a90" stroke-width="1.2"/>`;
+  const T=(x,y,t)=>`<text x="${x}" y="${y}" font-size="17" font-weight="700" fill="#10353c" text-anchor="middle">${t}</text>`;
+  return `<svg class="schema" viewBox="0 0 300 250" role="img" aria-label="Cuve à chromatographie avec légendes a à f">
+    <rect x="100" y="70" width="100" height="160" rx="6" fill="#eaf4f6" stroke="#5f6d78" stroke-width="2"/>
+    <rect x="101" y="195" width="98" height="34" fill="#bfe0ea"/>
+    <rect x="125" y="80" width="50" height="135" fill="#f4f1e6" stroke="#8a8f94" stroke-width="1.5"/>
+    <line x1="125" y1="105" x2="175" y2="105" stroke="#17707d" stroke-width="2" stroke-dasharray="5 3"/>
+    <line x1="125" y1="185" x2="175" y2="185" stroke="#9aa" stroke-dasharray="2 3"/>
+    <g stroke="#555" stroke-width="1.6"><path d="M132,182 l6,6 M138,182 l-6,6"/><path d="M147,182 l6,6 M153,182 l-6,6"/><path d="M162,182 l6,6 M168,182 l-6,6"/></g>
+    <circle cx="138" cy="140" r="3.5" fill="#2f6fd0"/><circle cx="152" cy="122" r="3.5" fill="#2f6fd0"/><circle cx="165" cy="155" r="3.5" fill="#2f6fd0"/>
+    <rect x="94" y="56" width="112" height="14" rx="3" fill="#cfd8da" stroke="#5f6d78" stroke-width="1.5"/>
+    ${T(30,63,'a')}${L(40,59,94,62)}
+    ${T(30,105,'b')}${L(40,101,100,100)}
+    ${T(262,109,'c')}${L(250,105,176,105)}
+    ${T(262,155,'d')}${L(250,151,170,150)}
+    ${T(262,190,'e')}${L(250,186,176,185)}
+    ${T(262,217,'f')}${L(250,213,190,212)}
+  </svg>`;
+}
+function curveSVG(){
+  const X=t=>44+t*29.6, Y=T=>200-T*1.8;
+  let g='';
+  for(let T=20;T<=100;T+=20) g+=`<line x1="44" x2="340" y1="${Y(T)}" y2="${Y(T)}" stroke="#e1e6e8"/><text x="38" y="${Y(T)+4}" text-anchor="end" font-size="11" fill="#5f6d78">${T}</text>`;
+  for(let t=0;t<=10;t+=2) g+=`<line y1="20" y2="200" x1="${X(t)}" x2="${X(t)}" stroke="#eef1f2"/><text x="${X(t)}" y="215" text-anchor="middle" font-size="11" fill="#5f6d78">${t}</text>`;
+  const pl=a=>a.map(([t,T])=>`${X(t)},${Y(T)}`).join(' ');
+  return `<svg class="curve" viewBox="0 0 360 232" role="img" aria-label="Températures de deux solides A et B chauffés au cours du temps">
+    ${g}
+    <line x1="44" y1="20" x2="44" y2="200" stroke="#5f6d78"/><line x1="44" y1="200" x2="340" y2="200" stroke="#5f6d78"/>
+    <text x="8" y="14" font-size="11" fill="#5f6d78">T (°C)</text><text x="338" y="228" text-anchor="end" font-size="11" fill="#5f6d78">t (min)</text>
+    <polyline points="${pl([[0,20],[3,55],[6,55],[9,90]])}" fill="none" stroke="#17707d" stroke-width="3"/>
+    <polyline points="${pl([[0,20],[3,48],[7,66],[9,90]])}" fill="none" stroke="#d9730d" stroke-width="3"/>
+    <text x="${X(9)+6}" y="${Y(90)+4}" font-size="15" font-weight="700" fill="#17707d">A</text>
+    <text x="${X(9)+6}" y="${Y(90)+18}" font-size="15" font-weight="700" fill="#d9730d">B</text>
+  </svg><div class="legend-note">Chauffage de deux solides A et B : température en fonction du temps.</div>`;
+}
+
+/* ---------- plaque de chromatographie interactive ---------- */
+function Plate(host,cfg){
+  const U=40, ox=0.9, DEP=1.2, TOPM=0.8, BOT=0.8, W=cfg.W, H=cfg.H;
+  const plateH=DEP+H+TOPM, totW=ox+W, totH=plateH+BOT;
+  const px=x=>(ox+x)*U, py=y=>(totH-(y+BOT))*U;
+  let s=`<svg viewBox="0 0 ${totW*U} ${totH*U}" class="plate" style="max-width:${Math.round(totW*U*1.3)}px" role="img" aria-label="Plaque de chromatographie">`;
+  s+=`<rect x="${px(0)}" y="${py(plateH)}" width="${W*U}" height="${plateH*U}" rx="3" fill="#fbfaf4" stroke="#8a8f94" stroke-width="2"/>`;
+  for(let k=0;;k++){ const v=k/2, y=DEP+v; if(y>plateH-0.15) break;
+    s+=`<line x1="${ox*U}" x2="${ox*U-(k%2===0?10:6)}" y1="${py(y)}" y2="${py(y)}" stroke="#5f6d78"/>`;
+    if(k%2===0) s+=`<text x="${ox*U-13}" y="${py(y)+4}" class="pl" text-anchor="end">${v}</text>`; }
+  s+=`<text x="${ox*U-13}" y="${py(plateH)+14}" class="pl" text-anchor="end">cm</text>`;
+  s+=`<line x1="${px(0)}" x2="${px(W)}" y1="${py(DEP)}" y2="${py(DEP)}" stroke="#9aa5aa" stroke-dasharray="2 3"/>`;
+  s+=`<text x="${px(0)+4}" y="${py(DEP)+15}" class="tag">ligne de dépôt (0)</text>`;
+  s+=`<line class="fr" x1="${px(0)}" x2="${px(W)}" y1="${py(DEP+H)}" y2="${py(DEP+H)}"/>`;
+  s+=`<text x="${px(W)-3}" y="${py(DEP+H)-5}" class="tag" text-anchor="end">front de l'éluant</text>`;
+  s+=`<g class="hlg"></g>`;
+  s+=`<rect class="hit front" x="${px(0)}" y="${py(DEP+H)-12}" width="${W*U}" height="24"/>`;
+  cfg.lanes.forEach(l=>{
+    const cx=px(l.x), cy=py(DEP);
+    s+=`<path class="cross" d="M${cx-4},${cy-4} l8,8 M${cx+4},${cy-4} l-8,8"/>`;
+    s+=`<text x="${cx}" y="${py(0)+22}" class="ln">${l.name}</text>`;
+    l.spots.forEach(h=>{
+      s+=`<ellipse class="spot" data-h="${h}" data-l="${l.name}" cx="${cx}" cy="${py(DEP+h)}" rx="7" ry="5.5"/>`;
+      s+=`<ellipse class="hit sp" data-h="${h}" data-l="${l.name}" cx="${cx}" cy="${py(DEP+h)}" rx="15" ry="14"/>`;
+    });
+  });
+  s+=`</svg><div class="readout">Touche une tache ou le front de l'éluant pour lire sa distance depuis la ligne de dépôt.</div>`;
+  host.innerHTML=s;
+  const svg=$('svg',host), hl=$('.hlg',host), ro=$('.readout',host);
+  const line=y=>{ hl.innerHTML=`<line class="hl" x1="${px(0)}" x2="${px(W)}" y1="${y}" y2="${y}"/>`; };
+  svg.addEventListener('click',e=>{
+    const t=e.target;
+    if(t.classList.contains('sp')){
+      host.querySelectorAll('.spot').forEach(x=>x.classList.remove('sel'));
+      const sp=[...host.querySelectorAll('.spot')].find(x=>x.dataset.h===t.dataset.h && x.dataset.l===t.dataset.l);
+      sp.classList.add('sel'); line(py(DEP+parseFloat(t.dataset.h)));
+      ro.innerHTML=`Tache de la voie <b>${t.dataset.l}</b> : <b>h = ${fmt(parseFloat(t.dataset.h))} cm</b> (depuis la ligne de dépôt). Le trait orange aide à comparer les hauteurs.`;
+    } else if(t.classList.contains('front')){
+      host.querySelectorAll('.spot').forEach(x=>x.classList.remove('sel')); line(py(DEP+H));
+      ro.innerHTML=`Front de l'éluant : <b>H = ${fmt(H)} cm</b> (depuis la ligne de dépôt).`;
+    }
+  });
+}
+
+/* ===================== CONTENU ===================== */
+const ok=(t)=>({t,ok:true}), ko=(t,why)=>({t,ok:false,why});
+const OPT_PM=['corps pur','mélange'], OPT_HH=['homogène','hétérogène'];
+
+/* ---- Quiz I : observer ---- */
+const quiz1=[
+ {type:'cloze',prompt:'<b>Entités chimiques.</b>',text:'C est un {0} ; H₂O est une {1} ; Na⁺ est un {2}.',
+  slots:[{opts:['atome','molécule','ion'],ans:'atome'},{opts:['atome','molécule','ion'],ans:'molécule'},{opts:['atome','molécule','ion'],ans:'ion'}],
+  explain:'Une entité chimique est un atome, une molécule ou un ion.'},
+ {type:'mcq',prompt:'Qu\'est-ce qu\'une <b>espèce chimique</b> ?',
+  options:[ok('Un ensemble d\'entités chimiques identiques.'),ko('Une seule entité chimique.','Une espèce est un ensemble (échelle macroscopique), pas une entité isolée.'),ko('Un mélange de plusieurs entités différentes.','Un mélange contient plusieurs espèces ; une espèce, elle, est faite d\'entités identiques.')]},
+ {type:'cloze',prompt:'<b>Classer les échantillons (1/2).</b>',text:'Eau distillée : {0}, {1}. · Eau + huile : {2}, {3}. · Air : {4}, {5}.',
+  slots:[{opts:OPT_PM,ans:'corps pur'},{opts:OPT_HH,ans:'homogène'},{opts:OPT_PM,ans:'mélange'},{opts:OPT_HH,ans:'hétérogène'},{opts:OPT_PM,ans:'mélange'},{opts:OPT_HH,ans:'homogène'}],
+  explain:'Air : N₂, O₂ et d\'autres gaz → plusieurs espèces, une seule phase.'},
+ {type:'cloze',prompt:'<b>Classer les échantillons (2/2).</b>',text:'Bronze (cuivre + étain) : {0}, {1}. · Eau + glaçons : {2}, {3}. · Eau minérale : {4}, {5}.',
+  slots:[{opts:OPT_PM,ans:'mélange'},{opts:OPT_HH,ans:'homogène'},{opts:OPT_PM,ans:'corps pur'},{opts:OPT_HH,ans:'hétérogène'},{opts:OPT_PM,ans:'mélange'},{opts:OPT_HH,ans:'homogène'}],
+  explain:'<b>Un corps pur peut être hétérogène</b> (eau + glaçons : une seule espèce, H₂O, sous deux états → 2 phases) et <b>un mélange peut être homogène</b>.'},
+ {type:'mcq',prompt:'Une eau minérale est limpide et incolore. Est-elle pure ?',
+  options:[ok('Non : c\'est un mélange (eau + ions dissous, gaz dissous…).'),ko('Oui, puisqu\'elle est transparente.','Un liquide transparent n\'est pas forcément pur.'),ko('Oui, puisqu\'on ne voit qu\'une seule phase.','Une seule phase = mélange <i>homogène</i>, pas forcément corps pur.')],
+  explain:'L\'étiquette le prouve : calcium, magnésium, sodium, sulfates… plusieurs espèces chimiques.'},
+ {type:'cloze',prompt:'<b>Miscibilité.</b>',text:'Eau + éthanol : liquides {0} → mélange {1}. Eau + huile : liquides {2} → mélange {3}.',
+  slots:[{opts:['miscibles','non miscibles'],ans:'miscibles'},{opts:OPT_HH,ans:'homogène'},{opts:['miscibles','non miscibles'],ans:'non miscibles'},{opts:OPT_HH,ans:'hétérogène'}],
+  explain:'Dans le mélange eau + huile, l\'huile surnage : sa masse volumique est plus faible que celle de l\'eau.'},
+ {type:'cloze',prompt:`📖 <b>Matériel de chromatographie</b> (exercice 16). Légende chaque lettre du schéma.${cuveSVG()}`,
+  text:'a : {0}<br>b : {1}<br>c : {2}<br>d : {3}<br>e : {4}<br>f : {5}',
+  slots:[{opts:['couvercle','cuve','front de l\'éluant','plaque (phase fixe)','ligne de dépôt','éluant (phase mobile)'],ans:'couvercle'},
+         {opts:['couvercle','cuve','front de l\'éluant','plaque (phase fixe)','ligne de dépôt','éluant (phase mobile)'],ans:'cuve'},
+         {opts:['couvercle','cuve','front de l\'éluant','plaque (phase fixe)','ligne de dépôt','éluant (phase mobile)'],ans:'front de l\'éluant'},
+         {opts:['couvercle','cuve','front de l\'éluant','plaque (phase fixe)','ligne de dépôt','éluant (phase mobile)'],ans:'plaque (phase fixe)'},
+         {opts:['couvercle','cuve','front de l\'éluant','plaque (phase fixe)','ligne de dépôt','éluant (phase mobile)'],ans:'ligne de dépôt'},
+         {opts:['couvercle','cuve','front de l\'éluant','plaque (phase fixe)','ligne de dépôt','éluant (phase mobile)'],ans:'éluant (phase mobile)'}],
+  explain:'Les dépôts sont faits <b>au-dessus</b> du niveau de l\'éluant, sur la ligne de dépôt.'}
+];
+
+/* ---- Quiz II : identifier ---- */
+const quiz2=[
+ {type:'cloze',prompt:'<b>CCM : les deux phases.</b>',text:'La plaque est la phase {0} ; l\'éluant, qui monte par capillarité, est la phase {1}.',
+  slots:[{opts:['fixe','mobile'],ans:'fixe'},{opts:['fixe','mobile'],ans:'mobile'}]},
+ {type:'mcq',prompt:'Sur un chromatogramme, un <b>corps pur</b> donne…',
+  options:[ok('une seule tache.'),ko('plusieurs taches à des hauteurs différentes.','Plusieurs taches = plusieurs espèces = un mélange.'),ko('aucune tache.','Une espèce présente donne une tache (éventuellement à révéler).')]},
+ {type:'mcq',prompt:'Une tache de M et la tache d\'une référence A sont <b>à la même hauteur</b> (même plaque, mêmes conditions). On peut dire que…',
+  options:[ok('les résultats sont compatibles avec la présence de A dans M.'),ko('M ne contient certainement pas A.','Même hauteur = même R<sub>f</sub> : c\'est un indice de présence.'),ko('M est un corps pur.','On ne peut rien dire du nombre d\'espèces avec une seule tache comparée.')]},
+ {type:'num',prompt:'Une tache atteint h = 3,0 cm ; le front de l\'éluant H = 7,5 cm. Calcule le rapport frontal R<sub>f</sub>.',units:['sans unité','cm'],answers:[{v:0.4,u:'sans unité',tol:0.005}],
+  traps:[{v:2.5,msg:'Tu as calculé H / h. Le rapport frontal est R<sub>f</sub> = <b>h / H</b>.'}],hint:'R<sub>f</sub> = h / H.',explain:'R<sub>f</sub> = 3,0 / 7,5 = 0,40 : sans unité, entre 0 et 1.'},
+ {type:'mcq',prompt:'Un élève trouve R<sub>f</sub> = 1,4. Que penses-tu de ce résultat ?',
+  options:[ok('Impossible : h ≤ H donc 0 ≤ R<sub>f</sub> ≤ 1 (il a sans doute inversé h et H).'),ko('Possible si la tache est très foncée.','La couleur n\'intervient pas : une tache ne dépasse pas le front.'),ko('Possible si l\'éluant est très efficace.','Le front est la limite maximale atteinte par l\'éluant.')]},
+ {type:'cloze',prompt:'<b>Tests chimiques.</b> Associe chaque espèce à son test et à son résultat positif.',text:'Eau → {0}<br>Dioxyde de carbone → {1}<br>Dioxygène → {2}<br>Dihydrogène → {3}',
+  slots:[{opts:['sulfate de cuivre anhydre : blanc → bleu','eau de chaux : se trouble','bûchette incandescente : ravivée','allumette enflammée : « pop »'],ans:'sulfate de cuivre anhydre : blanc → bleu'},
+         {opts:['sulfate de cuivre anhydre : blanc → bleu','eau de chaux : se trouble','bûchette incandescente : ravivée','allumette enflammée : « pop »'],ans:'eau de chaux : se trouble'},
+         {opts:['sulfate de cuivre anhydre : blanc → bleu','eau de chaux : se trouble','bûchette incandescente : ravivée','allumette enflammée : « pop »'],ans:'bûchette incandescente : ravivée'},
+         {opts:['sulfate de cuivre anhydre : blanc → bleu','eau de chaux : se trouble','bûchette incandescente : ravivée','allumette enflammée : « pop »'],ans:'allumette enflammée : « pop »'}]},
+ {type:'mcq',prompt:`📖 <b>Exercice 8.</b> On chauffe deux solides A et B et on relève leur température (courbes ci-dessous). Lequel est un <b>corps pur</b> ?${curveSVG()}`,
+  options:[ok('A : un palier de température apparaît pendant la fusion.'),ko('B : sa température augmente régulièrement.','Pour un corps pur, la température reste constante pendant le changement d\'état.'),ko('Les deux.','Un seul des deux présente un palier.')],
+  explain:'Corps pur → changement d\'état à température constante (palier). B n\'a pas de palier : c\'est un mélange.'},
+ {type:'num',prompt:'D\'après les courbes ci-dessus, quelle est la température de fusion de A ?',unitText:'°C',answers:[{v:55,tol:2}],hint:'C\'est la température du palier.'},
+ {type:'mcq',prompt:'À 70 °C, dans quel état physique se trouve A (courbes ci-dessus) ?',
+  options:[ok('Liquide : 70 °C est supérieure à sa température de fusion (55 °C).'),ko('Solide.','T > T<sub>fus</sub> : le solide a déjà fondu.'),ko('Gaz.','Le gaz apparaîtrait au-dessus de la température d\'ébullition, qu\'on n\'a pas atteinte ici.')]},
+ {type:'mcq',prompt:'📖 <b>Exercice 9.</b> Le mercure a pour température de fusion −38,8 °C et l\'argent 961,8 °C. À 20 °C, un métal coule et forme une flaque. Lequel est-ce ?',
+  options:[ok('Le mercure : 20 °C > −38,8 °C, il est liquide.'),ko('L\'argent.','20 °C est inférieure à 961,8 °C : l\'argent est solide à 20 °C.')],
+  explain:'Règle : T &lt; T<sub>fus</sub> → solide ; T &gt; T<sub>fus</sub> → liquide.'},
+ {type:'cloze',prompt:'<b>Formules.</b>',text:'Masse volumique : ρ = {0}. Densité : d = {1}, sans unité.',
+  slots:[{opts:['m / V','V / m','m × V'],ans:'m / V'},{opts:['ρ / ρeau','ρeau / ρ','ρ × ρeau'],ans:'ρ / ρeau'}]},
+ {type:'num',prompt:'ρ(eau) = 1,00 g·mL⁻¹. Exprime-la en <b>kg·m⁻³</b>.',unitText:'kg·m⁻³',answers:[{v:1000,tol:1}],traps:[{v:1,tol:0.01,msg:'1 g·mL⁻¹ = 1000 kg·m⁻³ : il faut multiplier par 1000.'}],hint:'1 g·mL⁻¹ = 1000 kg·m⁻³'},
+ {type:'mcq',prompt:'Le cyclohexane a une masse volumique de 0,78 g·mL⁻¹. Sa densité est 0,78. Que se passe-t-il sur l\'eau ?',
+  options:[ok('Il flotte (d < 1 : moins dense que l\'eau).'),ko('Il coule.','Il coulerait si d &gt; 1.')]},
+ {type:'mcq',prompt:'📖 <b>Exercice 12.</b> L\'étiquette de l\'éther diéthylique porte le pictogramme « flamme » (H224), un point d\'exclamation (nocif) et T<sub>éb</sub> = 34 °C. Quelle précaution prendre ?',
+  options:[ok('Travailler loin de toute flamme, sous hotte ou en local ventilé, avec blouse, gants et lunettes.'),
+           ko('Chauffer le liquide pour l\'évaporer plus vite.','Extrêmement inflammable : jamais près d\'une source de chaleur.'),
+           ko('Laisser le flacon ouvert pour évacuer les vapeurs.','Ses vapeurs sont nocives et inflammables : on referme le flacon après usage.')]}
+];
+
+/* ---- Quiz III : quantifier ---- */
+const quiz3=[
+ {type:'cloze',prompt:'<b>Composition de l\'air</b> (en volume).',text:'L\'air contient environ {0} % de diazote, {1} % de dioxygène et {2} % d\'autres gaz.',
+  slots:[{opts:['78','21','1'],ans:'78'},{opts:['78','21','1'],ans:'21'},{opts:['78','21','1'],ans:'1'}]},
+ {type:'mcq',prompt:'Pour calculer %m(E) = (m<sub>E</sub> / m<sub>tot</sub>) × 100, il faut que m<sub>E</sub> et m<sub>tot</sub> soient…',
+  options:[ok('exprimées dans la même unité.'),ko('exprimées en grammes uniquement.','Peu importe l\'unité, pourvu que ce soit la même (mg et mg, ou g et g…).'),ko('de valeurs proches.','Ce n\'est pas une condition.')]},
+ {type:'num',prompt:'📖 <b>Côté maths.</b> 50 mg de sérum physiologique contiennent 0,45 mg de chlorure de sodium. Quel est le pourcentage massique en chlorure de sodium ?',unitText:'%',answers:[{v:0.9,tol:0.005}],
+  traps:[{v:0.009,tol:0.0005,msg:'0,0090 est la fraction : il faut encore la multiplier par 100.'},{v:111,tol:1,msg:'Tu as divisé 50 par 0,45 : c\'est %m = m<sub>E</sub> / m<sub>tot</sub> × 100.'}],hint:'(0,45 / 50) × 100',explain:'%m = (0,45 / 50) × 100 = 0,90 %.'},
+ {type:'num',prompt:'📖 <b>Exercice résolu 1.</b> Un mélange trimix 14/55 contient 14 % de dioxygène et 55 % d\'hélium en volume ; le reste est du diazote. Quel est le pourcentage volumique de diazote ?',unitText:'%',answers:[{v:31,tol:0.2}],hint:'Le total fait 100 %.',explain:'100 − (14 + 55) = 31 %. Moins de dioxygène et de diazote que dans l\'air : effets toxiques limités.'},
+ {type:'num',prompt:'Une bouteille de trimix a un volume de 20 L. Quel volume d\'hélium contient-elle ? (55 % en volume)',unitText:'L',answers:[{v:11,tol:0.1}],
+  traps:[{v:1100,tol:5,msg:'Tu as multiplié par 55 sans diviser par 100 : 55 % = 0,55.'}],hint:'V(He) = 55 / 100 × 20',explain:'V(He) = 0,55 × 20 = 11 L.'}
+];
+
+/* ---- Exercice 1 (guidé) : ρ et d ---- */
+const ctx1={};
+const steps1=[
+ {title:'Quelle masse correspond au liquide seul ?',q:{type:'mcq',prompt:'La balance indique la masse de la fiole <b>et</b> du liquide. Comment obtenir la masse du liquide ?',
+   options:[ok('m<sub>liquide</sub> = m − m<sub>0</sub>'),ko('m<sub>liquide</sub> = m + m<sub>0</sub>','On ajouterait la fiole une deuxième fois.'),ko('m<sub>liquide</sub> = m','m comprend aussi la masse de la fiole vide.')]}},
+ {title:'Calculer la masse du liquide',q:{type:'num',prompt:'m<sub>liquide</sub> = 104,9 − 61,5 = ?',unitText:'g',answers:[{v:43.4,tol:0.05}],
+   traps:[{v:166.4,tol:0.2,msg:'Tu as additionné. Il faut <b>retrancher</b> la masse de la fiole vide.'},{v:104.9,tol:0.1,msg:'C\'est la masse fiole + liquide.'}],hint:'104,9 − 61,5',explain:'m<sub>liquide</sub> = <b>43,4 g</b>.'}},
+ {title:'Choisir la formule',q:{type:'mcq',prompt:'Quelle relation donne la masse volumique ?',
+   options:[ok('ρ = m / V'),ko('ρ = V / m','C\'est l\'inverse : une masse par unité de volume.'),ko('ρ = m × V','On multiplie pour retrouver une masse (m = ρ × V).')],
+   explain:'Avec m en g et V en mL, ρ s\'exprime en g·mL⁻¹.'}},
+ {title:'Calculer la masse volumique',q:{type:'num',prompt:'ρ = m<sub>liquide</sub> / V = 43,4 / 50,0. Donne le résultat avec 3 chiffres significatifs.',units:['g·mL⁻¹','g','mL'],answers:[{v:0.868,u:'g·mL⁻¹',tol:0.002}],
+   traps:[{v:1.152,tol:0.003,msg:'Tu as calculé V / m. La masse volumique est <b>m / V</b>.'},{v:2.098,tol:0.004,msg:'Tu as utilisé la masse fiole + liquide (104,9 g) : utilise la masse du liquide seul.'}],
+   hint:'43,4 ÷ 50,0 = ?',explain:'ρ = 43,4 / 50,0 = <b>0,868 g·mL⁻¹</b>.'}},
+ {title:'En déduire la densité',q:{type:'num',prompt:'d = ρ / ρ<sub>eau</sub> avec ρ<sub>eau</sub> = 1,00 g·mL⁻¹. Calcule d.',unitText:'(sans unité)',answers:[{v:0.868,tol:0.002}],
+   traps:[{v:1.152,tol:0.003,msg:'Tu as inversé le rapport : d = ρ / ρ<sub>eau</sub>.'}],hint:'Les deux masses volumiques sont dans la même unité : elles se simplifient.',explain:'d = 0,868 / 1,00 = <b>0,868</b>, sans unité.'}},
+ {title:'Conclure',q:{type:'mcq',prompt:'Quelle conclusion est correcte ?',
+   options:[ok('Le liquide a pour masse volumique 0,868 g·mL⁻¹ et pour densité 0,868 : d &lt; 1, il flotte sur l\'eau.'),
+            ko('Le liquide a pour densité 0,868 g·mL⁻¹ : il coule.','La densité n\'a pas d\'unité, et d &lt; 1 signifie que le liquide flotte.'),
+            ko('Le liquide a pour masse volumique 0,868 : il flotte.','Il manque l\'unité de la masse volumique.')],
+   explain:'<b>Bilan :</b> masse du liquide → formule → calcul avec unité → densité (sans unité) → conclusion.'}}
+];
+
+/* ---- Exercice 2 (sans aide) ---- */
+const qs2=[
+ {type:'num',prompt:'<b>1.</b> Détermine la masse volumique du liquide en g·mL⁻¹.',units:['g·mL⁻¹','g','mL'],answers:[{v:1.38,u:'g·mL⁻¹',tol:0.01}],
+  traps:[{v:3.31,tol:0.02,msg:'Tu as utilisé la masse fiole + liquide (82,7 g) : retranche la masse de la fiole vide.'},{v:0.725,tol:0.01,msg:'Tu as calculé V / m : ρ = m / V.'}],hint:'Masse du liquide = 82,7 − 48,2.'},
+ {type:'num',prompt:'<b>2.</b> En déduire la densité du liquide.',unitText:'(sans unité)',answers:[{v:1.38,tol:0.01}]},
+ {type:'mcq',prompt:'<b>3.</b> Le liquide flotte-t-il sur l\'eau ?',options:[ok('Non, il coule : d &gt; 1.'),ko('Oui, il flotte.','Il flotterait si d &lt; 1.')]},
+ {type:'num',prompt:'<b>4.</b> Quelle est la masse de 200 mL de ce liquide ?',units:['g','kg','mL'],answers:[{v:276,u:'g',tol:2},{v:0.276,u:'kg',tol:0.002}],
+  traps:[{v:144.9,tol:1,msg:'Tu as divisé : m = ρ × V.'}],hint:'m = ρ × V'},
+ {type:'num',prompt:'<b>5.</b> Quel volume occupent 100 g de ce liquide ?',units:['mL','L','g'],answers:[{v:72.5,u:'mL',tol:0.4},{v:0.0725,u:'L',tol:0.0004}],
+  traps:[{v:138,tol:1,msg:'Tu as multiplié : V = m / ρ.'}],hint:'V = m / ρ'}
+];
+
+/* ---- Exercice 3 (guidé) : pourcentage massique ---- */
+const ctx3={};
+const steps3=[
+ {title:'Comprendre « 12 % massique »',q:{type:'cloze',prompt:'Complète.',text:'12 % massique signifie : 12 g d\'acide citrique pour 100 g de {0} (la masse totale du mélange).',
+   slots:[{opts:['solution','solvant','eau'],ans:'solution'}],explain:'%m(E) = m<sub>E</sub> / m<sub>tot</sub> × 100 : on rapporte à la masse <b>totale</b>.'}},
+ {title:'Masse volumique du produit',q:{type:'num',prompt:'d = 1,15 et ρ<sub>eau</sub> = 1,00 g·mL⁻¹. Calcule ρ = d × ρ<sub>eau</sub>.',units:['g·mL⁻¹','g','mL'],answers:[{v:1.15,u:'g·mL⁻¹',tol:0.005}],
+   hint:'La densité s\'obtient par d = ρ / ρ<sub>eau</sub>, donc ρ = d × ρ<sub>eau</sub>.',explain:'ρ = 1,15 × 1,00 = <b>1,15 g·mL⁻¹</b>.'}},
+ {title:'Masse de produit dans le flacon',q:{type:'num',prompt:'V = 500 mL. Calcule la masse totale m<sub>produit</sub> = ρ × V.',units:['g','kg','mL'],answers:[{v:575,u:'g',tol:1},{v:0.575,u:'kg',tol:0.001}],
+   traps:[{v:434.8,tol:1,msg:'Tu as divisé V par ρ. Pour une masse : m = ρ × V.'}],hint:'1,15 × 500',explain:'m<sub>produit</sub> = 1,15 × 500 = <b>575 g</b>.'}},
+ {title:'Convertir le pourcentage',q:{type:'num',prompt:'Écris 12 % sous forme de fraction décimale (12 / 100).',unitText:'(sans unité)',answers:[{v:0.12,tol:0.0005}],
+   traps:[{v:12,tol:0.1,msg:'12 est le pourcentage. 12 % = 12 / 100 = 0,12.'}],explain:'12 % = 12 / 100 = <b>0,12</b>.'}},
+ {title:'Masse d\'acide citrique',q:{type:'num',prompt:'m<sub>acide</sub> = 0,12 × m<sub>produit</sub> = 0,12 × 575. Calcule.',units:['g','kg','mL'],answers:[{v:69,u:'g',tol:0.5}],
+   traps:[{v:6900,tol:20,msg:'Tu as multiplié par 12 au lieu de 0,12 : le pourcentage se convertit d\'abord en fraction (÷ 100).'}],hint:'0,12 × 575',explain:'m<sub>acide</sub> = 0,12 × 575 = <b>69 g</b> (2 chiffres significatifs, comme 12 %).'}},
+ {title:'Conclure',q:{type:'mcq',prompt:'Quelle phrase de conclusion est correcte ?',
+   options:[ok('Le flacon de 500 mL contient 69 g d\'acide citrique.'),ko('Le flacon contient 69 %.','On cherche une masse (en g), pas un pourcentage.'),ko('Le flacon contient 575 g d\'acide citrique.','575 g est la masse de <i>tout</i> le produit.')],
+   explain:'<b>Bilan :</b> ρ = d × ρ<sub>eau</sub> → m<sub>tot</sub> = ρ × V → m<sub>E</sub> = %m ÷ 100 × m<sub>tot</sub>.'}}
+];
+
+/* ---- Exercice 4 (sans aide) ---- */
+const qs4=[
+ {type:'num',prompt:'<b>1.</b> Quelle est la masse de produit contenue dans le bidon ?',units:['g','kg','mL'],answers:[{v:2100,u:'g',tol:10},{v:2.1,u:'kg',tol:0.01}],
+  traps:[{v:1.05,tol:0.005,msg:'C\'est la masse volumique : il faut encore la multiplier par le volume (en mL).'}],hint:'ρ = d × ρ<sub>eau</sub> puis m = ρ × V, avec V en mL.'},
+ {type:'num',prompt:'<b>2.</b> Quelle est la masse de principe actif dans le bidon ?',units:['g','kg','mL'],answers:[{v:630,u:'g',tol:5},{v:0.63,u:'kg',tol:0.005}],
+  traps:[{v:63000,tol:200,msg:'Tu as multiplié par 30 au lieu de 0,30 (30 % = 30 / 100).'}],hint:'m<sub>actif</sub> = 30 / 100 × m<sub>produit</sub>'},
+ {type:'num',prompt:'<b>3.</b> On dissout 15 g de sel dans de l\'eau ; la solution obtenue a une masse de 250 g. Quel est le pourcentage massique en sel ?',unitText:'%',answers:[{v:6,tol:0.05}],
+  traps:[{v:0.06,tol:0.001,msg:'0,060 est la fraction : multiplie encore par 100.'},{v:15,tol:0.1,msg:'Attention : on rapporte à la masse <b>totale</b> de la solution (250 g).'}],hint:'(15 / 250) × 100'}
+];
+
+/* ---- Exercice 5 (guidé) : CCM ---- */
+Plate($('#fig5'),{W:5,H:8,lanes:[{name:'A',x:1.0,spots:[3.2]},{name:'B',x:2.5,spots:[6.0]},{name:'M',x:4.0,spots:[3.2,4.8]}]});
+const steps5=[
+ {title:'Corps pur ou mélange ?',q:{type:'mcq',prompt:'Combien de taches la voie M présente-t-elle, et que peut-on en conclure ?',
+   options:[ok('Deux taches : M est un mélange (au moins deux espèces).'),ko('Une seule tache : M est un corps pur.','Compte bien : il y a deux taches dans la voie M.'),ko('Deux taches : M est un corps pur.','Un corps pur ne donne qu\'une seule tache.')]}},
+ {title:'Lecture horizontale',q:{type:'cloze',prompt:'Touche les taches pour comparer leurs hauteurs (un trait orange apparaît).',text:'La tache de A est à la même hauteur qu\'une tache de M : A est {0} dans M. Aucune tache de M n\'est à la hauteur de la tache de B : B est {1} dans M.',
+   slots:[{opts:['présente','absente'],ans:'présente'},{opts:['présente','absente'],ans:'absente'}],explain:'Même hauteur (même plaque, mêmes conditions) → compatible avec la même espèce.'}},
+ {title:'Mesurer H',q:{type:'num',prompt:'Touche le front de l\'éluant. Quelle distance H a-t-il parcourue depuis la ligne de dépôt ?',unitText:'cm',answers:[{v:8,tol:0.15}],hint:'Touche la ligne pointillée bleue : la valeur s\'affiche sous le schéma.',explain:'H = <b>8,0 cm</b>.'}},
+ {title:'Mesurer h',q:{type:'num',prompt:'Touche la tache de A. Quelle distance h a-t-elle parcourue depuis la ligne de dépôt ?',unitText:'cm',answers:[{v:3.2,tol:0.15}],explain:'h(A) = <b>3,2 cm</b>.'}},
+ {title:'Calculer le rapport frontal',q:{type:'num',prompt:'Calcule R<sub>f</sub>(A) = h / H.',units:['sans unité','cm'],answers:[{v:0.4,u:'sans unité',tol:0.01}],
+   traps:[{v:2.5,tol:0.02,msg:'Tu as calculé H / h : R<sub>f</sub> = h / H, et il est toujours ≤ 1.'}],hint:'3,2 ÷ 8,0',explain:'R<sub>f</sub> = 3,2 / 8,0 = <b>0,40</b>, sans unité.'}},
+ {title:'Interpréter la tache restante',q:{type:'mcq',prompt:'La voie M possède une deuxième tache, à 4,8 cm. Que peut-on dire ?',
+   options:[ok('Elle ne correspond ni à A ni à B : M contient une autre espèce, non identifiée.'),ko('Elle correspond à B.','La tache de B est à 6,0 cm, pas à 4,8 cm.'),ko('Elle prouve que A est absent.','A est bien présent (tache à 3,2 cm).')],
+   explain:'<b>Bilan :</b> M est un mélange qui contient A, pas B, et au moins une autre espèce inconnue.'}}
+];
+
+/* ---- Exercice 6 (sans aide) ---- */
+Plate($('#fig6'),{W:8,H:7,lanes:[{name:'C',x:1.0,spots:[5.6]},{name:'M',x:2.5,spots:[2.1]},{name:'E',x:4.0,spots:[3.5]},{name:'L',x:5.5,spots:[6.3]},{name:'S',x:7.0,spots:[1.4,4.2,5.6,6.3]}]});
+const qs6=[
+ {type:'cloze',prompt:'<b>1.</b> Quelles références sont présentes dans S ?',text:'Citral : {0} · menthol : {1} · eucalyptol : {2} · limonène : {3}',
+  slots:[{opts:['présent','absent'],ans:'présent'},{opts:['présent','absent'],ans:'absent'},{opts:['présent','absent'],ans:'absent'},{opts:['présent','absent'],ans:'présent'}]},
+ {type:'num',prompt:'<b>2.</b> Calcule le rapport frontal du limonène.',units:['sans unité','cm'],answers:[{v:0.9,u:'sans unité',tol:0.01}],
+  traps:[{v:1.11,tol:0.02,msg:'Tu as inversé h et H : R<sub>f</sub> = h / H ≤ 1.'}],hint:'Mesure h sur la voie L et H sur le front.'},
+ {type:'mcq',prompt:'<b>3.</b> S est-elle un corps pur ou un mélange ?',options:[ok('Un mélange : S donne 4 taches.'),ko('Un corps pur.','Un corps pur ne donnerait qu\'une seule tache.')]},
+ {type:'mcq',prompt:'<b>4.</b> Peut-on affirmer que S ne contient que du citral et du limonène ?',
+  options:[ok('Non : deux autres taches ne correspondent à aucune référence.'),ko('Oui, puisque ce sont les seules références présentes.','S contient 4 taches : deux espèces restent non identifiées.')]}
+];
+
+/* ---- Défi 1 : lait ---- */
+const qsDefi=[
+ {type:'mcq',prompt:'<b>1.</b> Le lait est-il un corps pur ou un mélange ?',options:[ok('Un mélange (eau, matières grasses, protéines, sucres…).'),ko('Un corps pur.','Le lait contient de nombreuses espèces chimiques.')]},
+ {type:'num',prompt:'<b>2.</b> Quelle est la masse de lait contenue dans le bidon ?',units:['kg','g','L'],answers:[{v:5.1,u:'kg',tol:0.005},{v:5100,u:'g',tol:5}],
+  traps:[{v:8.15,tol:0.01,msg:'8,15 kg est la masse du bidon <b>plein</b> : retranche la masse du bidon vide.'}],hint:'m<sub>lait</sub> = 8,15 − 3,05'},
+ {type:'num',prompt:'<b>3.</b> Calcule la masse volumique du lait testé en g·L⁻¹.',units:['g·L⁻¹','kg·L⁻¹','g·mL⁻¹'],answers:[{v:1020,u:'g·L⁻¹',tol:5},{v:1.02,u:'kg·L⁻¹',tol:0.005},{v:1.02,u:'g·mL⁻¹',tol:0.005}],
+  traps:[{v:1630,tol:5,msg:'Tu as utilisé la masse du bidon plein : prends la masse du lait seul.'}],hint:'ρ = m / V avec V = 5,0 L ; 5,10 kg = 5100 g.'},
+ {type:'mcq',prompt:'<b>4.</b> Le lait testé a-t-il pu être coupé à l\'eau ? Argumente.',
+  options:[ok('Oui, c\'est possible : ρ ≈ 1,02 × 10³ g·L⁻¹ est inférieure à 1,03 × 10³ g·L⁻¹, et l\'eau (1,00 × 10³ g·L⁻¹) est moins dense que le lait.'),
+           ko('Non : 1,02 × 10³ est très proche de 1,03 × 10³.','L\'écart (≈ 10 g·L⁻¹) est plus grand que l\'incertitude de la balance (10 g pour 5 L ≈ 2 g·L⁻¹).'),
+           ko('Oui, car la masse volumique du lait testé est supérieure à celle du lait pur.','C\'est l\'inverse : elle est inférieure.')],
+  explain:'Balance précise à 10 g près : m = 5,10 kg ± 0,01 kg, soit ρ entre 1,018 et 1,022 kg·L⁻¹, toujours &lt; 1,03 kg·L⁻¹.'}
+];
+
+/* ---- Défi 2 : protocole ---- */
+const PROT=['Se protéger : blouse, gants, lunettes','Prélever un volume connu de solution (pipette jaugée)','Peser la masse correspondante (balance tarée)','Calculer ρ = m / V puis d = ρ / ρeau','Lire sur le graphique le pourcentage associé à d'];
+const qsDefi2=[
+ {type:'cloze',prompt:'Remets les étapes du protocole dans l\'ordre.',text:'① {0}<br>② {1}<br>③ {2}<br>④ {3}<br>⑤ {4}',
+  slots:PROT.map(p=>({opts:PROT,ans:p})),explain:'On mesure une grandeur facile (masse d\'un volume connu) pour obtenir la densité, puis on lit le pourcentage massique sur la courbe d = f(%m). Pour fiabiliser : répéter la mesure à température constante.'},
+ {type:'num',prompt:'Application : une solution a une densité d = 1,20 (lue pour 50 % sur le graphique). Quelle masse de peroxyde d\'hydrogène contient 1,0 L de cette solution ? (m = ρ × V, puis × 50 %)',units:['g','kg','mL'],answers:[{v:600,u:'g',tol:5},{v:0.6,u:'kg',tol:0.005}],
+  traps:[{v:1200,tol:10,msg:'1,2 × 10³ g est la masse de <i>toute</i> la solution : il faut encore prendre 50 % de cette masse.'}],hint:'ρ = 1,20 g·mL⁻¹ ; V = 1000 mL ; m<sub>solution</sub> = 1200 g.',explain:'m(solution) = 1,20 × 1000 = 1,2 × 10³ g ; m(H₂O₂) = 0,50 × 1,2 × 10³ = <b>6,0 × 10² g</b>.'}
+];
+
+/* ---------- montage ---------- */
+function mountList(sel,qs){ const host=$(sel); Prog.add(qs.length); qs.forEach(q=>host.appendChild(makeQ(q,{}).el)); }
+mountList('#quiz1',quiz1); mountList('#quiz2',quiz2); mountList('#quiz3',quiz3);
+guided($('#ex1'),steps1,ctx1);
+listQ($('#ex2'),qs2);
+guided($('#ex3'),steps3,ctx3);
+listQ($('#ex4'),qs4);
+guided($('#ex5'),steps5,{});
+listQ($('#ex6'),qs6);
+listQ($('#defiq'),qsDefi);
+listQ($('#defiq2'),qsDefi2);
+
+/* ---------- entraînement express ---------- */
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const gens=[
+  ()=>{const v=pick([0.25,0.5,0.75,1.25,2,3.5]);return{p:`Convertis ${String(v).replace('.',',')} L en mL.`,a:v*1000,u:'mL',tip:'1 L = 1000 mL'};},
+  ()=>{const v=pick([250,500,750,1500,80,2000]);return{p:`Convertis ${v} mL en L.`,a:v/1000,u:'L',tip:'1 mL = 0,001 L'};},
+  ()=>{const v=pick([0.65,1.5,2.4,3.675,0.2]);return{p:`Convertis ${String(v).replace('.',',')} kg en g.`,a:v*1000,u:'g',tip:'1 kg = 1000 g'};},
+  ()=>{const v=pick([0.79,0.92,1.03,1.23,0.71]);return{p:`Convertis ${String(v).replace('.',',')} g·mL⁻¹ en kg·m⁻³.`,a:v*1000,u:'kg·m⁻³',tip:'1 g·mL⁻¹ = 1000 kg·m⁻³'};},
+  ()=>{const v=pick([790,915,1000,1230,710]);return{p:`Convertis ${v} kg·m⁻³ en g·mL⁻¹.`,a:v/1000,u:'g·mL⁻¹',tip:'÷ 1000'};},
+  ()=>{const [m,V]=pick([[18.2,20.0],[45,50],[27,30],[39.5,50],[8,10]]);return{p:`Masse volumique : m = ${String(m).replace('.',',')} g et V = ${String(V).replace('.',',')} mL. Calcule ρ.`,a:Math.round(m/V*1000)/1000,u:'g·mL⁻¹',tip:'ρ = m / V (3 décimales max)'};},
+  ()=>{const r=pick([0.78,0.915,1.23,0.92,1.03]);return{p:`Un liquide a ρ = ${String(r).replace('.',',')} g·mL⁻¹. Quelle est sa densité ?`,a:r,u:'(sans unité)',tip:'d = ρ / ρeau avec ρeau = 1,00 g·mL⁻¹'};},
+  ()=>{const [h,H]=pick([[2.4,6.0],[3.0,7.5],[4.5,6.0],[1.5,5.0],[6.3,7.0]]);return{p:`CCM : h = ${String(h).replace('.',',')} cm et H = ${String(H).replace('.',',')} cm. Calcule R_f.`,a:Math.round(h/H*100)/100,u:'(sans unité)',tip:'R_f = h / H'};},
+  ()=>{const [m,M]=pick([[15,60],[12.5,125],[9,150],[30,120],[21,100]]);return{p:`Pourcentage massique : ${String(m).replace('.',',')} g d'une espèce dans ${M} g de mélange.`,a:Math.round(m/M*10000)/100,u:'%',tip:'(m_E / m_tot) × 100'};}
+];
+let cur=null,streak=0;
+function newDrill(first){
+  cur=pick(gens)(); $('#dq').textContent=cur.p; $('#du').textContent=cur.u; $('#di').value=''; $('#di').classList.remove('ok','ko'); $('#dfb').textContent=''; if(!first) $('#di').focus({preventScroll:true});
+}
+function checkDrill(){
+  const v=parseNum($('#di').value);
+  if(isNaN(v)){ $('#dfb').innerHTML='<span class="bad">Écris un nombre.</span>'; return; }
+  if(Math.abs(v-cur.a)<=Math.max(0.005,Math.abs(cur.a)*0.002)){ streak++; $('#streak').textContent='Série : '+streak; $('#di').classList.add('ok'); $('#dfb').innerHTML='<span class="good">✔ Bravo !</span>'; setTimeout(newDrill,700); }
+  else { streak=0; $('#streak').textContent='Série : 0'; $('#di').classList.add('ko'); $('#dfb').innerHTML=`<span class="bad">Pas tout à fait. Rappel : ${cur.tip}.</span>`; }
+}
+$('#dv').addEventListener('click',checkDrill);
+$('#di').addEventListener('keydown',e=>{ if(e.key==='Enter') checkDrill(); });
+$('#dn').addEventListener('click',()=>{ streak=0; $('#streak').textContent='Série : 0'; newDrill(); });
+newDrill(true);
+Prog.paint();
+
+</script>
+</body>
+</html>
