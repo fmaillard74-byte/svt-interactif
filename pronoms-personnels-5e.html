@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personal pronouns – 5ème</title>
+<style>
+  :root{--bg:#f6f7fb;--card:#fff;--ink:#1f2937;--muted:#6b7280;--accent:#2563eb;--ok:#15803d;--okbg:#dcfce7;--ko:#b91c1c;--kobg:#fee2e2;--line:#e5e7eb}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  header{background:var(--accent);color:#fff;padding:22px 16px;text-align:center}
+  header h1{margin:0;font-size:1.6rem}
+  header p{margin:6px 0 0;opacity:.9}
+  main{max-width:780px;margin:0 auto;padding:16px}
+  .memo{background:#fff8e1;border-left:5px solid #f59e0b;border-radius:8px;padding:12px 16px;margin-bottom:18px}
+  .memo table{border-collapse:collapse;margin-top:6px;width:100%}
+  .memo th,.memo td{border:1px solid #f3d98b;padding:4px 8px;text-align:center;font-size:.95rem}
+  .memo th{background:#fdecb5}
+  section.ex{background:var(--card);border-radius:12px;padding:16px;margin-bottom:18px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+  section.ex h2{margin:0 0 4px;font-size:1.2rem;color:var(--accent)}
+  .consigne{color:var(--muted);margin:0 0 12px}
+  ol.items{padding-left:1.6em;margin:0}
+  ol.items li{padding:8px 4px;border-bottom:1px solid var(--line)}
+  ol.items li:last-child{border-bottom:0}
+  select,input[type=text]{font:inherit;padding:4px 8px;border:2px solid #cbd5e1;border-radius:8px;background:#fff;color:var(--ink)}
+  input[type=text]{width:7.5em;text-align:center}
+  select:focus,input[type=text]:focus{outline:none;border-color:var(--accent)}
+  li.ok select,li.ok input{border-color:var(--ok);background:var(--okbg)}
+  li.ko select,li.ko input{border-color:var(--ko);background:var(--kobg)}
+  li.ok::marker{color:var(--ok)} li.ko::marker{color:var(--ko)}
+  .qcm label{display:block;padding:6px 10px;margin:4px 0;border:2px solid var(--line);border-radius:8px;cursor:pointer}
+  .qcm label:hover{border-color:#93c5fd}
+  .qcm input{margin-right:8px}
+  .qcm label.sel-ok{border-color:var(--ok);background:var(--okbg)}
+  .qcm label.sel-ko{border-color:var(--ko);background:var(--kobg)}
+  .qcm label.answer{border-color:var(--ok);border-style:dashed}
+  .q{font-weight:600;margin-bottom:4px}
+  .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+  button{font:inherit;border:0;border-radius:8px;padding:8px 14px;cursor:pointer;background:var(--accent);color:#fff}
+  button.sec{background:#e5e7eb;color:var(--ink)}
+  button:hover{filter:brightness(.95)}
+  .score{font-weight:700;margin-left:auto}
+  .ans{color:var(--ok);font-weight:600;margin-left:8px;font-size:.92rem}
+  .total{text-align:center;font-size:1.2rem;font-weight:700;padding:14px;background:#fff;border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+  u{text-decoration-thickness:2px;text-underline-offset:3px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Personal pronouns</h1>
+  <p>Les pronoms personnels – anglais 5ème</p>
+</header>
+<main>
+  <div class="memo">
+    <strong>À retenir</strong>
+    <table>
+      <tr><th>Sujet</th><td>I</td><td>you</td><td>he</td><td>she</td><td>it</td><td>we</td><td>you</td><td>they</td></tr>
+      <tr><th>Complément</th><td>me</td><td>you</td><td>him</td><td>her</td><td>it</td><td>us</td><td>you</td><td>them</td></tr>
+    </table>
+    <small>Le pronom sujet est placé <em>avant</em> le verbe (<em>She</em> plays). Le pronom complément est placé <em>après</em> le verbe ou une préposition (I like <em>her</em> / Look at <em>them</em>).</small>
+  </div>
+  <div id="app"></div>
+  <div class="total" id="total"></div>
+</main>
+
+<script>
+const SUBJ = ["I","you","he","she","it","we","they"];
+const OBJ  = ["me","you","him","her","it","us","them"];
+
+const EXOS = [
+ { type:"select", title:"Exercice 1 – Menu déroulant : pronoms sujets",
+   consigne:"Choisis le pronom sujet qui convient dans chaque menu.", options:SUBJ,
+   items:[
+    ["My sister is a nurse. ___ works at the hospital.","she"],
+    ["My brother and I play football. ___ love sports.","we"],
+    ["The cat is on the sofa. ___ is sleeping.","it"],
+    ["Mr Smith is our teacher. ___ is very kind.","he"],
+    ["Lucy and Tom are my friends. ___ live in London.","they"],
+    ["“Are ___ ready, Paul?” asks the teacher.","you"],
+    ["My name is Emma. ___ am twelve years old.","i"],
+    ["My parents are at work. ___ come home at six.","they"],
+    ["This is my new bike. ___ is red.","it"],
+    ["Anna and you are in 5B. ___ are good friends.","you"]
+   ]},
+ { type:"select", title:"Exercice 2 – Menu déroulant : pronoms compléments",
+   consigne:"Choisis le pronom complément qui convient dans chaque menu.", options:OBJ,
+   items:[
+    ["I love this book. I read ___ every night.","it"],
+    ["Look at Sarah! Can you help ___?","her"],
+    ["My parents are kind. I always listen to ___.","them"],
+    ["Tom is my cousin. I often play with ___.","him"],
+    ["“Mum, can you help ___ with my homework?”","me"],
+    ["My friends and I are hungry. Mrs Brown makes ___ a sandwich.","us"],
+    ["I don't know these boys. Do you know ___?","them"],
+    ["“Where are my keys?” “I can't find ___.”","them"],
+    ["This is Mr Jones. We like ___ a lot.","him"],
+    ["I'm talking to you. Can you hear ___?","me"]
+   ]},
+ { type:"input", title:"Exercice 3 – Écris le pronom (sans menu)",
+   consigne:"Écris le pronom personnel manquant (sujet ou complément).",
+   items:[
+    ["Paul is tall. ___ plays basketball.","he"],
+    ["I like Anna. I often talk to ___.","her"],
+    ["Our teachers are strict, but we like ___.","them"],
+    ["My mum and I go shopping. ___ buy clothes.","we"],
+    ["Where is the cake? I want to eat ___.","it"],
+    ["Tom, ___ are my best friend.","you"],
+    ["Look at those birds! ___ are beautiful.","they"],
+    ["My uncle lives in Spain. We visit ___ in summer.","him"],
+    ["I'm in her class. Mrs Lee gives ___ a lot of homework.","me"],
+    ["Mia is my sister and Leo is my brother. ___ are twins.","they"]
+   ]},
+ { type:"qcm", title:"Exercice 4 – QCM",
+   consigne:"Choisis la bonne réponse.",
+   items:[
+    ["Which pronoun replaces “Anna and Tom” as the subject?",["it","they","them","we"],1],
+    ["I see my friends every day. → I see ___ every day.",["they","we","them","us"],2],
+    ["Which sentence is correct?",["Him is my brother.","He is my brother.","His is my brother."],1],
+    ["Give the ball to Lisa. → Give the ball to ___.",["she","hers","her","it"],2],
+    ["Which pronoun is used for a thing or an animal?",["he","she","it","they"],2],
+    ["“Tom and I” = ___",["they","you","us","we"],3],
+    ["Which sentence is correct?",["Me like pizza.","Mine like pizza.","I like pizza."],2],
+    ["The teacher speaks to you and me. → The teacher speaks to ___.",["we","us","them","you"],1]
+   ]},
+ { type:"input", title:"Exercice 5 – Remplace le groupe souligné",
+   consigne:"Remplace le groupe de mots souligné par un pronom personnel.",
+   items:[
+    ["<u>Maria and I</u> are late. → ___ are late.","we"],
+    ["<u>The children</u> are in the garden. → ___ are in the garden.","they"],
+    ["I know <u>Lisa</u>. → I know ___.","her"],
+    ["<u>The pen</u> is blue. → ___ is blue.","it"],
+    ["I like <u>Tom and Sue</u>. → I like ___.","them"],
+    ["<u>Mark and you</u> are late. → ___ are late.","you"],
+    ["The teacher calls <u>Jack and me</u>. → The teacher calls ___.","us"],
+    ["I love <u>my grandfather</u>. → I love ___.","him"],
+    ["<u>Alice</u> is my friend. → ___ is my friend.","she"],
+    ["Do you see <u>the girls</u>? → Do you see ___?","them"]
+   ]}
+];
+
+const scores = {};
+const norm = s => (s||"").trim().toLowerCase().replace(/[.!?,;]+$/,"");
+const esc = s => s;  // contenu écrit par l'enseignant : HTML autorisé (balises <u>)
+const disp = a => a==="i" ? "I" : a;
+
+function build(){
+  const app = document.getElementById("app");
+  EXOS.forEach((ex,n)=>{
+    const sec = document.createElement("section");
+    sec.className = "ex"; sec.id = "ex"+n;
+    let html = `<h2>${ex.title}</h2><p class="consigne">${ex.consigne}</p>`;
+    if(ex.type==="qcm"){
+      html += `<div class="qcm">` + ex.items.map((it,i)=>
+        `<div class="qitem" data-i="${i}"><div class="q">${i+1}. ${it[0]}</div>` +
+        it[1].map((o,j)=>`<label><input type="radio" name="q${n}_${i}" value="${j}">${o}</label>`).join("") + `</div>`
+      ).join("") + `</div>`;
+    } else {
+      html += `<ol class="items">` + ex.items.map((it,i)=>{
+        let field;
+        if(ex.type==="select"){
+          field = `<select aria-label="réponse ${i+1}"><option value="">…</option>` +
+            ex.options.map(o=>`<option value="${o.toLowerCase()}">${o}</option>`).join("") + `</select>`;
+        } else {
+          field = `<input type="text" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="réponse ${i+1}">`;
+        }
+        return `<li data-i="${i}">${it[0].replace("___", field)}</li>`;
+      }).join("") + `</ol>`;
+    }
+    html += `<div class="bar"><button class="check">Vérifier</button><button class="sec show">Voir les réponses</button><button class="sec reset">Recommencer</button><span class="score" aria-live="polite"></span></div>`;
+    sec.innerHTML = html;
+    app.appendChild(sec);
+    sec.querySelector(".check").onclick = ()=>check(n,false);
+    sec.querySelector(".show").onclick  = ()=>check(n,true);
+    sec.querySelector(".reset").onclick = ()=>reset(n);
+  });
+  updateTotal();
+}
+
+function check(n, reveal){
+  const ex = EXOS[n], sec = document.getElementById("ex"+n);
+  let good = 0;
+  if(ex.type==="qcm"){
+    sec.querySelectorAll(".qitem").forEach(div=>{
+      const i = +div.dataset.i, right = ex.items[i][2];
+      const labels = div.querySelectorAll("label");
+      const chosen = div.querySelector("input:checked");
+      labels.forEach(l=>l.classList.remove("sel-ok","sel-ko","answer"));
+      if(chosen){
+        const ok = +chosen.value === right;
+        if(ok) good++;
+        chosen.parentElement.classList.add(ok?"sel-ok":"sel-ko");
+      }
+      if(reveal) labels[right].classList.add("answer");
+    });
+  } else {
+    sec.querySelectorAll("li").forEach(li=>{
+      const i = +li.dataset.i, field = li.querySelector("select,input");
+      const right = ex.items[i][1];
+      li.classList.remove("ok","ko");
+      li.querySelectorAll(".ans").forEach(x=>x.remove());
+      const v = norm(field.value);
+      if(v){
+        const ok = v === right;
+        li.classList.add(ok?"ok":"ko");
+        if(ok) good++;
+      }
+      if(reveal && v !== right){
+        const s = document.createElement("span");
+        s.className = "ans"; s.textContent = "→ " + disp(right);
+        li.appendChild(s);
+      }
+    });
+  }
+  scores[n] = good;
+  sec.querySelector(".score").textContent = `Score : ${good} / ${ex.items.length}`;
+  updateTotal();
+}
+
+function reset(n){
+  const sec = document.getElementById("ex"+n);
+  sec.querySelectorAll("select").forEach(s=>s.value="");
+  sec.querySelectorAll("input[type=text]").forEach(s=>s.value="");
+  sec.querySelectorAll("input[type=radio]").forEach(s=>s.checked=false);
+  sec.querySelectorAll("li").forEach(li=>li.classList.remove("ok","ko"));
+  sec.querySelectorAll(".ans").forEach(x=>x.remove());
+  sec.querySelectorAll("label").forEach(l=>l.classList.remove("sel-ok","sel-ko","answer"));
+  sec.querySelector(".score").textContent = "";
+  delete scores[n];
+  updateTotal();
+}
+
+function updateTotal(){
+  const done = Object.keys(scores).length;
+  const got = Object.values(scores).reduce((a,b)=>a+b,0);
+  const max = Object.keys(scores).reduce((a,k)=>a+EXOS[k].items.length,0);
+  document.getElementById("total").textContent =
+    done ? `Total : ${got} / ${max} (${done} exercice${done>1?"s":""} vérifié${done>1?"s":""} sur ${EXOS.length})`
+         : "Fais les exercices puis clique sur « Vérifier ».";
+}
+build();
+</script>
+</body>
+</html>
