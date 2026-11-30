@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADN – Révision interactive</title>
+<style>
+:root{
+  --bg:#f4f6f8;--card:#fff;--ink:#1d2430;--mut:#5d6877;--line:#d5dbe3;
+  --acc:#1f7a5a;--acc-ink:#fff;--acc2:#e6f3ed;
+  --ok:#1b8a4b;--okbg:#e1f5e8;--ko:#c0392b;--kobg:#fbe5e2;--sel:#fff1bf;
+  --A:#e0566f;--T:#3f7fd6;--G:#2fa36b;--C:#e0a030;
+  --cell:#fdf1dc;--nuc:#e8dcf6;--chr:#7d5fb0;--phos:#f2c14e;--sugar:#9ab6d9;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#12161b;--card:#1b222a;--ink:#e8edf2;--mut:#9aa7b5;--line:#364352;
+  --acc:#4cc59a;--acc-ink:#0d1a15;--acc2:#1d3a31;--ok:#52d081;--okbg:#17372a;--ko:#ff7a6b;--kobg:#431f1b;--sel:#54460f;
+  --cell:#3a3020;--nuc:#3a3050;--chr:#b79de0;--phos:#d9a93a;--sugar:#6e8db3;}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:40px}
+header{padding:16px 16px 6px}
+header h1{margin:0;font-size:1.35rem}
+header p{margin:2px 0 0;color:var(--mut);font-size:.9rem}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:8px 12px;border-bottom:1px solid var(--line);scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:.9rem;cursor:pointer}
+nav button.on{background:var(--acc);color:var(--acc-ink);border-color:var(--acc);font-weight:600}
+main{max-width:640px;margin:0 auto;padding:12px}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
+.card h2{margin:0 0 4px;font-size:1.05rem}
+.hint{color:var(--mut);font-size:.88rem;margin:0 0 10px}
+svg{display:block;width:100%;height:auto}
+.bank{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px;padding:8px;background:var(--acc2);border-radius:10px;min-height:44px}
+.chip{border:1px solid var(--acc);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 12px;font:inherit;font-size:.92rem;cursor:pointer}
+.chip.sel{background:var(--sel);border-color:#c9a400;font-weight:600;transform:scale(1.04)}
+.chip.used{opacity:.3}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{border:1px solid var(--acc);background:var(--acc);color:var(--acc-ink);border-radius:10px;padding:10px 14px;font:inherit;font-weight:600;cursor:pointer}
+.btn.alt{background:transparent;color:var(--acc)}
+.msg{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--acc2);font-size:.95rem;display:none}
+.msg.show{display:block}.msg.good{background:var(--okbg)}.msg.bad{background:var(--kobg)}
+.rows{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}
+.row{display:flex;align-items:center;gap:8px}
+.num{flex:0 0 26px;height:26px;border-radius:50%;border:2px solid var(--acc);display:grid;place-items:center;font-weight:700;font-size:.85rem}
+.slot{flex:1;min-height:38px;border:2px dashed var(--line);border-radius:9px;padding:6px 8px;font-size:.9rem;display:flex;align-items:center;cursor:pointer;background:var(--card)}
+.slot.target{border-color:var(--acc);background:var(--acc2)}
+.slot.filled{border-style:solid;border-color:var(--acc);font-weight:600}
+.slot.ok{border-color:var(--ok);background:var(--okbg)}
+.slot.ko{border-color:var(--ko);background:var(--kobg)}
+.blank{display:inline-flex;min-width:92px;min-height:30px;padding:1px 8px;margin:0 2px;border:2px dashed var(--line);border-radius:8px;vertical-align:middle;align-items:center;justify-content:center;cursor:pointer;font-weight:600;color:var(--acc)}
+.blank.target{border-color:var(--acc);background:var(--acc2)}
+.blank.filled{border-style:solid;border-color:var(--acc)}
+.blank.ok{border-color:var(--ok);background:var(--okbg)}
+.blank.ko{border-color:var(--ko);background:var(--kobg)}
+.txt p{line-height:2.15;margin:0 0 12px}
+/* markers */
+.mk{cursor:pointer}
+.mk circle.c{fill:var(--card);stroke:var(--ink);stroke-width:1.6}
+.mk text{font-size:12px;font-weight:700;fill:var(--ink);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.mk.target circle.c{stroke:var(--acc);stroke-width:2.6}
+.mk.filled circle.c{fill:var(--acc2);stroke:var(--acc)}
+.mk.ok circle.c{fill:var(--okbg);stroke:var(--ok);stroke-width:2.6}
+.mk.ko circle.c{fill:var(--kobg);stroke:var(--ko);stroke-width:2.6}
+.lead{stroke:var(--ink);stroke-width:1.2;opacity:.75}
+.zoom{stroke:var(--mut);stroke-width:1.2;stroke-dasharray:4 4;fill:none}
+/* palette */
+.pal{display:flex;gap:8px;margin:8px 0}
+.pal button{flex:1;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:6px;cursor:pointer;color:var(--ink);font:inherit}
+.pal button.sel{border-color:#c9a400;background:var(--sel)}
+.pal svg{width:100%;max-width:70px;margin:auto}
+.leg{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px}
+.leg .row svg{flex:0 0 48px;width:48px}
+/* genes */
+.cell{border:2px solid var(--line);border-radius:16px;padding:10px;margin-bottom:12px;background:var(--card)}
+.cell h3{margin:0 0 6px;font-size:1rem}
+.lbl{font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);margin:8px 0 4px;font-weight:700}
+.nucleus{background:var(--nuc);border-radius:40px;padding:10px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.gene{border:2px solid var(--chr);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 10px;font:inherit;font-size:.88rem;cursor:pointer;min-width:62px}
+.gene.on{background:var(--chr);color:#fff;font-weight:700;box-shadow:0 0 0 3px rgba(125,95,176,.3)}
+.gene.ok{outline:3px solid var(--ok)}.gene.ko{outline:3px solid var(--ko)}
+.outs{display:flex;flex-direction:column;gap:6px}
+.out{padding:8px 10px;border-radius:10px;background:var(--acc2);font-size:.92rem}
+.out.part{background:var(--sel)}
+.out.none{background:transparent;border:1px dashed var(--line);color:var(--mut)}
+.mol{display:inline-block;background:var(--card);border:1px solid var(--chr);color:var(--ink);border-radius:999px;padding:2px 9px;margin:2px 3px 2px 0;font-size:.85rem}
+.arrow{text-align:center;color:var(--mut);font-size:.85rem;margin:2px 0}
+/* quiz */
+.q h2{font-size:1.05rem}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:11px 12px;font:inherit;cursor:pointer}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.ko{border-color:var(--ko);background:var(--kobg)}
+.prog{height:6px;border-radius:3px;background:var(--line);margin-bottom:10px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+.key{font-size:.92rem}.key li{margin:4px 0}
+</style>
+</head>
+<body>
+<header>
+  <h1>L'ADN, support de l'information génétique</h1>
+  <p>Localisation, nature et expression · révision interactive</p>
+</header>
+<nav id="tabs">
+  <button data-t="t1" class="on">1 · Schéma</button>
+  <button data-t="t2">2 · Texte à trous</button>
+  <button data-t="t3">3 · Fragment d'ADN</button>
+  <button data-t="t4">4 · Expression des gènes</button>
+  <button data-t="t5">5 · Quiz</button>
+</nav>
+<main>
+
+<!-- ============ 1 ============ -->
+<section class="panel on" id="t1">
+  <div class="card">
+    <h2>Légender le schéma</h2>
+    <p class="hint">Touche une étiquette, puis touche un numéro (sur le schéma ou dans la liste). Touche un numéro rempli pour retirer l'étiquette.</p>
+    <svg id="svg1" viewBox="0 0 340 625" role="img" aria-label="Du noyau au gène : schéma de la localisation de l'ADN"></svg>
+  </div>
+  <div class="card">
+    <div class="bank" id="bank1"></div>
+    <div class="rows" id="rows1"></div>
+    <div class="btns">
+      <button class="btn" id="chk1">Vérifier</button>
+      <button class="btn alt" id="rev1">Voir les réponses</button>
+      <button class="btn alt" id="rst1">Recommencer</button>
+    </div>
+    <div class="msg" id="msg1"></div>
+  </div>
+  <div class="card">
+    <h2>À retenir</h2>
+    <ul class="key">
+      <li>L'ADN est dans le <b>noyau</b>, organisé en <b>chromosomes</b>.</li>
+      <li>Un chromosome = 2 <b>chromatides</b> reliées par le <b>centromère</b> (avant division).</li>
+      <li>Un <b>gène</b> = un fragment de molécule d'ADN.</li>
+      <li>Un <b>nucléotide</b> = groupement phosphate + désoxyribose + base azotée.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section class="panel" id="t2">
+  <div class="card">
+    <h2>Compléter le texte</h2>
+    <p class="hint">Touche un mot de la banque, puis touche un trou. Attention aux intrus !</p>
+    <div class="bank" id="bank2"></div>
+    <div class="txt" id="txt2"></div>
+    <div class="btns">
+      <button class="btn" id="chk2">Vérifier</button>
+      <button class="btn alt" id="rev2">Voir les réponses</button>
+      <button class="btn alt" id="rst2">Recommencer</button>
+    </div>
+    <div class="msg" id="msg2"></div>
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section class="panel" id="t3">
+  <div class="card">
+    <h2>Construis le brin complémentaire</h2>
+    <p class="hint">À savoir refaire parfaitement. Choisis une base dans la palette, puis touche une case vide. Les formes s'emboîtent !</p>
+    <div class="pal" id="pal3"></div>
+    <svg id="svg3" viewBox="0 0 300 292" role="img" aria-label="Fragment de molécule d'ADN"></svg>
+    <div class="btns">
+      <button class="btn" id="chk3">Vérifier</button>
+      <button class="btn alt" id="rev3">Solution</button>
+      <button class="btn alt" id="new3">Nouveau fragment</button>
+    </div>
+    <div class="msg" id="msg3"></div>
+  </div>
+  <div class="card">
+    <h2>Légende du schéma</h2>
+    <p class="hint">Associe chaque symbole à son nom.</p>
+    <div class="bank" id="bank3"></div>
+    <div class="leg" id="leg3"></div>
+    <div class="btns">
+      <button class="btn" id="chk3b">Vérifier</button>
+      <button class="btn alt" id="rst3b">Recommencer</button>
+    </div>
+    <div class="msg" id="msg3b"></div>
+  </div>
+  <div class="card">
+    <h2>À retenir</h2>
+    <ul class="key">
+      <li><b>A</b> (adénine) ↔ <b>T</b> (thymine)</li>
+      <li><b>C</b> (cytosine) ↔ <b>G</b> (guanine)</li>
+      <li>Le cadre en pointillé entoure <b>un nucléotide</b> : phosphate + désoxyribose + base.</li>
+      <li>Les 2 brins sont <b>complémentaires</b> : un brin permet de deviner l'autre.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section class="panel" id="t4">
+  <div class="card">
+    <h2>Une expression différenciée du patrimoine génétique</h2>
+    <p class="hint">Une cellule de feuille et une cellule de racine d'une même plante ont <b>exactement les mêmes 5 gènes</b>. Touche les gènes pour les rendre <b>actifs</b> (exprimés) dans chaque cellule et observe les conséquences.</p>
+    <p class="hint" style="margin:0">Gène 1 → molécule 1 → enveloppe nucléaire · Gènes 2 et 5 → molécules 2 et 5 → chloroplastes · Gènes 3 et 4 → molécules 3 et 4 → amyloplastes.</p>
+  </div>
+  <div id="cells4"></div>
+  <div class="card">
+    <div class="btns" style="margin-top:0">
+      <button class="btn" id="chk4">Vérifier</button>
+      <button class="btn alt" id="rev4">Solution</button>
+      <button class="btn alt" id="rst4">Tout éteindre</button>
+    </div>
+    <div class="msg" id="msg4"></div>
+  </div>
+  <div class="card">
+    <h2>À retenir</h2>
+    <ul class="key">
+      <li>Toutes les cellules d'un organisme ont le <b>même patrimoine génétique</b> (mêmes gènes).</li>
+      <li>Un gène <b>actif</b> est un gène dont l'information est <b>exprimée</b> : elle conduit à la <b>synthèse d'une molécule</b>.</li>
+      <li>Les gènes exprimés <b>diffèrent</b> d'un type de cellule à l'autre : c'est ce qui explique leurs <b>aspects et fonctions différents</b>.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section class="panel" id="t5">
+  <div class="card q" id="quiz"></div>
+</section>
+
+</main>
+
+<script>
+"use strict";
+const $=(s,r=document)=>r.querySelector(s);
+const NS="http://www.w3.org/2000/svg";
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const COMP={"adénine":"thymine","thymine":"adénine","cytosine":"guanine","guanine":"cytosine"};
+const LET={A:"adénine",T:"thymine",G:"guanine",C:"cytosine"};
+const BCOL={A:"var(--A)",T:"var(--T)",G:"var(--G)",C:"var(--C)"};
+const CPL={A:"T",T:"A",G:"C",C:"G"};
+
+/* ---------- tabs ---------- */
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x===b));
+  document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on",p.id===b.dataset.t));
+  window.scrollTo({top:0});
+});
+
+/* ---------- generic "pick a word, tap a slot" engine ---------- */
+function Placer(o){
+  const bank=o.bank,words=o.words,slots=o.slots;
+  const st={sel:null,vals:slots.map(()=>null)};
+  const get=i=>st.vals[i];
+  function clearCheck(){slots.forEach(s=>s.els.forEach(e=>e.classList.remove("ok","ko")))}
+  function render(){
+    bank.innerHTML="";
+    words.forEach(w=>{
+      const b=document.createElement("button");
+      b.className="chip"+(st.sel===w?" sel":"")+(st.vals.includes(w)?" used":"");
+      b.textContent=w;
+      b.onclick=()=>{
+        clearCheck();
+        if(st.vals.includes(w)){st.vals[st.vals.indexOf(w)]=null;st.sel=null}
+        else st.sel=(st.sel===w?null:w);
+        render();
+      };
+      bank.appendChild(b);
+    });
+    slots.forEach((s,i)=>{
+      const v=st.vals[i];
+      s.els.forEach(e=>{e.classList.toggle("filled",!!v);e.classList.toggle("target",!!st.sel&&!v)});
+      if(s.txt)s.txt.textContent=v||"";
+    });
+  }
+  slots.forEach((s,i)=>s.els.forEach(e=>e.addEventListener("click",()=>{
+    clearCheck();
+    if(st.sel){st.vals[i]=st.sel;st.sel=null}
+    else if(st.vals[i])st.vals[i]=null;
+    render();
+  })));
+  render();
+  return{
+    check(){let n=0;slots.forEach((s,i)=>{const ok=!!st.vals[i]&&s.valid(st.vals[i],get);if(ok)n++;
+      s.els.forEach(e=>{e.classList.remove("ok","ko");e.classList.add(ok?"ok":"ko")})});return{n,total:slots.length}},
+    reveal(){clearCheck();st.sel=null;slots.forEach((s,i)=>st.vals[i]=s.answer);render()},
+    reset(){clearCheck();st.sel=null;st.vals=slots.map(()=>null);render()}
+  };
+}
+function showMsg(el,text,cls){el.textContent=text;el.className="msg show "+(cls||"")}
+
+/* ======================================================
+   TAB 1 – schéma localisation (Ressource 2)
+   ====================================================== */
+const L1=["noyau","chromosomes","désoxyribose","groupement phosphate","base azotée","nucléotide","ADN","centromère","chromatide","gène"];
+function pent(cx,cy,r=17,cls="fill:var(--sugar)"){
+  const p=[[cx,cy-r],[cx+r*.95,cy-r*.3],[cx+r*.6,cy+r*.8],[cx-r*.6,cy+r*.8],[cx-r*.95,cy-r*.3]].map(a=>a.join(",")).join(" ");
+  return `<polygon points="${p}" style="${cls};stroke:var(--ink);stroke-width:1.2"/>`;
+}
+function marker(n,x,y,tx,ty){
+  return {lead:`<line class="lead" x1="${x}" y1="${y}" x2="${tx}" y2="${ty}"/><circle cx="${tx}" cy="${ty}" r="2.5" fill="var(--ink)"/>`,
+          mk:`<g class="mk" id="mk${n}"><circle cx="${x}" cy="${y}" r="17" fill="transparent"/><circle class="c" cx="${x}" cy="${y}" r="11"/><text x="${x}" y="${y}">${n}</text></g>`};
+}
+(function buildSvg1(){
+  let s="",leads="",mks="";
+  const M=[[1,18,165,62,119],[2,152,20,108,72],[8,326,95,309,95],[9,322,42,306,52],[7,112,322,100,260],[10,228,322,228,290],[4,24,365,65,365],[3,24,400,102,397],[5,214,360,214,383],[6,24,450,56,450]];
+  M.forEach(a=>{const m=marker(...a);leads+=m.lead;mks+=m.mk});
+  // cell + nucleus
+  s+=`<ellipse cx="95" cy="95" rx="85" ry="70" style="fill:var(--cell);stroke:var(--ink);stroke-width:2.4"/>`;
+  s+=`<ellipse cx="95" cy="95" rx="46" ry="38" style="fill:var(--nuc);stroke:var(--ink);stroke-width:1.8"/>`;
+  [[80,86,25],[108,72,-20],[112,102,60],[86,110,-35],[96,93,5]].forEach(([x,y,r])=>
+    s+=`<path transform="translate(${x} ${y}) rotate(${r})" d="M-7,-10 L7,10 M7,-10 L-7,10" stroke="var(--chr)" stroke-width="3.6" stroke-linecap="round" fill="none"/>`);
+  s+=`<path class="zoom" d="M138 68 L254 20 M132 120 L254 172"/>`;
+  // chromosome
+  s+=`<rect x="258" y="18" width="22" height="156" rx="11" style="fill:var(--chr);opacity:.55;stroke:var(--ink);stroke-width:1.6"/>`;
+  s+=`<rect x="284" y="18" width="22" height="156" rx="11" style="fill:var(--chr);opacity:.55;stroke:var(--ink);stroke-width:1.6"/>`;
+  s+=`<rect x="255" y="88" width="54" height="14" rx="7" style="fill:var(--chr);stroke:var(--ink);stroke-width:1.6"/>`;
+  s+=`<path class="zoom" d="M258 178 L16 214 M306 178 L324 214"/>`;
+  // helix
+  const cy=258,amp=22,per=56,x0=16,x1=324;let d1="",d2="",rung="";
+  for(let x=x0;x<=x1;x+=2){const y=amp*Math.sin((x-x0)/per*2*Math.PI);d1+=(x===x0?"M":"L")+x+" "+(cy+y).toFixed(1);d2+=(x===x0?"M":"L")+x+" "+(cy-y).toFixed(1)}
+  const seq=["A","C","T","G","G","A","C","T"];let k=0;
+  for(let x=x0+7;x<x1;x+=7){const y=amp*Math.sin((x-x0)/per*2*Math.PI);const b=seq[k++%seq.length];
+    rung+=`<line x1="${x}" y1="${cy+y}" x2="${x}" y2="${cy}" stroke="${BCOL[b]}" stroke-width="4"/><line x1="${x}" y1="${cy}" x2="${x}" y2="${cy-y}" stroke="${BCOL[CPL[b]]}" stroke-width="4"/>`}
+  s+=rung+`<path d="${d1}" fill="none" stroke="var(--ink)" stroke-width="3"/><path d="${d2}" fill="none" stroke="var(--ink)" stroke-width="3" opacity=".6"/>`;
+  s+=`<rect x="186" y="${cy-amp-8}" width="82" height="${2*amp+16}" rx="8" style="fill:#f0a030;fill-opacity:.2;stroke:#d9861a;stroke-width:2.2;stroke-dasharray:6 4"/>`;
+  // zoom arrow + frame
+  s+=`<path d="M30 292 L30 340" stroke="var(--mut)" stroke-width="2" fill="none" stroke-dasharray="5 4"/><path d="M24 334 L30 344 L36 334" fill="none" stroke="var(--mut)" stroke-width="2"/>`;
+  s+=`<rect x="8" y="346" width="324" height="270" rx="12" style="fill:none;stroke:var(--line);stroke-width:2"/>`;
+  // nucleotide ladder
+  const ys=[395,465,535],pairs=[["A","T"],["G","C"],["T","A"]];
+  let bb="",sh="";
+  ys.forEach((y,i)=>{
+    bb+=`<path d="M76 ${y-30} L118 ${y} L76 ${y+40}" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linejoin="round"/>`;
+    bb+=`<path d="M298 ${y-30} L258 ${y} L298 ${y+40}" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linejoin="round"/>`;
+    sh+=`<circle cx="76" cy="${y-30}" r="11" style="fill:var(--phos);stroke:var(--ink);stroke-width:1.4"/><circle cx="298" cy="${y-30}" r="11" style="fill:var(--phos);stroke:var(--ink);stroke-width:1.4"/>`;
+    sh+=pent(118,y)+pent(258,y);
+    sh+=`<rect x="144" y="${y-13}" width="44" height="26" rx="3" style="fill:${BCOL[pairs[i][0]]};stroke:var(--ink);stroke-width:1.2"/>`;
+    sh+=`<rect x="192" y="${y-13}" width="44" height="26" rx="3" style="fill:${BCOL[pairs[i][1]]};stroke:var(--ink);stroke-width:1.2"/>`;
+  });
+  s+=`<rect x="56" y="413" width="140" height="76" rx="10" style="fill:none;stroke:var(--ink);stroke-width:1.6;stroke-dasharray:6 4"/>`;
+  s+=bb+sh;
+  $("#svg1").innerHTML=s+leads+mks;
+})();
+const rows1=$("#rows1");
+for(let i=1;i<=10;i++){rows1.insertAdjacentHTML("beforeend",`<div class="row" id="row1_${i}"><span class="num">${i}</span><span class="slot"></span></div>`)}
+const ANS1=["noyau","chromosomes","désoxyribose","groupement phosphate","base azotée","nucléotide","ADN","centromère","chromatide","gène"];
+const P1=Placer({
+  bank:$("#bank1"),words:shuffle(L1),
+  slots:ANS1.map((a,i)=>({els:[$("#row1_"+(i+1)+" .slot"),$("#mk"+(i+1))],txt:$("#row1_"+(i+1)+" .slot"),answer:a,valid:w=>w===a}))
+});
+$("#chk1").onclick=()=>{const r=P1.check();showMsg($("#msg1"),`${r.n} / ${r.total} bonnes réponses.`+(r.n===r.total?" Parfait !":" Corrige les numéros en rouge."),r.n===r.total?"good":"bad")};
+$("#rev1").onclick=()=>{P1.reveal();showMsg($("#msg1"),"Voici la correction.","")};
+$("#rst1").onclick=()=>{P1.reset();$("#msg1").className="msg"};
+
+/* ======================================================
+   TAB 2 – texte à trous
+   ====================================================== */
+const T2=[
+ "La molécule d'ADN est constituée de deux {0} de nucléotides {1} s'enroulant en prenant la forme d'une double hélice. Les 2 chaînes de nucléotides sont appelées « brins ».",
+ "Les nucléotides à {2} s'associent uniquement aux nucléotides à {3} du brin complémentaire, tandis que les nucléotides à {4} s'associent uniquement aux nucléotides à {5} du brin complémentaire.",
+ "Un gène contient un fragment de la molécule d'ADN et donc une {6} de paires de nucléotides. C'est le {7} et l'{8} d'enchaînement de ces paires de nucléotides qui permet de coder l'information génétique, c'est-à-dire de déterminer son sens (comme les lettres dans un mot, ou les mots dans une phrase)."
+];
+$("#txt2").innerHTML=T2.map(p=>"<p>"+p.replace(/\{(\d)\}/g,(m,i)=>`<span class="blank" id="b2_${i}"></span>`)+"</p>").join("");
+const B=i=>$("#b2_"+i);
+const isBase=w=>w in COMP;
+const slots2=[
+ {a:"chaînes",valid:w=>w==="chaînes"},
+ {a:"complémentaires",valid:w=>w==="complémentaires"},
+ {a:"adénine",valid:(w,g)=>isBase(w)&&g(3)===COMP[w]},
+ {a:"thymine",valid:(w,g)=>isBase(w)&&g(2)===COMP[w]},
+ {a:"cytosine",valid:(w,g)=>isBase(w)&&g(5)===COMP[w]&&w!==g(2)&&w!==g(3)},
+ {a:"guanine",valid:(w,g)=>isBase(w)&&g(4)===COMP[w]&&w!==g(2)&&w!==g(3)},
+ {a:"succession",valid:w=>w==="succession"},
+ {a:"nombre",valid:(w,g)=>(w==="nombre"||w==="ordre")&&w!==g(8)},
+ {a:"ordre",valid:(w,g)=>(w==="nombre"||w==="ordre")&&w!==g(7)}
+];
+const P2=Placer({
+  bank:$("#bank2"),
+  words:shuffle(["chaînes","complémentaires","adénine","thymine","cytosine","guanine","succession","nombre","ordre","identiques","uracile","hélices"]),
+  slots:slots2.map((s,i)=>({els:[B(i)],txt:B(i),answer:s.a,valid:s.valid}))
+});
+$("#chk2").onclick=()=>{const r=P2.check();showMsg($("#msg2"),`${r.n} / ${r.total} trous corrects.`+(r.n===r.total?" Bravo !":" Rappel : A–T et C–G, jamais A–C ni G–T."),r.n===r.total?"good":"bad")};
+$("#rev2").onclick=()=>{P2.reveal();showMsg($("#msg2"),"Voici la correction (A–T / C–G : l'ordre des deux couples peut être inversé).","")};
+$("#rst2").onclick=()=>{P2.reset();$("#msg2").className="msg"};
+
+/* ======================================================
+   TAB 3 – fragment d'ADN (Ressource 4)
+   ====================================================== */
+const SHAPE={
+ A:"M0,0 H28 L44,14 L28,28 H0 Z",
+ T:"M0,0 H44 L30,14 L44,28 H0 Z",
+ G:"M0,0 H30 A14,14 0 0 1 30,28 H0 Z",
+ C:"M0,0 H44 A14,14 0 0 0 44,28 H0 Z"
+};
+function baseSVG(l,x,y,mirror){
+  const t=mirror?`translate(${x+44} ${y}) scale(-1 1)`:`translate(${x} ${y})`;
+  return `<path transform="${t}" d="${SHAPE[l]}" style="fill:${BCOL[l]};stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/><text x="${x+(mirror?24:18)}" y="${y+15}" text-anchor="middle" dominant-baseline="central" style="font:700 15px system-ui;fill:#fff;pointer-events:none">${l}</text>`;
+}
+let left3=["T","G","A"],right3=[null,null,null],pick3=null,res3=null;
+const Y3=[62,142,222];
+function draw3(){
+  let s="";
+  Y3.forEach((y,i)=>{
+    s+=`<path d="M44 ${y-34} L84 ${y} L44 ${y+46}" fill="none" stroke="var(--ink)" stroke-width="6" stroke-linejoin="round"/>`;
+    s+=`<path d="M270 ${y-34} L228 ${y} L270 ${y+46}" fill="none" stroke="var(--ink)" stroke-width="6" stroke-linejoin="round"/>`;
+  });
+  s+=`<rect x="22" y="${Y3[2]-52}" width="142" height="92" rx="14" style="fill:none;stroke:var(--ink);stroke-width:1.6;stroke-dasharray:6 4"/>`;
+  Y3.forEach((y,i)=>{
+    s+=`<circle cx="44" cy="${y-34}" r="12" style="fill:var(--phos);stroke:var(--ink);stroke-width:1.5"/><text x="44" y="${y-34}" text-anchor="middle" dominant-baseline="central" style="font:700 12px system-ui;fill:#000">P</text>`;
+    s+=`<circle cx="270" cy="${y-34}" r="12" style="fill:var(--phos);stroke:var(--ink);stroke-width:1.5"/><text x="270" y="${y-34}" text-anchor="middle" dominant-baseline="central" style="font:700 12px system-ui;fill:#000">P</text>`;
+    s+=`<rect x="66" y="${y-18}" width="36" height="36" rx="4" style="fill:var(--sugar);stroke:var(--ink);stroke-width:1.5"/><text x="84" y="${y}" text-anchor="middle" dominant-baseline="central" style="font:700 14px system-ui;fill:#000">D</text>`;
+    s+=`<rect x="210" y="${y-18}" width="36" height="36" rx="4" style="fill:var(--sugar);stroke:var(--ink);stroke-width:1.5"/><text x="228" y="${y}" text-anchor="middle" dominant-baseline="central" style="font:700 14px system-ui;fill:#000">D</text>`;
+    s+=baseSVG(left3[i],110,y-14,false);
+    const r=right3[i];
+    if(r){s+=`<g data-slot="${i}" style="cursor:pointer">${baseSVG(r,158,y-14,true)}`+(res3?`<rect x="156" y="${y-16}" width="48" height="32" rx="5" fill="none" stroke="${res3[i]?"var(--ok)":"var(--ko)"}" stroke-width="3.5"/>`:"")+`<rect x="156" y="${y-16}" width="48" height="32" fill="transparent"/></g>`}
+    else s+=`<rect data-slot="${i}" x="158" y="${y-14}" width="44" height="28" rx="5" style="fill:${pick3?"var(--acc2)":"transparent"};stroke:${pick3?"var(--acc)":"var(--mut)"};stroke-width:2;stroke-dasharray:5 4;cursor:pointer"/>`;
+  });
+  s+=`<text x="93" y="284" text-anchor="middle" style="font:600 11px system-ui;fill:var(--mut)">brin d'origine</text><text x="181" y="284" text-anchor="middle" style="font:600 11px system-ui;fill:var(--mut)">à compléter</text><text x="150" y="${Y3[2]-56}" text-anchor="middle" style="font:600 10px system-ui;fill:var(--mut)"></text>`;
+  $("#svg3").innerHTML=s;
+  $("#svg3").querySelectorAll("[data-slot]").forEach(e=>e.addEventListener("click",()=>{
+    const i=+e.dataset.slot;res3=null;$("#msg3").className="msg";
+    if(pick3){right3[i]=pick3;pick3=null}else right3[i]=null;
+    draw3();drawPal();
+  }));
+}
+function drawPal(){
+  $("#pal3").innerHTML="";
+  ["A","T","G","C"].forEach(l=>{
+    const b=document.createElement("button");b.className=pick3===l?"sel":"";
+    b.innerHTML=`<svg viewBox="-4 -4 52 36" aria-label="${LET[l]}">${baseSVG(l,0,0,false)}</svg>`;
+    b.onclick=()=>{pick3=pick3===l?null:l;drawPal();draw3()};
+    $("#pal3").appendChild(b);
+  });
+}
+function new3(){left3=Array.from({length:3},()=>"ATGC"[Math.floor(Math.random()*4)]);right3=[null,null,null];pick3=null;res3=null;$("#msg3").className="msg";draw3();drawPal()}
+$("#new3").onclick=new3;
+$("#chk3").onclick=()=>{
+  if(right3.includes(null)){showMsg($("#msg3"),"Complète les 3 cases d'abord.","bad");return}
+  res3=right3.map((r,i)=>r===CPL[left3[i]]);draw3();
+  const n=res3.filter(Boolean).length;
+  showMsg($("#msg3"),n===3?"Parfait ! A–T et C–G : le brin est bien complémentaire.":`${n} / 3. Rappel : A s'associe à T, et C s'associe à G.`,n===3?"good":"bad");
+};
+$("#rev3").onclick=()=>{right3=left3.map(l=>CPL[l]);res3=null;draw3();showMsg($("#msg3"),"Solution affichée : chaque base est remplacée par son complément.","")};
+draw3();drawPal();
+
+/* légende du schéma 4 */
+const LEG=[["P","acide phosphorique","p"],["D","désoxyribose","d"],["A","adénine","A"],["T","thymine","T"],["G","guanine","G"],["C","cytosine","C"]];
+$("#leg3").innerHTML=LEG.map((l,i)=>{
+  let ico;
+  if(l[2]==="p")ico=`<circle cx="22" cy="16" r="12" style="fill:var(--phos);stroke:var(--ink);stroke-width:1.5"/><text x="22" y="16" text-anchor="middle" dominant-baseline="central" style="font:700 12px system-ui;fill:#000">P</text>`;
+  else if(l[2]==="d")ico=`<rect x="6" y="-2" width="36" height="36" rx="4" transform="translate(0 0)" style="fill:var(--sugar);stroke:var(--ink);stroke-width:1.5"/><text x="24" y="16" text-anchor="middle" dominant-baseline="central" style="font:700 14px system-ui;fill:#000">D</text>`;
+  else ico=baseSVG(l[2],2,2,false);
+  return `<div class="row"><svg viewBox="0 -4 48 40">${ico}</svg><span class="slot" id="ls_${i}"></span></div>`;
+}).join("");
+const P3b=Placer({
+  bank:$("#bank3"),
+  words:shuffle(["acide phosphorique","désoxyribose","adénine","thymine","guanine","cytosine","ribose","uracile"]),
+  slots:LEG.map((l,i)=>({els:[$("#ls_"+i)],txt:$("#ls_"+i),answer:l[1],valid:w=>w===l[1]}))
+});
+$("#chk3b").onclick=()=>{const r=P3b.check();showMsg($("#msg3b"),`${r.n} / ${r.total} bonnes réponses.`,r.n===r.total?"good":"bad")};
+$("#rst3b").onclick=()=>{P3b.reset();$("#msg3b").className="msg"};
+
+/* ======================================================
+   TAB 4 – expression différenciée (Ressource 5)
+   ====================================================== */
+const CELLS=[
+ {id:"leaf",name:"Cellule spécialisée de feuille",want:[1,2,5]},
+ {id:"root",name:"Cellule spécialisée de racine",want:[1,3,4]}
+];
+const act={leaf:new Set(),root:new Set()};
+let res4=null;
+function outputs(set){
+  const o=[];
+  if(set.has(1))o.push(["ok",`Enveloppe nucléaire mise en place (molécule 1)`]);
+  const need=(a,b,nom,f)=>{
+    const h=[a,b].filter(x=>set.has(x));
+    if(h.length===2)o.push(["ok",`<b>${nom}</b> présents (molécules ${a} + ${b}) → ${f}`]);
+    else if(h.length===1)o.push(["part",`<b>${nom}</b> impossibles : il manque la molécule ${h[0]===a?b:a}`]);
+  };
+  need(2,5,"Chloroplastes","permet la <b>photosynthèse</b>");
+  need(3,4,"Amyloplastes","permet le <b>stockage de réserves nutritives</b>");
+  if(!o.length)o.push(["none","Aucun organite : aucun gène exprimé."]);
+  return o;
+}
+function render4(){
+  $("#cells4").innerHTML=CELLS.map(c=>{
+    const s=act[c.id];
+    const mols=[...s].sort().map(n=>`<span class="mol">molécule ${n}</span>`).join("")||`<span class="mol" style="opacity:.5">aucune molécule</span>`;
+    const genes=[1,2,3,4,5].map(n=>{
+      let cl="gene"+(s.has(n)?" on":"");
+      if(res4)cl+=(s.has(n)===c.want.includes(n))?" ok":" ko";
+      return `<button class="${cl}" data-c="${c.id}" data-g="${n}">Gène ${n}</button>`}).join("");
+    return `<div class="cell"><h3>${c.name}</h3>
+      <div class="lbl">Génotype identique · noyau (ADN)</div><div class="nucleus">${genes}</div>
+      <div class="arrow">▼ expression différenciée</div>
+      <div class="lbl">Molécules synthétisées</div><div>${mols}</div>
+      <div class="arrow">▼ organites éventuellement présents ▼ fonction</div>
+      <div class="outs">${outputs(s).map(([c2,t])=>`<div class="out ${c2}">${t}</div>`).join("")}</div></div>`;
+  }).join("");
+  document.querySelectorAll(".gene").forEach(b=>b.onclick=()=>{
+    const s=act[b.dataset.c],g=+b.dataset.g;res4=null;$("#msg4").className="msg";
+    s.has(g)?s.delete(g):s.add(g);render4();
+  });
+}
+$("#chk4").onclick=()=>{
+  res4=true;render4();
+  const errs=[];
+  CELLS.forEach(c=>{
+    const s=act[c.id];const miss=c.want.filter(g=>!s.has(g)),extra=[...s].filter(g=>!c.want.includes(g));
+    if(miss.length)errs.push(`${c.name.replace("Cellule spécialisée de","Feuille").replace("Feuille feuille","Feuille")}: il manque le gène ${miss.join(", ")}`);
+    if(extra.length)errs.push(`${c.name}: le gène ${extra.join(", ")} ne devrait pas être actif`);
+  });
+  showMsg($("#msg4"),errs.length?"À revoir — "+errs.join(" · ")+". Indice : le gène 1 est actif partout (enveloppe nucléaire), les autres dépendent de l'organite à fabriquer.":"Parfait ! Même ADN, mais des gènes exprimés différents : feuille = gènes 1, 2, 5 ; racine = gènes 1, 3, 4.",errs.length?"bad":"good");
+};
+$("#rev4").onclick=()=>{CELLS.forEach(c=>act[c.id]=new Set(c.want));res4=null;render4();showMsg($("#msg4"),"Feuille : gènes 1, 2, 5 → chloroplastes. Racine : gènes 1, 3, 4 → amyloplastes. Les 5 gènes sont présents dans les deux cellules, mais pas tous exprimés.","")};
+$("#rst4").onclick=()=>{CELLS.forEach(c=>act[c.id]=new Set());res4=null;render4();$("#msg4").className="msg"};
+render4();
+
+/* ======================================================
+   TAB 5 – quiz
+   ====================================================== */
+const QS=[
+ ["Où se trouve l'ADN dans une cellule végétale ou animale ?",["dans le noyau","dans le cytoplasme","dans la membrane","dans la paroi"],0,"L'ADN est localisé dans le noyau, sous forme de chromosomes."],
+ ["Du plus grand au plus petit, quel est le bon ordre ?",["noyau → chromosome → molécule d'ADN → nucléotide","chromosome → noyau → molécule d'ADN → gène","nucléotide → gène → chromosome → noyau","molécule d'ADN → chromosome → noyau → nucléotide"],0,"Le noyau contient des chromosomes ; chacun contient une molécule d'ADN faite de nucléotides."],
+ ["Un nucléotide est formé de…",["un groupement phosphate, un désoxyribose et une base azotée","deux bases azotées reliées","un gène et un chromosome","un phosphate et deux désoxyriboses"],0,"Phosphate (P) + désoxyribose (D) + une base azotée (A, T, G ou C)."],
+ ["La molécule d'ADN est constituée de…",["deux brins complémentaires enroulés en double hélice","un seul brin droit","deux brins identiques","quatre brins"],0,"Deux chaînes de nucléotides complémentaires : les deux brins."],
+ ["L'adénine (A) s'associe uniquement à…",["la thymine (T)","la cytosine (C)","la guanine (G)","l'adénine (A)"],0,"A–T : c'est la complémentarité des bases."],
+ ["La cytosine (C) s'associe uniquement à…",["la guanine (G)","la thymine (T)","l'adénine (A)","la cytosine (C)"],0,"C–G."],
+ ["Quel est le brin complémentaire de A-T-T-G-C ?",["T-A-A-C-G","T-A-A-G-C","A-T-T-G-C","U-A-A-C-G"],0,"A→T, T→A, T→A, G→C, C→G. L'uracile n'existe pas dans l'ADN."],
+ ["Un gène est…",["un fragment de molécule d'ADN, une succession de paires de nucléotides","une cellule du noyau","un chromosome entier","une protéine du cytoplasme"],0,"Un gène est une portion d'ADN."],
+ ["Qu'est-ce qui permet de coder l'information génétique ?",["le nombre et l'ordre d'enchaînement des paires de nucléotides","la taille du noyau","la couleur des bases","le nombre de cellules"],0,"Comme les lettres dans un mot : c'est l'enchaînement qui donne le sens."],
+ ["Une cellule de feuille et une cellule de racine d'une même plante ont…",["le même patrimoine génétique mais n'expriment pas les mêmes gènes","des ADN différents","les mêmes gènes exprimés","des gènes différents dans le noyau"],0,"Mêmes gènes présents, expression différenciée."],
+ ["Un gène actif est un gène dont l'information génétique…",["est exprimée et conduit à la synthèse d'une molécule","a disparu de la cellule","est copiée dans la membrane","est identique dans toutes les espèces"],0,"Expression d'un gène → fabrication d'une molécule."],
+ ["Les chloroplastes, présents dans les cellules de feuille, permettent…",["la photosynthèse","le stockage de réserves nutritives","la division cellulaire","la fabrication de l'ADN"],0,"Les amyloplastes (racine) assurent, eux, le stockage de réserves."]
+];
+let qz;
+function startQuiz(){qz={order:shuffle(QS.map((_,i)=>i)),i:0,score:0,done:false};showQ()}
+function showQ(){
+  const box=$("#quiz");
+  if(qz.i>=qz.order.length){
+    const p=qz.score/qz.order.length;
+    box.innerHTML=`<h2>Résultat : ${qz.score} / ${qz.order.length}</h2><div class="prog"><i style="width:${p*100}%"></i></div><p>${p===1?"Sans faute, bravo !":p>=.7?"Très bien, revois juste les erreurs.":"Reprends les onglets 1 à 4, puis réessaie."}</p><div class="btns"><button class="btn" id="again">Recommencer</button></div>`;
+    $("#again").onclick=startQuiz;return;
+  }
+  const q=QS[qz.order[qz.i]];
+  const opts=shuffle(q[1].map((t,k)=>({t,ok:k===q[2]})));
+  box.innerHTML=`<div class="prog"><i style="width:${qz.i/qz.order.length*100}%"></i></div><div class="lbl">Question ${qz.i+1} / ${qz.order.length}</div><h2>${q[0]}</h2><div id="opts"></div><div class="msg" id="qm"></div><div class="btns"><button class="btn" id="nx" style="display:none">Suivante</button></div>`;
+  let answered=false;
+  opts.forEach(o=>{
+    const b=document.createElement("button");b.className="opt";b.textContent=o.t;
+    b.onclick=()=>{
+      if(answered)return;answered=true;
+      if(o.ok){qz.score++;b.classList.add("ok")}else{b.classList.add("ko");[...$("#opts").children].forEach((c,k)=>{if(opts[k].ok)c.classList.add("ok")})}
+      showMsg($("#qm"),(o.ok?"Exact. ":"Pas tout à fait. ")+q[3],o.ok?"good":"bad");
+      $("#nx").style.display="";$("#nx").textContent=qz.i===qz.order.length-1?"Voir le score":"Suivante";
+    };
+    $("#opts").appendChild(b);
+  });
+  $("#nx").onclick=()=>{qz.i++;showQ()};
+}
+startQuiz();
+</script>
+</body>
+</html>
