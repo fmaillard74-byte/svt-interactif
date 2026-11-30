@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Révisions Géo – Territoires, populations et développement : quels défis ?</title>
+<style>
+:root{--bg:#f6f4ee;--card:#fff;--ink:#1f2937;--mute:#6b7280;--line:#e5e1d6;--accent:#2f5d8a;--accent2:#e07a2f;--ok:#2e8b57;--okbg:#e4f4ea;--ko:#c0392b;--kobg:#fbe7e4;--hint:#fff6d6;--hintline:#e8c95a}
+@media(prefers-color-scheme:dark){:root{--bg:#14181f;--card:#1e242e;--ink:#e8ecf2;--mute:#9aa4b2;--line:#2c3441;--accent:#7fb2e5;--accent2:#f0a066;--ok:#5cc88a;--okbg:#17342a;--ko:#f08a7e;--kobg:#3a1f1c;--hint:#3a3418;--hintline:#8a7a2a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,Segoe UI,Roboto,sans-serif;-webkit-text-size-adjust:100%}
+header{padding:14px 16px 8px;max-width:820px;margin:auto}
+h1{font-size:19px;margin:0 0 2px;line-height:1.25}
+.sub{color:var(--mute);font-size:13px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap;padding:8px 10px;max-width:820px;margin:auto;scrollbar-width:none}
+nav button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 13px;margin-right:6px;font-size:14px;cursor:pointer}
+nav button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+main{max-width:820px;margin:auto;padding:12px 14px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 12px}
+.card h2{font-size:17px;margin:0 0 8px}
+.card h3{font-size:15px;margin:12px 0 4px;color:var(--accent)}
+.pill{display:inline-block;background:var(--accent);color:#fff;border-radius:999px;font-size:12px;padding:1px 9px;margin-right:4px}
+.pill.o{background:var(--accent2)}
+.btn{border:0;background:var(--accent);color:#fff;border-radius:10px;padding:10px 16px;font-size:15px;cursor:pointer;margin:4px 6px 4px 0}
+.btn.sec{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.btn.ok{background:var(--ok)}.btn.ko{background:var(--ko)}
+.btn:disabled{opacity:.45}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.seg button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 12px;border-radius:8px;font-size:14px;cursor:pointer}
+.seg button.on{background:var(--accent2);color:#fff;border-color:var(--accent2)}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:11px 12px;margin:6px 0;font-size:15px;cursor:pointer}
+.opt.good{background:var(--okbg);border-color:var(--ok)}
+.opt.bad{background:var(--kobg);border-color:var(--ko)}
+.opt.sel{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+.fb{border-radius:10px;padding:10px 12px;margin:8px 0;font-size:14.5px}
+.fb.good{background:var(--okbg)}.fb.bad{background:var(--kobg)}
+.hint{background:var(--hint);border:1px dashed var(--hintline);border-radius:10px;padding:9px 12px;margin:8px 0;font-size:14px}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;background:var(--ok);width:0}
+.fc{perspective:900px;margin:10px 0}
+.fc .in{position:relative;min-height:190px;transition:transform .5s;transform-style:preserve-3d;cursor:pointer}
+.fc.flip .in{transform:rotateY(180deg)}
+.fc .f,.fc .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;padding:18px;display:flex;align-items:center;justify-content:center;text-align:center;border:1px solid var(--line);background:var(--card);overflow:auto}
+.fc .f{font-size:21px;font-weight:600}
+.fc .b{transform:rotateY(180deg);background:var(--okbg);font-size:16px}
+details{border:1px solid var(--line);border-radius:12px;background:var(--card);margin:0 0 10px;padding:0 12px}
+details>summary{cursor:pointer;padding:12px 0;font-weight:600;list-style:none}
+details>summary::-webkit-details-marquee,details>summary::marker{display:none}
+details[open]>summary{border-bottom:1px solid var(--line);margin-bottom:8px}
+ul{padding-left:20px;margin:6px 0}li{margin:3px 0}
+.key{background:var(--hint);border-left:4px solid var(--accent2);padding:8px 12px;border-radius:6px;margin:8px 0;font-size:14.5px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+input.gap{border:0;border-bottom:2px solid var(--accent);background:transparent;color:var(--ink);font:inherit;width:8.5em;text-align:center;padding:2px}
+input.gap.good{border-color:var(--ok);background:var(--okbg)}input.gap.bad{border-color:var(--ko);background:var(--kobg)}
+textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;background:var(--card);color:var(--ink)}
+.chk{display:flex;gap:8px;align-items:flex-start;padding:5px 0}
+.chk input{margin-top:5px;transform:scale(1.25)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pair .opt{margin:0;font-size:14px;padding:9px}
+.pair .opt.done{background:var(--okbg);border-color:var(--ok);opacity:.7}
+.pair .opt.shake{animation:sh .3s;border-color:var(--ko)}
+@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+svg.map{width:100%;height:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;touch-action:manipulation}
+.leg{display:flex;align-items:center;gap:8px}
+.sw{width:18px;height:18px;border-radius:4px;flex:none;border:1px solid #0003}
+.small{font-size:13px;color:var(--mute)}
+.score{font-size:34px;font-weight:700;color:var(--accent)}
+</style>
+</head>
+<body>
+<header>
+<h1>Géographie · Territoires, populations et développement : quels défis ?</h1>
+<div class="sub" id="cd"></div>
+</header>
+<nav id="tabs"></nav>
+<main id="app"></main>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem('geo2:'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('geo2:'+k,JSON.stringify(v))}catch(e){}}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ').trim();
+const PARTS={I:"I · Trajectoires démographiques",II:"II · Développement inégal",III:"III · La France",M:"Méthodes"};
+
+/* ---------- FLASHCARDS : [partie, recto, verso] ---------- */
+const FLASH=[
+["I","Notion de transition","Passage progressif d'un état à un autre : cela suppose des changements."],
+["I","Transition démographique","Passage d'une démographie d'« ancien régime » (forte natalité, forte mortalité) à une démographie « moderne » (faible natalité, faible mortalité)."],
+["I","Démographie d'ancien régime","Forte mortalité ET forte natalité."],
+["I","Taux de natalité","Nombre de naissances en un an pour 1 000 habitants."],
+["I","Taux de mortalité","Nombre de décès en un an pour 1 000 habitants."],
+["I","Accroissement naturel","Différence entre naissances et décès (taux de natalité − taux de mortalité)."],
+["I","Taux de fécondité","Nombre moyen d'enfants par femme."],
+["I","Espérance de vie à la naissance","Durée de vie moyenne dans une société donnée."],
+["I","Phase 1 de la transition démographique","Progrès médicaux → la mortalité baisse, la natalité reste forte → fort accroissement naturel → la population augmente beaucoup."],
+["I","Phase 2 de la transition démographique","La mortalité baisse jusqu'à se stabiliser à un niveau très faible ; la natalité baisse plus et se stabilise à un niveau faible. Ensuite : la TD est achevée."],
+["I","La transition démographique se fait-elle au même rythme partout ?","Non : rythme différent selon les territoires. Certains pays l'ont achevée, certains l'ont accélérée par des politiques volontaristes, beaucoup la poursuivent encore."],
+["I","Le monde en chiffres","≈ 8,3 milliards d'habitants, mais de forts déséquilibres démographiques."],
+["I","Planisphère 2024-2050 : gain absolu maximal","Inde : +229 millions d'habitants (1 451 millions en 2024)."],
+["I","Planisphère 2024-2050 : perte absolue maximale","Chine : −159 millions."],
+["I","Planisphère : gain relatif max / perte relative max","Gain : République centrafricaine (+107 %). Perte : îles Marshall (−25 %)."],
+["I","Où la population croît-elle le plus d'ici 2050 ?","En Afrique. En Europe et en Amérique latine elle stagne ou diminue (vieillissement). Inde et Chine restent les plus peuplées mais croissent peu ou reculent."],
+["I","Vieillissement de la population","Part croissante des personnes âgées (65 ans et plus) dans la population, quand natalité et fécondité sont basses."],
+["I","Japon : chiffres clés (doc. A)","≈ 30 % de la population a plus de 65 ans ; fécondité parmi les plus basses du monde ; pourrait perdre la moitié de sa population en 70 ans ; santé = 30 % du budget de l'État."],
+["I","Japon : les 3 défis","Économique (manque d'actifs, retraités qui travaillent), social (coût de la santé et des maisons de retraite), territorial (campagnes vieillissantes et en déprise vs villes jeunes et dynamiques)."],
+["I","Japon : les 3 solutions","1) Ouvrir le pays à l'immigration, accueil encadré par l'État. 2) Relancer la natalité (crèches, avantages fiscaux). 3) Développement technologique pour remplacer la population active."],
+["I","Nigeria : où en est-il ?","Phase 2 de sa transition : mortalité en baisse et stabilisée, natalité qui commence à baisser. Population plutôt jeune, parmi les 3 premières puissances démographiques à terme."],
+["I","Croissance démographique : atout ET contrainte (Nigeria)","Atout : main-d'œuvre abondante qui favorise le développement économique. Contrainte : manque de travail, infrastructures insuffisantes (hôpitaux, logements, routes) → inégalités, besoins non satisfaits."],
+["II","Développement","Capacité d'un État à satisfaire les besoins vitaux de sa population ; mesure les conditions et la qualité de vie."],
+["II","PIB (Produit intérieur brut)","Richesses produites en un an dans un pays. Ne mesure pas le développement : il ne dit pas l'argent dont dispose la population."],
+["II","PIB / habitant","PIB divisé par le nombre d'habitants. Plus efficace que le PIB, mais ce n'est qu'une moyenne qui masque les inégalités."],
+["II","IDH (Indice de développement humain)","Indice compris entre 0 et 1, qui combine santé (espérance de vie), éducation et niveau de vie (PIB/hab). Plus il est proche de 1, plus le pays est développé. Mesure le développement."],
+["II","Indice de Gini","Mesure les inégalités de revenus dans un pays : 0 = égalité parfaite, 1 = très forte inégalité. Ne mesure pas le développement seul ; à associer à l'IDH."],
+["II","Pays développé","IDH et PIB/hab élevés (ex. Suède, États-Unis)."],
+["II","Pays émergent","Connaît une forte croissance économique, IDH plutôt élevé, mais de fortes inégalités (ex. Brésil)."],
+["II","Pays en développement","Début de croissance économique, IDH moyen."],
+["II","PMA","Pays les moins avancés : IDH très faible (ex. Niger)."],
+["II","NPIA","Nouveaux pays industrialisés d'Asie (ex. Corée du Sud, Taïwan, Singapour)."],
+["II","Pays du Nord / pays du Sud","Deux grands ensembles séparés par la « limite Nord/Sud » sur la carte de l'IDH dans le monde."],
+["II","Les 3 échelles des inégalités de développement","Mondiale (développés / émergents / PMA), régionale (régions de France), locale (la Réunion : nord/sud, quartiers de Saint-Denis)."],
+["II","DROM : PIB/hab et pauvreté","PIB/hab faible ET taux de pauvreté élevé."],
+["II","PACA : PIB/hab et pauvreté","PIB/hab élevé ET taux de pauvreté élevé → les inégalités existent à l'intérieur d'une même région."],
+["III","Situation démographique de la France","Population vieillissante ; natalité et mortalité basses mais les décès tendent à dépasser les naissances (projections INED jusqu'en 2070)."],
+["III","Territoires français qui vieillissent / les plus jeunes","Vieillissent : espaces ruraux du centre et du sud-ouest, zones de montagne. Plus jeunes : grandes régions urbaines."],
+["III","Régions démographiquement dynamiques","Solde naturel positif (Guyane, Mayotte, Réunion ; Île-de-France jeune) ou solde migratoire positif grâce au dynamisme économique."],
+["III","Régions à PIB/hab élevé : point commun","Présence de métropoles et de frontières dynamiques (Île-de-France, Auvergne-Rhône-Alpes, PACA…)."],
+["III","Le grand arc dynamique","De Rennes à Annecy en passant par Bordeaux, Toulouse, Montpellier, Lyon : métropoles les plus dynamiques."],
+["III","Axe Le Havre – Paris – Besançon","Au nord de l'axe, beaucoup de villes à solde migratoire négatif, sauf Lille et Strasbourg (échanges avec les pays européens)."],
+["III","Territoires à revenus faibles","Frappés par la désindustrialisation et le chômage (Nord, Lorraine, Ardennes) ou ruraux en difficulté (Creuse, vallée de la Garonne) ; DROM."],
+["III","Aire urbaine","Ville-centre (pôle) et sa couronne dont les habitants travaillent surtout dans le pôle."],
+["III","Inégalités socio-spatiales","Différences de revenus, d'emploi, de logement… entre les territoires et entre groupes sociaux dans l'espace."],
+["III","Marketing territorial","Actions menées pour rendre un territoire attractif (habitants, entreprises, touristes)."],
+["III","FEDER","Fonds européen de développement régional : aide de l'Union européenne aux territoires en difficulté."],
+["III","Rôle des acteurs publics","Réduire les inégalités sociales, économiques et territoriales. Interviennent : l'État, les régions, les départements (+ l'Union européenne)."],
+["M","Répondre à une question sur document","Affirmation (idée) → preuve chiffrée ou donnée du document → explication."],
+["M","Présenter un document","Nature, titre, auteur / source, date, sujet, échelle ou lieu."],
+["M","Un croquis réussi","Titre + légende organisée en parties (I, II, III) + nomenclature (noms de lieux) + figurés lisibles et propres."]
+];
+
+/* ---------- QCM : [partie, question, [options], bonne, explication] ---------- */
+const QCM=[
+["I","Le taux de natalité, c'est…",["Le nombre moyen d'enfants par femme","Le nombre de naissances en un an pour 1 000 habitants","Le nombre de décès pour 1 000 habitants","La différence entre naissances et décès"],1,"Taux de natalité = naissances / an / 1 000 hab. Le nombre moyen d'enfants par femme, c'est le taux (indice) de fécondité."],
+["I","Le taux de fécondité mesure…",["Le nombre de naissances pour 1 000 hab.","L'espérance de vie","Le nombre moyen d'enfants par femme","La part des moins de 15 ans"],2,"Fécondité = nombre moyen d'enfants par femme."],
+["I","L'accroissement naturel est égal à…",["natalité + mortalité","natalité − mortalité","mortalité − natalité","naissances − émigrants"],1,"Accroissement naturel = natalité − mortalité. Il est positif si les naissances dépassent les décès."],
+["I","Une démographie d'« ancien régime » se caractérise par…",["Faible natalité, faible mortalité","Forte natalité, faible mortalité","Forte natalité, forte mortalité","Faible natalité, forte mortalité"],2,"Ancien régime : forte mortalité ET forte natalité."],
+["I","Qu'est-ce qui déclenche la phase 1 de la transition démographique ?",["La hausse de la natalité","Les progrès médicaux qui font baisser la mortalité","Une guerre","L'immigration"],1,"Progrès médicaux → moins de morts → natalité encore forte → fort accroissement naturel."],
+["I","Quand la transition démographique est achevée…",["Natalité et mortalité sont faibles et stabilisées","La mortalité est forte","La natalité est très forte","La population explose"],0,"Fin de transition : natalité et mortalité à un niveau faible, croissance faible."],
+["I","Sur la carte 2024-2050, la plus forte croissance relative prévue concerne…",["L'Europe","L'Amérique du Nord","L'Afrique (ex. République centrafricaine +107 %)","L'Océanie"],2,"L'Afrique connaît la plus forte croissance projetée ; la RCA est au maximum (+107 %)."],
+["I","Quel pays a le plus fort gain absolu de population d'ici 2050 (carte) ?",["Chine, +159 millions","Inde, +229 millions","Nigeria, +100 millions","États-Unis, +345 millions"],1,"Inde : +229 millions. La Chine, elle, est la plus grande perte absolue (−159 millions)."],
+["I","Quel pays perd le plus d'habitants en valeur absolue d'ici 2050 ?",["Japon","Îles Marshall","Chine (−159 millions)","Brésil"],2,"Chine : −159 M. Les îles Marshall sont la perte RELATIVE maximale (−25 %)."],
+["I","Au Japon, que dit le document A sur les + de 65 ans ?",["≈ 10 % de la population","≈ 20 %","≈ 30 %","≈ 50 %"],2,"Environ 30 % de la population a plus de 65 ans."],
+["I","Le défi territorial du vieillissement au Japon, c'est…",["Des campagnes vieillissantes en déprise face à des villes jeunes et dynamiques","Un vieillissement identique partout","Un exode urbain massif","Un manque de terres agricoles"],0,"Document B : le vieillissement touche inégalement les territoires (inégalité campagnes / grandes villes)."],
+["I","Quelle solution vise à relancer la natalité au Japon ?",["Fermer les frontières","Construire des crèches et accorder des avantages fiscaux","Repousser l'âge de la retraite à 90 ans","Supprimer les maisons de retraite"],1,"Relance de la natalité : crèches et avantages fiscaux pour inciter les familles à avoir des enfants."],
+["I","Le Nigeria est dans la phase 2 de sa transition. Que peut-on en déduire ?",["Une population très âgée","Une population plutôt jeune, atout et contrainte à la fois","Une population qui diminue","Une transition achevée"],1,"Mortalité en baisse, natalité qui commence à baisser : population jeune → main-d'œuvre, mais besoins en emplois et infrastructures."],
+["I","Quelle est la contrainte d'une forte croissance démographique ?",["Trop d'infrastructures","Insuffisance d'emplois et d'infrastructures (hôpitaux, logements, routes)","Trop de médecins","Une espérance de vie trop longue"],1,"L'État peine à satisfaire les besoins de sa population → fortes inégalités."],
+["II","Le PIB mesure…",["Les richesses produites en un an dans un pays","Le niveau d'éducation","Les inégalités de revenus","L'espérance de vie"],0,"PIB = richesses produites en un an. Il ne dit pas comment elles sont réparties."],
+["II","Quelle est la limite du PIB par habitant ?",["Il est trop compliqué","C'est une moyenne qui masque les inégalités","Il ne mesure pas la richesse","Il varie entre 0 et 1"],1,"PIB/hab = simple moyenne : il ne montre pas les écarts entre habitants."],
+["II","L'IDH prend en compte…",["Uniquement le PIB","Santé (espérance de vie), éducation et niveau de vie","Uniquement les inégalités","Le nombre d'habitants"],1,"IDH = santé + éducation + niveau de vie, noté de 0 à 1."],
+["II","Un IDH proche de 1 signifie…",["Un pays peu développé","Un pays très développé","Un pays très inégalitaire","Un pays très peuplé"],1,"Plus l'IDH est proche de 1, plus le pays est développé."],
+["II","Un indice de Gini de 0 correspond à…",["Une inégalité maximale","Une égalité parfaite des revenus","Un pays sans richesse","Un pays émergent"],1,"Gini : 0 = égalité parfaite ; 1 = très forte inégalité."],
+["II","Pourquoi l'indice de Gini ne suffit-il pas à mesurer le développement ?",["Il ne prend en compte que les inégalités de revenus","Il est trop ancien","Il ne concerne que la France","Il mesure uniquement l'éducation"],0,"Il faut l'associer à l'IDH : c'est un bon indicateur des inégalités, pas du développement."],
+["II","Le Brésil est un pays…",["Développé","Émergent : IDH plutôt élevé mais fortes inégalités","PMA","À IDH très faible"],1,"Émergent = croissance économique, IDH plutôt élevé, fortes inégalités."],
+["II","Le Niger est classé parmi…",["Les pays développés","Les pays émergents","Les PMA (IDH très faible)","Les NPIA"],2,"Niger : pays les moins avancés."],
+["II","Un pays dit « développé » (Suède, États-Unis) a…",["Un IDH et un PIB/hab élevés","Un IDH moyen","Une transition démographique non commencée","Un PIB/hab très faible"],0,"Développé = IDH et PIB/hab élevés."],
+["II","Le développement, c'est…",["La taille de la population","La capacité d'un État à satisfaire les besoins vitaux de sa population","Le nombre de villes","Le montant des exportations"],1,"Il mesure les conditions et la qualité de vie."],
+["II","À la Réunion, les inégalités se voient…",["Seulement entre l'île et la métropole","Entre côte nord et côte sud, et entre quartiers de Saint-Denis","Nulle part","Uniquement dans les campagnes"],1,"Changement d'échelle : régionale (nord/sud) puis locale (quartiers)."],
+["III","Quels territoires français vieillissent le plus ?",["Les grandes régions urbaines","Les espaces ruraux du centre et du sud-ouest, les montagnes","Uniquement les DROM","Le littoral méditerranéen"],1,"Vieillissement : espaces ruraux isolés et zones de montagne ; les plus jeunes : grandes régions urbaines."],
+["III","Parmi les territoires suivants, lequel a une très forte croissance démographique ?",["Guyane","Creuse","Intérieur de la Bretagne","Massif central"],0,"Guyane, Mayotte, Réunion : très forte croissance. Martinique et Guadeloupe : déclin."],
+["III","En PACA, PIB/hab élevé ET taux de pauvreté élevé. Que conclure ?",["Les deux indicateurs sont contradictoires, donc faux","Les inégalités existent à l'intérieur de la région","La région est en voie de développement","Il n'y a aucune inégalité"],1,"PIB/hab = moyenne : il masque de fortes inégalités internes."],
+["III","Point commun des régions françaises à PIB/hab élevé ?",["Elles sont rurales","Elles comptent des métropoles et des frontières dynamiques","Elles sont toutes littorales","Elles sont peu peuplées"],1,"Métropoles + frontières dynamiques."],
+["III","Le grand arc dynamique des métropoles va de…",["Lille à Marseille","Rennes à Annecy via Bordeaux, Toulouse, Montpellier, Lyon","Brest à Strasbourg","Paris à Nice"],1,"Rennes → Annecy : métropoles les plus dynamiques."],
+["III","Pourquoi Lille et Strasbourg font-elles exception au nord de l'axe Le Havre–Paris–Besançon ?",["Elles sont plus petites","Elles bénéficient des échanges avec les pays européens","Elles sont sur le littoral","Elles n'ont pas d'industrie"],1,"Ce sont de grandes métropoles ouvertes sur l'Europe."],
+["III","Que signifie FEDER ?",["Fonds européen de développement régional","Fédération des entreprises régionales","Fonds d'État pour l'emploi et la recherche","Forum économique des régions"],0,"Aide de l'UE aux territoires en difficulté."],
+["III","Quel est le rôle des acteurs publics (État, régions, départements) ?",["Augmenter les inégalités","Réduire les inégalités sociales, économiques et territoriales","Supprimer les frontières","Mesurer l'IDH"],1,"Politiques nationales et européennes pour y remédier."],
+["M","Une bonne réponse à une question sur document comporte…",["Une affirmation, un chiffre tiré du document, une explication","Seulement un chiffre","Une copie du texte","Un avis personnel"],0,"Affirmation / argument → donnée chiffrée → explication."]
+];
+
+/* ---------- VRAI / FAUX : [partie, affirmation, vrai?, explication] ---------- */
+const VF=[
+["I","La transition démographique est le passage d'une démographie d'ancien régime à une démographie moderne.",true,"C'est la définition du cours."],
+["I","En phase 1, la natalité baisse avant la mortalité.",false,"C'est la mortalité qui baisse d'abord (progrès médicaux), la natalité reste forte."],
+["I","Le taux de fécondité est le nombre moyen d'enfants par femme.",true,"Oui. Ne le confonds pas avec le taux de natalité."],
+["I","L'Inde et la Chine restent les pays les plus peuplés mais leur croissance est faible ou négative.",true,"Inde : +229 M ; Chine : −159 M entre 2024 et 2050."],
+["I","L'Europe et l'Amérique latine voient leur population croître très fortement.",false,"Elle y stagne ou diminue ; c'est l'Afrique qui connaît la plus forte croissance."],
+["I","La transition démographique se déroule au même rythme dans tous les territoires.",false,"Rythmes différents selon les territoires."],
+["I","Au Japon, la natalité est inférieure à la mortalité.",true,"La population décroît et vieillit."],
+["I","Au Japon, la santé représente environ 30 % du budget de l'État.",true,"Doc. A : le coût de la santé est un défi social."],
+["I","Le vieillissement touche de la même façon tous les territoires du Japon.",false,"Doc. B : inégalités entre campagnes et grandes villes."],
+["I","Une population jeune est toujours un atout.",false,"Atout (main-d'œuvre) ET contrainte (emplois, infrastructures)."],
+["I","L'immigration est l'une des solutions envisagées pour le Japon.",true,"Avec la relance de la natalité et la technologie."],
+["II","Le PIB mesure directement le niveau de développement d'un pays.",false,"Il mesure la richesse produite, pas les conditions de vie de la population."],
+["II","Le PIB par habitant est le PIB divisé par le nombre d'habitants.",true,"Mais ce n'est qu'une moyenne."],
+["II","L'IDH est compris entre 0 et 1 ; plus il est proche de 1, plus le pays est développé.",true,"Il combine santé, éducation et niveau de vie."],
+["II","Un indice de Gini égal à 1 signifie une égalité parfaite.",false,"1 = très forte inégalité ; 0 = égalité parfaite."],
+["II","Un PIB/hab élevé signifie qu'il n'y a pas d'inégalités dans le pays.",false,"C'est une moyenne : elle masque les inégalités."],
+["II","Le Brésil est un pays émergent aux fortes inégalités.",true,"IDH plutôt élevé mais fortes inégalités."],
+["II","Le Niger est un PMA.",true,"IDH très faible."],
+["II","Les inégalités de développement existent à plusieurs échelles.",true,"Mondiale, régionale, locale."],
+["II","Dans les DROM, taux de pauvreté élevé et PIB/hab faible vont de pair.",true,"En revanche, en PACA les deux sont élevés : preuve d'inégalités internes."],
+["III","En France, les territoires les plus jeunes sont les grandes régions urbaines.",true,"Les plus âgés : espaces ruraux et montagnes."],
+["III","Toutes les régions françaises ont un solde naturel positif.",false,"Beaucoup de territoires vieillissent et ont un solde naturel faible ou négatif."],
+["III","La Guyane connaît une très forte croissance démographique.",true,"Comme Mayotte et la Réunion."],
+["III","Les régions les plus riches ont en commun des métropoles et des frontières dynamiques.",true,"Cf. carte PIB/hab."],
+["III","Les inégalités en France n'existent qu'entre régions, jamais à l'intérieur d'une région.",false,"Ex. PACA, ou la Réunion (nord/sud, quartiers de Saint-Denis)."],
+["III","Seul l'État intervient pour réduire les inégalités territoriales.",false,"L'État, les régions, les départements et l'Union européenne (FEDER)."],
+["III","Au nord de l'axe Le Havre–Paris–Besançon, beaucoup de villes ont un solde migratoire négatif (sauf Lille et Strasbourg).",true,"Lille et Strasbourg profitent des échanges européens."],
+["III","Rennes, Bordeaux, Toulouse, Montpellier et Lyon forment un arc de métropoles dynamiques.",true,"De Rennes à Annecy."],
+["III","Le FEDER est une aide financière nationale française.",false,"C'est un fonds européen (Fonds européen de développement régional)."]
+];
+
+/* ---------- JEUX ---------- */
+const PAIRS={
+I:[["Taux de natalité","Naissances en un an pour 1 000 habitants"],["Taux de mortalité","Décès en un an pour 1 000 habitants"],["Taux de fécondité","Nombre moyen d'enfants par femme"],["Espérance de vie","Durée de vie moyenne à la naissance"],["Accroissement naturel","Natalité moins mortalité"],["Transition démographique","Passage d'une démographie d'ancien régime à moderne"]],
+II:[["PIB","Richesses produites en un an dans un pays"],["PIB/hab","PIB divisé par le nombre d'habitants"],["IDH","Indice de 0 à 1 : santé, éducation, niveau de vie"],["Indice de Gini","Inégalités de revenus, de 0 à 1"],["PMA","Pays les moins avancés, IDH très faible"],["Pays émergent","Forte croissance, IDH plutôt élevé, fortes inégalités"]],
+III:[["Aire urbaine","Ville-centre et sa couronne"],["Marketing territorial","Rendre un territoire attractif"],["FEDER","Fonds européen de développement régional"],["Inégalités socio-spatiales","Écarts de conditions de vie entre territoires"],["Solde migratoire","Arrivées moins départs"],["Grand arc dynamique","De Rennes à Annecy"]]
+};
+const ORDERS=[
+{t:"Les étapes de la transition démographique",items:["Démographie d'ancien régime : forte natalité, forte mortalité","Phase 1 : progrès médicaux, la mortalité baisse, forte croissance","Phase 2 : la natalité baisse à son tour","Transition achevée : natalité et mortalité faibles, croissance faible"]},
+{t:"Construire une réponse sur document",items:["Je formule une affirmation (une idée)","Je cite un chiffre ou une donnée du document","J'explique en quoi la donnée prouve l'affirmation"]},
+{t:"Les étapes d'un croquis",items:["Lire le sujet et le texte","Organiser la légende en 3 parties (I, II, III)","Choisir un figuré pour chaque idée","Tracer, colorier proprement et nommer les lieux","Donner un titre"]}
+];
+const CLOZE=[
+{t:"Partie I · Transition démographique",s:"La transition démographique est le passage d'une démographie d'[ancien régime] (forte [natalité] et forte [mortalité]) à une démographie [moderne]. En phase 1, les progrès [médicaux|medicaux] font baisser la mortalité : l'accroissement [naturel] est fort et la population augmente beaucoup. En phase 2, la [natalité] baisse à son tour et se stabilise à un niveau [faible]."},
+{t:"Partie II · Mesurer le développement",s:"Le [PIB] mesure les richesses produites en un an dans un pays. Le PIB par [habitant|hab] est une moyenne qui masque les [inégalités|inegalites]. L'[IDH], compris entre 0 et [1], associe santé, éducation et niveau de vie. L'indice de [Gini] mesure les inégalités de [revenus|revenu]. Le Brésil est un pays [émergent|emergent] ; le Niger est un [PMA]."},
+{t:"Partie III · La France",s:"En France, les territoires qui [vieillissent] le plus sont les espaces [ruraux|rural] et de [montagne|montagnes]. Les grandes régions [urbaines|urbain] sont les plus jeunes. Les [DROM] comme la Guyane et Mayotte connaissent une très forte croissance. Les métropoles les plus dynamiques sont dans un grand [arc] allant de Rennes à [Annecy]. L'État, les [régions|regions] et les départements interviennent pour réduire les inégalités, avec l'aide de l'Union européenne (le [FEDER])."}
+];
+/* ---------- ROUTEUR ---------- */
+const TABS=[["home","🏠 Plan"],["cours","📖 Cours"],["flash","🃏 Flashcards"],["qcm","✅ QCM"],["vf","⚖️ Vrai/Faux"],["jeux","🎮 Jeux"],["cartes","🗺️ Cartes"],["docs","📄 Documents"]];
+const app=$("#app");
+function go(t){store.set("tab",t);document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));window.scrollTo(0,0);VIEWS[t]()}
+$("#tabs").innerHTML=TABS.map(t=>`<button data-t="${t[0]}">${t[1]}</button>`).join("");
+$("#tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(b.dataset.t)});
+(function(){const d=Math.ceil((new Date(2026,11,4,8)-Date.now())/864e5);$("#cd").textContent=d>0?`DS vendredi 4 décembre · J−${d}`:(d===0?"DS aujourd'hui · courage !":"DS passé")})();
+
+/* ---------- PLAN ---------- */
+const PLAN=[
+{d:"Lundi 30 nov. (aujourd'hui)",t:"Partie I · Démographie",k:["Lire la fiche « I » (onglet Cours)","Flashcards Partie I","QCM puis Vrai/Faux Partie I","Jeux : ordonner la transition + texte à trous I","Documents : exercice GUIDÉ sur le Japon"]},
+{d:"Mardi 1er déc.",t:"Partie II · Développement",k:["Lire la fiche « II »","Flashcards Partie II","QCM puis Vrai/Faux Partie II","Jeux : associer (II) + texte à trous II","Refaire les flashcards « À revoir » de lundi"]},
+{d:"Mercredi 2 déc.",t:"Partie III · France + croquis",k:["Lire la fiche « III »","Flashcards, QCM et Vrai/Faux Partie III","Cartes : croquis GUIDÉ","Cartes : localiser les villes","Jeux : texte à trous III"]},
+{d:"Jeudi 3 déc.",t:"Réinvestir sans aide",k:["Cartes : croquis SANS AIDE","Documents : exercice AUTONOME (Italie)","QCM éclair × 3","Flashcards « À revoir » uniquement","Relire « À vérifier dans ton cahier »"]},
+{d:"Vendredi 4 déc. · DS",t:"Jour J",k:["10 min : flashcards « À revoir »","Relire les 5 essentiels","Réponse sur doc : affirmation → chiffre → explication"]}
+];
+const ESS=[
+"<b>Transition démographique</b> : ancien régime (forte natalité, forte mortalité) → phase 1 (mortalité ↓, forte croissance) → phase 2 (natalité ↓) → régime moderne. Rythme différent selon les territoires.",
+"<b>Chiffres de la carte 2024-2050</b> : Inde +229 M (gain max), Chine −159 M (perte max), Rép. centrafricaine +107 %, îles Marshall −25 %. Afrique = plus forte croissance ; Europe et Amérique latine stagnent.",
+"<b>Japon</b> : ≈ 30 % de + de 65 ans ; défis économique, social, territorial ; 3 solutions : immigration, natalité, technologie. <b>Nigeria</b> : jeunesse = atout ET contrainte.",
+"<b>Mesurer le développement</b> : PIB (richesse produite), PIB/hab (moyenne), IDH (0-1 : santé, éducation, niveau de vie), Gini (inégalités de revenus). Brésil = émergent, Suède/États-Unis = développés, Niger = PMA.",
+"<b>France</b> : vieillissement rural/montagne vs jeunesse urbaine ; DROM contrastés ; arc Rennes→Annecy ; inégalités à l'intérieur des régions (PACA, Réunion) ; État, régions, départements, UE (FEDER) agissent."
+];
+function pct(n,t){return t?Math.round(100*n/t):0}
+function homeView(){
+ const plan=store.get("plan",{});const fc=store.get("fc",{});
+ const known=FLASH.filter(c=>fc[c[1]]===1).length;
+ const bq=store.get("best:qcm",{}),bv=store.get("best:vf",{});
+ let h=`<div class="card"><h2>Ton programme : 4 jours avant le DS</h2><p class="small">Chaque jour : lire la fiche, puis s'entraîner. Les cases se cochent et sont mémorisées sur cet appareil.</p>`;
+ PLAN.forEach((d,i)=>{h+=`<details ${i===0?"open":""}><summary>${esc(d.d)} — ${esc(d.t)}</summary>`+d.k.map((k,j)=>{const id=i+"-"+j;return `<label class="chk"><input type="checkbox" data-id="${id}" ${plan[id]?"checked":""}><span>${esc(k)}</span></label>`}).join("")+`</details>`});
+ h+=`</div><div class="card"><h2>Les 5 essentiels</h2><ol>${ESS.map(e=>`<li>${e}</li>`).join("")}</ol></div>
+ <div class="card"><h2>Où j'en suis</h2><div class="small">Flashcards sues : ${known} / ${FLASH.length}</div><div class="bar"><i style="width:${pct(known,FLASH.length)}%"></i></div>
+ <div class="small">Meilleur QCM : ${bq.all!=null?bq.all+" %":"—"} · Meilleur Vrai/Faux : ${bv.all!=null?bv.all+" %":"—"}</div></div>
+ <div class="card"><h2>Comment réviser</h2><ul><li><b>Guidé d'abord</b> : indices et correction immédiate.</li><li><b>Sans aide ensuite</b> : même type d'exercice, correction à la fin.</li><li>Ce qui est raté revient dans « À revoir » / « Mes erreurs ».</li></ul></div>`;
+ app.innerHTML=h;
+ app.querySelectorAll("input[data-id]").forEach(c=>c.onchange=()=>{const p=store.get("plan",{});p[c.dataset.id]=c.checked;store.set("plan",p)});
+}
+
+/* ---------- COURS ---------- */
+function coursView(){
+app.innerHTML=`
+<div class="card"><h2>Problématique</h2><p><i>Quelles réponses les sociétés apportent-elles aux défis imposés par la croissance démographique et économique ?</i></p>
+<p class="small">Notion de <b>transition</b> : passage progressif d'un état à un autre, donc des changements. Transition démographique = évolution de la population ; transition économique = processus de développement. Mais : rythmes différents selon les territoires, ces évolutions s'influencent mutuellement, elles posent de nombreux défis.</p></div>
+
+<details open><summary>I · Trajectoires démographiques différenciées : les défis du nombre et du vieillissement</summary>
+<h3>A. La transition démographique, un processus universel</h3>
+<ul><li>Le monde compte ≈ 8,3 milliards d'habitants mais avec des déséquilibres.</li>
+<li><b>Ancien régime</b> : forte mortalité, forte natalité.</li>
+<li><b>Phase 1</b> : progrès médicaux → mortalité ↓ → fort accroissement naturel → population ↑↑.</li>
+<li><b>Phase 2</b> : mortalité très faible et stable ; natalité ↓ puis faible et stable. <b>TD achevée.</b></li>
+<li>Processus inégal : pays à TD achevée, pays qui l'ont accélérée (politiques volontaristes), pays qui la poursuivent.</li></ul>
+<div class="key"><b>Vocabulaire</b> : taux de natalité (naissances/an/1 000 hab.) · taux de mortalité · accroissement naturel (natalité − mortalité) · taux de fécondité (enfants/femme) · espérance de vie à la naissance.</div>
+<div class="key"><b>Planisphère 2024-2050</b> : Inde 1 451 M en 2024, gain max +229 M · Chine perte max −159 M · Rép. centrafricaine gain relatif max +107 % · îles Marshall perte relative max −25 %. Afrique : croissance la plus forte ; Europe et Amérique latine : stagne ou baisse.</div>
+<h3>B. Les défis de la croissance démographique</h3>
+<p><b>1. Japon : défis du vieillissement</b></p><ul><li>Natalité &lt; mortalité → population qui décroît et vieillit (≈ 30 % de + de 65 ans).</li><li>Défis : <b>économique</b>, <b>social</b> (santé = 30 % du budget), <b>territorial</b> (campagnes en déprise / villes jeunes).</li><li>Solutions : immigration encadrée ; relance de la natalité (crèches, avantages fiscaux) ; développement technologique.</li></ul>
+<p><b>2. La croissance démographique, un atout ?</b> Ex. Nigeria (phase 2, population jeune)</p><ul><li>Atout : parmi les 3 premières puissances démographiques ; main-d'œuvre qui favorise le développement.</li><li>Contrainte : manque de travail, infrastructures insuffisantes (hôpitaux, logements, routes) → fortes inégalités.</li></ul>
+</details>
+
+<details><summary>II · Des niveaux de développement très inégaux à différentes échelles</summary>
+<h3>A. Le développement : mesures et caractéristiques</h3>
+<p><b>Développement</b> = capacité d'un État à satisfaire les besoins vitaux de sa population ; conditions et qualité de vie.</p>
+<table><tr><th>Outil</th><th>Mesure</th><th>Mesure le développement ?</th></tr>
+<tr><td>PIB</td><td>Richesses produites en un an</td><td>Non : ignore l'argent dont dispose la population</td></tr>
+<tr><td>PIB/hab</td><td>PIB ÷ habitants</td><td>Mieux, mais simple moyenne</td></tr>
+<tr><td>IDH</td><td>0 à 1 : santé, éducation, niveau de vie</td><td>Oui : prend en compte l'accès aux services</td></tr>
+<tr><td>Gini</td><td>Inégalités de revenus (0 égalité, 1 inégalité forte)</td><td>Non seul : à associer à l'IDH</td></tr></table>
+<h3>B. Une inégalité de développement à différentes échelles</h3>
+<ul><li><b>Mondiale</b> : pays développés (Suède, États-Unis : IDH et PIB/hab élevés) · émergents (Brésil : croissance, IDH plutôt élevé, fortes inégalités) · en développement (IDH moyen) · PMA (Niger : IDH très faible). Limite Nord / Sud.</li>
+<li><b>Régionale (France)</b> : PIB/hab élevé là où il y a métropoles et frontières dynamiques ; DROM = PIB/hab faible et pauvreté élevée ; PACA = les deux élevés → inégalités internes.</li>
+<li><b>Locale</b> : la Réunion, inégalités nord/sud et entre quartiers de Saint-Denis.</li></ul>
+</details>
+
+<details><summary>III · La France : dynamiques démographiques, inégalités socio-économiques</summary>
+<h3>A. Des dynamiques démographiques différenciées</h3>
+<ul><li>Population vieillissante ; natalité et mortalité basses ; décès qui dépassent les naissances (projections INED).</li>
+<li>Vieillissent : espaces ruraux (centre, sud-ouest), montagnes. Jeunes : grandes régions urbaines.</li>
+<li>Dynamiques par solde naturel (Guyane, Mayotte, Réunion, Île-de-France) ou par solde migratoire (dynamisme économique).</li></ul>
+<h3>B. La géographie des inégalités</h3>
+<ul><li>Revenus élevés : grandes villes (emplois qualifiés, hauts salaires). Revenus faibles : Nord, Ardennes, Lorraine (désindustrialisation), Creuse, vallée de la Garonne, DROM.</li>
+<li>Attractivité inégale : solde migratoire négatif au nord de l'axe Le Havre–Paris–Besançon (sauf Lille et Strasbourg) ; grand arc dynamique Rennes → Annecy.</li></ul>
+<h3>C. Des politiques nationales et européennes pour y remédier</h3>
+<ul><li>Rôle des acteurs publics : réduire les inégalités sociales, économiques, territoriales.</li><li>État, régions, départements ; Union européenne (FEDER) ; marketing territorial pour l'attractivité.</li></ul>
+</details>
+
+<details><summary>Méthodes : documents et croquis</summary>
+<ul><li><b>Réponse sur document</b> : affirmation → chiffre du document → explication.</li><li><b>Présenter un document</b> : nature, titre, source, date, sujet.</li><li><b>Croquis</b> : titre, légende en parties (I. dynamisme démographique, II. disparités socio-économiques, III. attractivité), nomenclature, couleurs propres.</li></ul>
+</details>
+
+<div class="card"><h2>⚠️ À vérifier dans ton cahier</h2><ul>
+<li>Planisphère : le gain absolu maximal de l'Inde est <b>+229 millions</b> (la carte l'indique) ; ton cahier note +225.</li>
+<li>IDH : trois critères (santé / espérance de vie, éducation, niveau de vie). Ton cahier dit « qualité de vie, alphabétisation, PIB/hab » : utilise les termes de ton cours.</li>
+<li>Transition démographique : ton cours s'arrête à « phase 2 puis TD achevée » ; garde le schéma de ton professeur.</li>
+<li>Phrase sur les acteurs publics : « réduire les <b>inégalités</b> » (et non « les activités »).</li>
+<li>Partie III-C est inachevée dans ton cahier : complète avec FEDER, marketing territorial, politiques d'aménagement.</li></ul></div>`;
+}
+
+/* ---------- FLASHCARDS ---------- */
+let fcState={part:"all",deck:[],i:0};
+function flashView(){
+ app.innerHTML=`<div class="card"><h2>Flashcards</h2><div class="row seg" id="fp">${[["all","Tout"],["I","I"],["II","II"],["III","III"],["M","Méthodes"],["rev","À revoir"]].map(p=>`<button data-p="${p[0]}" class="${fcState.part===p[0]?"on":""}">${p[1]}</button>`).join("")}</div></div><div id="fb"></div>`;
+ $("#fp").onclick=e=>{const b=e.target.closest("button");if(!b)return;fcState.part=b.dataset.p;fcStart();flashView()};
+ if(!fcState.deck.length)fcStart();
+ fcShow();
+}
+function fcStart(){const fc=store.get("fc",{});let d=FLASH.filter(c=>fcState.part==="all"||c[0]===fcState.part||(fcState.part==="rev"&&fc[c[1]]===0));if(fcState.part==="rev"&&!d.length)d=[];fcState.deck=shuffle(d);fcState.i=0}
+function fcShow(){
+ const box=$("#fb"),d=fcState.deck;
+ if(!d.length){box.innerHTML=`<div class="card">Aucune carte « à revoir » pour le moment. Bravo ! 🎉</div>`;return}
+ if(fcState.i>=d.length){const fc=store.get("fc",{});const k=d.filter(c=>fc[c[1]]===1).length;box.innerHTML=`<div class="card"><div class="score">${k} / ${d.length}</div><p>cartes sues dans cette série.</p><button class="btn" id="again">Recommencer (mélangé)</button> <button class="btn sec" id="rev">Seulement « À revoir »</button></div>`;$("#again").onclick=()=>{fcStart();fcShow()};$("#rev").onclick=()=>{fcState.part="rev";fcStart();flashView()};return}
+ const c=d[fcState.i];
+ box.innerHTML=`<div class="small">Carte ${fcState.i+1} / ${d.length} · <span class="pill">${PARTS[c[0]]}</span></div><div class="bar"><i style="width:${pct(fcState.i,d.length)}%"></i></div>
+ <div class="fc" id="card"><div class="in"><div class="f">${esc(c[1])}</div><div class="b">${esc(c[2])}</div></div></div>
+ <p class="small">Touche la carte pour la retourner.</p><div id="jg" style="display:none"><button class="btn ok" data-v="1">✔ Je sais</button><button class="btn ko" data-v="0">✘ À revoir</button></div>`;
+ $("#card").onclick=()=>{$("#card").classList.toggle("flip");$("#jg").style.display="block"};
+ $("#jg").onclick=e=>{const b=e.target.closest("button");if(!b)return;const fc=store.get("fc",{});fc[c[1]]=+b.dataset.v;store.set("fc",fc);fcState.i++;fcShow()};
+}
+
+/* ---------- QCM / VRAI-FAUX ---------- */
+function quizView(kind){
+ app.innerHTML=`<div class="card"><h2>${kind==="qcm"?"QCM":"Vrai ou faux ?"}</h2><p>Choisis une série. La correction et l'explication s'affichent après chaque réponse.</p><div class="row seg" id="qs">${[["all","Tout"],["I","Partie I"],["II","Partie II"],["III","Partie III"],["rapid","⚡ Éclair (10)"],["miss","Mes erreurs"]].map(s=>`<button data-s="${s[0]}">${s[1]}</button>`).join("")}</div></div><div id="qb"></div>`;
+ $("#qs").onclick=e=>{const b=e.target.closest("button");if(b)quizRun(kind,b.dataset.s)};
+}
+function quizRun(kind,set){
+ const raw=kind==="qcm"?QCM.map(q=>({p:q[0],q:q[1],o:q[2],a:q[3],e:q[4]})):VF.map(v=>({p:v[0],q:v[1],o:["Vrai","Faux"],a:v[2]?0:1,e:v[3],fixed:1}));
+ const miss=store.get("miss:"+kind,[]);
+ let L=raw.filter(q=>set==="all"||set==="rapid"||q.p===set||(set==="miss"&&miss.includes(q.q)));
+ L=shuffle(L);if(set==="rapid")L=L.slice(0,10);
+ const box=$("#qb");
+ if(!L.length){box.innerHTML=`<div class="card">Aucune question dans cette série.</div>`;return}
+ let i=0,ok=0;const bad=[];
+ const show=()=>{
+  if(i>=L.length){const sc=pct(ok,L.length);const b=store.get("best:"+kind,{});if(b[set]==null||sc>b[set])b[set]=sc;store.set("best:"+kind,b);
+   const m=store.get("miss:"+kind,[]).filter(x=>!(set!=="miss"?false:false));
+   box.innerHTML=`<div class="card"><div class="score">${ok} / ${L.length}</div><p>${sc>=80?"Excellent !":sc>=60?"Bien, continue.":"À retravailler : relis la fiche puis recommence."}</p>${bad.length?`<h3>À revoir</h3><ul>${bad.map(q=>`<li>${esc(q.q)}<br><span class="small">→ ${esc(q.o[q.a])}. ${esc(q.e)}</span></li>`).join("")}</ul>`:""}<button class="btn" id="re">Recommencer</button></div>`;$("#re").onclick=()=>quizRun(kind,set);return}
+  const q=L[i];const order=q.fixed?q.o.map((_,k)=>k):shuffle(q.o.map((_,k)=>k));
+  box.innerHTML=`<div class="card"><div class="small">Question ${i+1} / ${L.length} · <span class="pill">${PARTS[q.p]}</span></div><div class="bar"><i style="width:${pct(i,L.length)}%"></i></div><h2>${esc(q.q)}</h2><div id="os">${order.map(k=>`<button class="opt" data-k="${k}">${esc(q.o[k])}</button>`).join("")}</div><div id="fbk"></div></div>`;
+  $("#os").onclick=e=>{const b=e.target.closest(".opt");if(!b||b.disabled)return;const k=+b.dataset.k;const good=k===q.a;
+   document.querySelectorAll("#os .opt").forEach(x=>{x.disabled=true;if(+x.dataset.k===q.a)x.classList.add("good")});if(!good)b.classList.add("bad");
+   const m=store.get("miss:"+kind,[]);const ix=m.indexOf(q.q);
+   if(good){ok++;if(ix>=0)m.splice(ix,1)}else{bad.push(q);if(ix<0)m.push(q.q)}store.set("miss:"+kind,m);
+   $("#fbk").innerHTML=`<div class="fb ${good?"good":"bad"}">${good?"✔ Exact. ":"✘ Pas tout à fait. "}${esc(q.e)}</div><button class="btn" id="nx">${i+1<L.length?"Suivante →":"Voir mon score"}</button>`;
+   $("#nx").onclick=()=>{i++;show()}};
+ };
+ show();
+}
+
+/* ---------- JEUX ---------- */
+function jeuxView(){
+ app.innerHTML=`<div class="card"><h2>🔗 Associer termes et définitions</h2><div class="row seg" id="ga"><button data-p="I">Partie I</button><button data-p="II">Partie II</button><button data-p="III">Partie III</button></div></div>
+ <div class="card"><h2>🔢 Remettre dans l'ordre</h2><div class="row seg" id="go">${ORDERS.map((o,i)=>`<button data-i="${i}">${esc(o.t)}</button>`).join("")}</div></div>
+ <div class="card"><h2>✍️ Textes à trous</h2><div class="row seg" id="gc">${CLOZE.map((o,i)=>`<button data-i="${i}">${esc(o.t)}</button>`).join("")}</div></div><div id="jb"></div>`;
+ $("#ga").onclick=e=>{const b=e.target.closest("button");if(b)gPairs(b.dataset.p)};
+ $("#go").onclick=e=>{const b=e.target.closest("button");if(b)gOrder(+b.dataset.i)};
+ $("#gc").onclick=e=>{const b=e.target.closest("button");if(b)gCloze(+b.dataset.i)};
+}
+function gPairs(p){
+ const P=PAIRS[p],box=$("#jb");let selL=null,done=0,err=0;
+ const L=shuffle(P.map((x,i)=>[x[0],i])),R=shuffle(P.map((x,i)=>[x[1],i]));
+ box.innerHTML=`<div class="card"><h2>Associer · Partie ${p}</h2><p class="small">Touche un terme, puis sa définition.</p><div class="pair"><div id="pl">${L.map(x=>`<button class="opt" data-i="${x[1]}">${esc(x[0])}</button>`).join("")}</div><div id="pr">${R.map(x=>`<button class="opt" data-i="${x[1]}">${esc(x[0])}</button>`).join("")}</div></div><div id="pf"></div></div>`;
+ $("#pl").onclick=e=>{const b=e.target.closest(".opt");if(!b||b.classList.contains("done"))return;document.querySelectorAll("#pl .opt").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");selL=b};
+ $("#pr").onclick=e=>{const b=e.target.closest(".opt");if(!b||b.classList.contains("done")||!selL)return;
+  if(b.dataset.i===selL.dataset.i){b.classList.add("done");selL.classList.remove("sel");selL.classList.add("done");selL=null;done++;if(done===P.length)$("#pf").innerHTML=`<div class="fb good">Bravo ! ${err===0?"Sans faute 🎉":err+" erreur(s)"}.</div>`}
+  else{err++;b.classList.add("shake");setTimeout(()=>b.classList.remove("shake"),350)}};
+}
+function gOrder(n){
+ const o=ORDERS[n],box=$("#jb");let k=0;const S=shuffle(o.items.map((t,i)=>[t,i]));
+ box.innerHTML=`<div class="card"><h2>${esc(o.t)}</h2><p class="small">Touche les étapes dans le bon ordre.</p><ol id="ol"></ol><div id="os">${S.map(x=>`<button class="opt" data-i="${x[1]}">${esc(x[0])}</button>`).join("")}</div><div id="of"></div></div>`;
+ $("#os").onclick=e=>{const b=e.target.closest(".opt");if(!b||b.classList.contains("done"))return;
+  if(+b.dataset.i===k){b.classList.add("done");b.style.display="none";$("#ol").insertAdjacentHTML("beforeend",`<li>${esc(b.textContent)}</li>`);k++;if(k===o.items.length)$("#of").innerHTML=`<div class="fb good">Parfait ✔</div>`}
+  else{b.classList.add("bad");setTimeout(()=>b.classList.remove("bad"),400)}};
+}
+function gCloze(n){
+ const c=CLOZE[n],box=$("#jb");
+ const html=esc(c.s).replace(/\[([^\]]+)\]/g,(m,a)=>`<input class="gap" data-a="${a}" autocapitalize="off" autocomplete="off" spellcheck="false">`);
+ box.innerHTML=`<div class="card"><h2>${esc(c.t)}</h2><p style="line-height:2.2">${html}</p><button class="btn" id="cc">Corriger</button><button class="btn sec" id="cr">Voir les réponses</button><div id="cf"></div></div>`;
+ $("#cc").onclick=()=>{let ok=0;const gs=[...box.querySelectorAll("input.gap")];gs.forEach(g=>{const good=g.dataset.a.split("|").map(norm).includes(norm(g.value));g.classList.toggle("good",good);g.classList.toggle("bad",!good);if(good)ok++});$("#cf").innerHTML=`<div class="fb ${ok===gs.length?"good":"bad"}">${ok} / ${gs.length} mots justes${ok===gs.length?" 🎉":" — corrige les cases rouges."}</div>`};
+ $("#cr").onclick=()=>{box.querySelectorAll("input.gap").forEach(g=>{g.value=g.dataset.a.split("|")[0];g.classList.add("good")})};
+}
+/* ---------- CARTES ---------- */
+const W=540,MH=540,P=(lo,la)=>[(lo+5.2)*37.5,(51.4-la)*54];
+const OUT=[[2.55,51.05],[1.6,50.95],[1.55,50.2],[0.2,49.75],[0.1,49.45],[-0.3,49.3],[-1.2,49.4],[-1.3,49.7],[-1.9,49.7],[-1.6,48.8],[-2.0,48.65],[-3.0,48.85],[-3.6,48.75],[-4.5,48.7],[-4.8,48.5],[-4.3,48.0],[-4.7,48.05],[-4.2,47.8],[-3.2,47.55],[-2.5,47.3],[-2.2,47.15],[-1.9,46.9],[-1.8,46.4],[-1.2,46.15],[-1.1,45.7],[-1.2,45.5],[-1.25,44.6],[-1.25,44.0],[-1.5,43.5],[-1.78,43.37],[-0.7,43.0],[0.7,42.8],[1.4,42.7],[1.75,42.5],[2.0,42.35],[3.17,42.43],[3.05,42.9],[3.2,43.3],[4.0,43.5],[4.6,43.4],[5.0,43.4],[5.4,43.2],[6.2,43.1],[6.7,43.2],[7.5,43.78],[6.95,44.2],[6.9,44.9],[6.6,45.1],[7.1,45.4],[6.85,45.85],[6.1,46.2],[6.15,46.4],[6.8,47.0],[7.0,47.4],[7.55,47.6],[7.6,48.2],[8.2,48.95],[7.0,49.15],[6.4,49.5],[5.8,49.55],[4.9,50.15],[4.2,49.95],[3.6,50.4],[3.1,50.78]];
+const COR=[[9.4,43.0],[9.5,42.5],[9.4,41.9],[9.2,41.4],[8.7,41.55],[8.6,42.0],[8.7,42.4],[9.2,42.7]];
+const poly=a=>a.map((p,i)=>(i?"L":"M")+P(p[0],p[1]).map(v=>v.toFixed(1)).join(" ")).join("")+"Z";
+const CITIES=[["Paris",2.35,48.86],["Lyon",4.84,45.76],["Marseille",5.37,43.3],["Toulouse",1.44,43.6],["Bordeaux",-0.58,44.84],["Lille",3.06,50.63],["Strasbourg",7.75,48.58],["Nantes",-1.55,47.22],["Rennes",-1.68,48.11],["Montpellier",3.88,43.61],["Nice",7.27,43.7],["Annecy",6.13,45.9],["Besançon",6.02,47.24],["Le Havre",0.11,49.49],["Brest",-4.49,48.39],["Limoges",1.26,45.83]];
+const INS=["Guadeloupe","Martinique","Guyane","La Réunion","Mayotte"];
+const insPos=i=>[10+i*104+48,583];
+const LEG={A:{n:"Déclin démographique et vieillissement",c:"#e6c619"},B:{n:"Croissance modérée",c:"#ef8a3c"},C:{n:"Forte croissance démographique",c:"#d6403a"},E:{n:"Revenus faibles, chômage élevé",c:"#7b5ea7"},F:{n:"Solde migratoire négatif, territoire qui perd son attractivité",c:"#6b7280"},G:{n:"Métropole dynamique du grand arc Rennes–Annecy",c:"#2f5d8a"},H:{n:"Métropole ouverte aux échanges européens",c:"#1d9a8a"}};
+const T=(id,l,ll,r,a,h,e)=>({id,l,ll,r,a,h,e});
+const TI=(id,l,i,a,h,e)=>({id,l,ins:i,r:30,a,h,e});
+const GUIDED=[
+T("bre","Intérieur de la Bretagne",[-3.0,48.2],24,"A","Paragraphe 1 : territoires ruraux isolés, faiblement métropolisés.","Le texte cite l'intérieur de la Bretagne parmi les territoires qui déclinent et vieillissent."),
+T("mc","Massif central",[3.0,45.2],28,"A","Paragraphe 1 : les régions de montagne.","Montagne (Massif central, Pyrénées, Alpes…) : déclin démographique et vieillissement."),
+T("pyr","Pyrénées",[0.6,42.95],16,"A","Même paragraphe : régions de montagne.","Les Pyrénées sont citées avec le Massif central et les Alpes."),
+T("lor","Lorraine",[6.2,48.9],18,"E","Paragraphe 2 : ancien bassin sidérurgique.","Désindustrialisation et chômage : revenus faibles."),
+T("lil","Lille",[3.06,50.63],10,"H","Paragraphe 3 : exception au nord de l'axe Le Havre–Paris–Besançon.","Lille bénéficie des échanges avec les pays européens."),
+T("tls","Toulouse",[1.44,43.6],10,"G","Paragraphe 3 : dernière phrase, le grand arc.","Toulouse fait partie des métropoles les plus dynamiques, de Rennes à Annecy."),
+TI("guy","Guyane",2,"C","Paragraphe 1 : « les autres DROM ».","Mayotte, Réunion et Guyane connaissent une très forte croissance démographique."),
+TI("gua","Guadeloupe",0,"A","Paragraphe 1 : Martinique et Guadeloupe.","Leur déclin démographique est renforcé par l'émigration vers la métropole.")];
+const FREE=[
+T("nor","Intérieur de la Normandie",[0.1,48.7],20,"A","","Normandie intérieure : territoire rural en déclin et vieillissement."),
+T("alp","Centre des Alpes",[6.5,44.9],20,"A","","Montagne : déclin démographique et vieillissement."),
+T("cre","Creuse",[1.9,46.1],14,"E","","Espace rural en difficulté (Limousin) : revenus faibles."),
+T("gar","Vallée de la Garonne (Toulouse–Bordeaux)",[0.6,44.2],14,"E","","Espace rural en difficulté : revenus faibles."),
+T("str","Strasbourg",[7.75,48.58],10,"H","","Exception au nord de l'axe : échanges avec les pays européens."),
+T("lyo","Lyon",[4.84,45.76],10,"G","","Métropole dynamique du grand arc Rennes–Annecy."),
+TI("may","Mayotte",4,"C","","Très forte croissance démographique."),
+TI("mar","Martinique",1,"A","","Déclin démographique renforcé par l'émigration.")];
+const TITLES=[["Dynamiques démographiques et inégalités socio-économiques des territoires en France",1],["Le vieillissement de la population en Europe",0],["Les DROM face au changement climatique",0],["La France des métropoles uniquement",0]];
+
+function svgBase(extra){
+ let s=`<svg class="map" id="svg" viewBox="0 0 ${W} 630"><path d="${poly(OUT)}" fill="#e9e4d4" stroke="#8d8a7e" stroke-width="1.3"/><path d="${poly(COR)}" fill="#e9e4d4" stroke="#8d8a7e" stroke-width="1.3"/>`;
+ INS.forEach((n,i)=>{s+=`<rect x="${10+i*104}" y="548" width="96" height="70" rx="8" fill="#e9e4d4" stroke="#8d8a7e"/><text x="${insPos(i)[0]}" y="612" text-anchor="middle" font-size="11" fill="#555">${n}</text>`});
+ return s+extra+"</svg>";
+}
+function cartesView(){
+ app.innerHTML=`<div class="card"><h2>Travail sur carte</h2><p class="small">Croquis : « Dynamiques démographiques et inégalités socio-économiques des territoires en France ».</p><div class="row seg" id="cm"><button data-m="g">① Croquis GUIDÉ</button><button data-m="f">② Croquis SANS AIDE</button><button data-m="l">📍 Localiser les villes</button></div></div><div id="cb"></div>`;
+ $("#cm").onclick=e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll("#cm button").forEach(x=>x.classList.toggle("on",x===b));b.dataset.m==="l"?mapLocate():mapCroquis(b.dataset.m==="g")};
+}
+function mapCroquis(guided){
+ const list=guided?GUIDED:FREE,ans={},box=$("#cb");let sel=null,corrected=false;
+ const pos=t=>t.ins!=null?insPos(t.ins):P(t.ll[0],t.ll[1]);
+ const draw=()=>{
+  let g="";list.forEach(t=>{const [x,y]=pos(t),a=ans[t.id],col=a?LEG[a].c:"none",isSel=sel===t.id;
+   let mark="";if(guided&&a||corrected){mark=a===t.a?"✔":"✘"}
+   g+=`<g data-id="${t.id}" style="cursor:pointer"><circle cx="${x}" cy="${y-(t.ins!=null?8:0)}" r="${t.ins!=null?24:t.r}" fill="${col}" fill-opacity=".55" stroke="${isSel?"#e07a2f":"#333"}" stroke-width="${isSel?3:1.5}" stroke-dasharray="${a?"":"4 3"}"/><circle cx="${x}" cy="${y-(t.ins!=null?8:0)}" r="2.5" fill="#222"/><text x="${x}" y="${t.ins!=null?y-38:y-t.r-4}" text-anchor="middle" font-size="11" font-weight="600" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">${esc(t.l)}</text>${mark?`<text x="${x+t.r*0.6+(t.ins!=null?14:0)}" y="${y-(t.ins!=null?24:t.r*0.6)}" font-size="16" font-weight="700" fill="${mark==="✔"?"#1e7a46":"#c0392b"}" stroke="#fff" stroke-width="3" paint-order="stroke">${mark}</text>`:""}</g>`});
+  $("#mp").innerHTML=svgBase(g);
+  $("#mp svg").onclick=e=>{const g=e.target.closest("g[data-id]");if(!g)return;sel=g.dataset.id;draw();panel()};
+ };
+ const panel=()=>{
+  const p=$("#pn");if(!sel){p.innerHTML=`<p class="small">Touche un cercle pointillé sur la carte, puis choisis son figuré dans la légende.</p>`;return}
+  const t=list.find(x=>x.id===sel),a=ans[t.id];
+  let h=`<h3>Zone : ${esc(t.l)}</h3>`;
+  if(guided&&t.h)h+=`<div class="hint">💡 ${esc(t.h)}</div>`;
+  h+=Object.keys(LEG).map(k=>`<button class="opt ${a===k?"sel":""}" data-k="${k}"><span class="leg"><span class="sw" style="background:${LEG[k].c}"></span>${esc(LEG[k].n)}</span></button>`).join("");
+  if(guided&&a)h+=`<div class="fb ${a===t.a?"good":"bad"}">${a===t.a?"✔ Exact. ":"✘ Non : réponse attendue « "+esc(LEG[t.a].n)+" ». "}${esc(t.e)}</div>`;
+  if(corrected)h+=`<div class="fb ${a===t.a?"good":"bad"}">${esc(t.e)}${a===t.a?"":" → attendu : "+esc(LEG[t.a].n)}</div>`;
+  p.innerHTML=h;
+  p.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(corrected)return;ans[t.id]=b.dataset.k;draw();panel();fin()});
+ };
+ const fin=()=>{const n=Object.keys(ans).length;$("#cf").innerHTML=guided?(n===list.length?`<div class="fb good">Croquis guidé terminé : ${list.filter(t=>ans[t.id]===t.a).length} / ${list.length}. Passe au croquis SANS AIDE.</div>`:`<div class="small">${n} / ${list.length} zones placées</div>`):`<div class="small">${n} / ${list.length} zones placées</div><button class="btn" id="ck" ${n<list.length?"disabled":""}>Corriger</button>`;
+  const ck=$("#ck");if(ck)ck.onclick=()=>{corrected=true;draw();panel();const sc=list.filter(t=>ans[t.id]===t.a).length;$("#cf").innerHTML=`<div class="score">${sc} / ${list.length}</div><p class="small">Touche chaque zone pour relire l'explication.</p>`+(ttl?"":"")};};
+ let ttl=0;
+ box.innerHTML=`<div class="card"><h2>${guided?"Croquis guidé":"Croquis sans aide"}</h2><p class="small">${guided?"Chaque zone a un indice et une correction immédiate.":"Aucun indice. Place les 8 zones, puis corrige. Même légende, autres lieux."}</p><div id="mp"></div><div id="pn"></div><div id="cf"></div></div>
+ <details><summary>Repères du texte (à exploiter)</summary><ul><li><b>Dynamisme démographique</b> : déclin et vieillissement dans les territoires ruraux isolés (intérieur de la Bretagne, Normandie) et en montagne ; Martinique et Guadeloupe en déclin ; Mayotte, Réunion, Guyane en très forte croissance ; littoraux, vallée du Rhône et grandes aires urbaines très peuplés ; reste du pays : croissance modérée.</li><li><b>Disparités socio-économiques</b> : grandes villes = emplois qualifiés et hauts salaires ; revenus faibles et chômage dans le Nord, la Lorraine, les Ardennes, la Creuse, la vallée de la Garonne, les DROM.</li><li><b>Attractivité</b> : solde migratoire négatif au nord de l'axe Le Havre–Paris–Besançon (sauf Lille et Strasbourg, ouvertes sur l'Europe) ; grand arc dynamique Rennes → Annecy.</li></ul></details>`;
+ draw();panel();fin();
+}
+function mapLocate(){
+ const box=$("#cb");const Q=shuffle(CITIES).slice(0,10);let i=0,ok=0;
+ const render=(res)=>{
+  if(i>=Q.length){box.innerHTML=`<div class="card"><div class="score">${ok} / ${Q.length}</div><p>villes bien localisées.</p><button class="btn" id="rl">Rejouer</button></div>`;$("#rl").onclick=mapLocate;return}
+  const c=Q[i];let extra="";
+  if(res){const [cx,cy]=P(c[1],c[2]);extra=`<circle cx="${cx}" cy="${cy}" r="7" fill="#2e8b57" stroke="#fff" stroke-width="2"/><circle cx="${res.x}" cy="${res.y}" r="5" fill="${res.ok?"#2e8b57":"#c0392b"}" stroke="#fff" stroke-width="2"/>`+(res.ok?"":`<line x1="${cx}" y1="${cy}" x2="${res.x}" y2="${res.y}" stroke="#c0392b" stroke-dasharray="4 3"/>`)}
+  box.innerHTML=`<div class="card"><div class="small">Ville ${i+1} / ${Q.length}</div><div class="bar"><i style="width:${pct(i,Q.length)}%"></i></div><h2>Où se trouve ${esc(c[0])} ?</h2>${svgBase(extra)}<div id="lf"></div></div>`;
+  const svg=$("#svg");
+  if(res){$("#lf").innerHTML=`<div class="fb ${res.ok?"good":"bad"}">${res.ok?"✔ Bien placée !":"✘ Raté : la bonne position est le point vert."}</div><button class="btn" id="ln">Suivante →</button>`;$("#ln").onclick=()=>{i++;render()};return}
+  svg.onclick=e=>{const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const q=pt.matrixTransform(svg.getScreenCTM().inverse());const [cx,cy]=P(c[1],c[2]);const ok1=Math.hypot(q.x-cx,q.y-cy)<=34;if(ok1)ok++;render({x:q.x,y:q.y,ok:ok1})};
+ };
+ render();
+}
+/* ---------- DOCUMENTS ---------- */
+const MATCH_DEF=["Des retraités continuent de travailler et peu d'actifs financent le système (économique)","Les dépenses de santé et de maisons de retraite pèsent sur l'État et les familles (social)","Les campagnes se vident et vieillissent alors que les grandes villes résistent (territorial)","Le nombre de naissances augmente fortement"];
+const DOCS=[
+{id:"jp",guided:true,title:"Le Japon : quels sont les défis du vieillissement ?",
+ src:[["Document A (France Info, 15 déc. 2025) — extraits reformulés","≈ 30 % de la population a plus de 65 ans. Dans un supermarché, 75 employés sur 300 ont plus de 65 ans ; un salarié de bientôt 83 ans travaille car sa pension est très faible. Le taux de fécondité est l'un des plus bas du monde : le Japon pourrait perdre la moitié de sa population en 70 ans. La santé représente 30 % du budget de l'État ; les maisons de retraite manquent de places et la part payée par les familles est passée de 10 % à 20 %, puis 30 %. Un chef d'entreprise juge qu'il faut une immigration plus importante."],["Document B — carte (reformulée)","Évolution de la population par département 2010-2040 (projections) : les départements ruraux perdent le plus d'habitants (jusqu'à −25 %), alors que les grandes agglomérations comme Tokyo (≈ 42 millions d'habitants) sont beaucoup moins touchées."]],
+ steps:[
+ {t:"a. Présenter la situation démographique",intro:"Construis ta réponse : affirmation → preuve → explication.",slots:[
+  {l:"Affirmation",o:["Le Japon a une population qui vieillit et qui décroît","Le Japon a une population jeune en forte croissance","Le Japon est au début de sa transition démographique"],a:0,h:"Pense au sens de la flèche : natalité et mortalité.",e:"La population japonaise vieillit et diminue."},
+  {l:"Preuve chiffrée",o:["≈ 30 % de la population a plus de 65 ans, et la fécondité est l'une des plus basses du monde","Le Japon compte 8 milliards d'habitants","Un cinquième du budget va à l'éducation"],a:0,h:"Cherche un chiffre dans le document A.",e:"Chiffre du doc. A : 30 % de + de 65 ans."},
+  {l:"Explication",o:["Peu de naissances et beaucoup de personnes âgées : la natalité est inférieure à la mortalité","Beaucoup de naissances compensent les décès","Le pays est en phase 1 de sa transition"],a:0,h:"Compare natalité et mortalité.",e:"Natalité < mortalité → décroissance et vieillissement (TD achevée)."}]},
+ {t:"b. Les défis : associe chaque défi à son illustration",slots:[
+  {l:"Défi économique",o:MATCH_DEF,a:0,h:"Doc. A : 75 salariés sur 300 ont plus de 65 ans.",e:"Retraités qui travaillent, manque d'actifs."},
+  {l:"Défi social",o:MATCH_DEF,a:1,h:"Doc. A : 30 % du budget de l'État.",e:"Santé et maisons de retraite : coût pour l'État et les familles."},
+  {l:"Défi territorial",o:MATCH_DEF,a:2,h:"Doc. B : compare campagnes et Tokyo.",e:"Inégalités entre campagnes en déprise et villes dynamiques."}]},
+ {t:"c. Les perspectives : associe chaque solution à une mesure",slots:[
+  {l:"Ouvrir le pays à l'immigration",o:["Accueil de migrants encadré par l'État","Crèches et avantages fiscaux","Développement de robots et d'innovations","Fermer les frontières"],a:0,h:"Le chef d'entreprise du doc. A.",e:"Immigration encadrée par l'État."},
+  {l:"Relancer la natalité",o:["Accueil de migrants encadré par l'État","Crèches et avantages fiscaux","Développement de robots et d'innovations","Fermer les frontières"],a:1,h:"Inciter les familles à avoir des enfants.",e:"Crèches et avantages fiscaux."},
+  {l:"Compenser le manque d'actifs",o:["Accueil de migrants encadré par l'État","Crèches et avantages fiscaux","Développement de robots et d'innovations","Fermer les frontières"],a:2,h:"Remplacer la population active.",e:"Développement technologique."}]}],
+ write:{q:"d. Rédige un paragraphe (4-5 lignes) : situation démographique, un chiffre, les trois défis et au moins une solution.",starter:"Début possible : « Le Japon connaît un vieillissement de sa population… »",kw:[["Vieillissement / décroissance",/vieilli|decroi|decli/],["Natalité ou fécondité",/natalit|fecondit/],["Au moins un chiffre",/\d/],["Défi économique",/econom/],["Défi social (santé, retraites)",/social|sante|retraite/],["Défi territorial (campagnes / villes)",/territori|campagne|rural/],["Une solution (immigration, natalité, technologie)",/immigr|creche|technolog|robot|innovation/]],
+  model:"Le Japon vieillit et sa population décroît : la natalité est inférieure à la mortalité et 30 % des habitants ont plus de 65 ans. Ce vieillissement pose un défi économique (75 salariés sur 300 d'un supermarché ont plus de 65 ans), social (la santé pèse 30 % du budget de l'État) et territorial (les campagnes perdent des habitants quand les grandes villes comme Tokyo résistent). Le pays envisage d'ouvrir l'immigration, de relancer la natalité par des crèches et avantages fiscaux et de miser sur la technologie."}},
+{id:"it",guided:false,title:"L'Italie : même exercice, sans aide",
+ src:[["Document 1 — données arrondies d'après l'ISTAT, 2023 (exercice d'entraînement)","≈ 379 000 naissances pour ≈ 661 000 décès. Indice de fécondité ≈ 1,2 enfant par femme. ≈ 24 % des Italiens ont plus de 65 ans (≈ 59 millions d'habitants)."],["Document 2 — situation territoriale (résumé)","Le Sud (Mezzogiorno) et les zones rurales se dépeuplent : de nombreux jeunes partent vers le Nord ou à l'étranger. Les grandes villes du Nord restent attractives."],["Document 3 — mesures évoquées","Aides financières aux familles et congés parentaux ; recours à des travailleurs étrangers ; recul de l'âge de la retraite et automatisation."]],
+ steps:[
+ {t:"a. Présenter la situation démographique",slots:[
+  {l:"Affirmation",o:["L'Italie connaît un déclin et un vieillissement de sa population","L'Italie a une croissance démographique très forte","L'Italie est en phase 1 de sa transition"],a:0,e:"Population qui vieillit et décroît."},
+  {l:"Preuve chiffrée",o:["≈ 379 000 naissances pour ≈ 661 000 décès ; fécondité ≈ 1,2","≈ 661 000 naissances pour ≈ 379 000 décès","≈ 59 milliards d'habitants"],a:0,e:"Naissances très inférieures aux décès."},
+  {l:"Explication",o:["Les décès dépassent largement les naissances : l'accroissement naturel est négatif","La natalité est supérieure à la mortalité","La mortalité est très forte"],a:0,e:"Natalité < mortalité → accroissement naturel négatif."}]},
+ {t:"b. Les défis : associe",slots:[
+  {l:"Défi économique",o:["Peu d'actifs pour financer retraites et santé (≈ 24 % de + de 65 ans)","Besoins croissants en soins et en aide aux personnes âgées isolées","Le Sud et les campagnes se vident, les jeunes partent","Hausse rapide des naissances"],a:0,e:"Moins d'actifs pour financer le système."},
+  {l:"Défi social",o:["Peu d'actifs pour financer retraites et santé (≈ 24 % de + de 65 ans)","Besoins croissants en soins et en aide aux personnes âgées isolées","Le Sud et les campagnes se vident, les jeunes partent","Hausse rapide des naissances"],a:1,e:"Besoins en soins et en accompagnement."},
+  {l:"Défi territorial",o:["Peu d'actifs pour financer retraites et santé (≈ 24 % de + de 65 ans)","Besoins croissants en soins et en aide aux personnes âgées isolées","Le Sud et les campagnes se vident, les jeunes partent","Hausse rapide des naissances"],a:2,e:"Inégalités Nord / Sud et villes / campagnes."}]},
+ {t:"c. Les perspectives : associe",slots:[
+  {l:"Relancer la natalité",o:["Aides aux familles et congés parentaux","Accueil de travailleurs étrangers","Retarder la retraite et automatiser","Fermer les frontières"],a:0,e:"Politique nationale de soutien aux familles."},
+  {l:"Compenser le manque d'actifs par l'extérieur",o:["Aides aux familles et congés parentaux","Accueil de travailleurs étrangers","Retarder la retraite et automatiser","Fermer les frontières"],a:1,e:"Immigration de travail."},
+  {l:"Adapter l'économie",o:["Aides aux familles et congés parentaux","Accueil de travailleurs étrangers","Retarder la retraite et automatiser","Fermer les frontières"],a:2,e:"Allonger les carrières et recourir à la technologie."}]}],
+ write:{q:"d. Rédige un paragraphe (4-5 lignes) : situation, un chiffre, les défis, une solution.",starter:"",kw:[["Vieillissement / déclin",/vieilli|decroi|decli/],["Natalité ou fécondité",/natalit|fecondit/],["Au moins un chiffre",/\d/],["Défi économique",/econom/],["Défi social",/social|sante|retraite|soin/],["Défi territorial (Nord/Sud, campagnes)",/territori|sud|campagne|rural/],["Une solution",/immigr|travailleurs etrangers|aide|famille|retraite|technolog|automat/]],
+  model:"L'Italie vieillit et sa population décroît : en 2023, elle a enregistré environ 379 000 naissances pour 661 000 décès et sa fécondité est d'environ 1,2 enfant par femme. Ce vieillissement crée un défi économique (peu d'actifs pour financer les retraites), social (besoins croissants de soins) et territorial (le Sud et les campagnes se vident au profit des villes du Nord). Les réponses possibles : aides aux familles pour relancer la natalité, accueil de travailleurs étrangers et recul de l'âge de la retraite."}}];
+
+function docsView(){
+ app.innerHTML=`<div class="card"><h2>Étude de documents</h2><p class="small">Méthode : <b>affirmation → chiffre du document → explication</b>. Fais d'abord l'exercice <b>guidé</b> (indices + correction immédiate), puis le <b>même type d'exercice sans aide</b> (correction à la fin).</p><div class="row seg" id="dd">${DOCS.map((d,i)=>`<button data-i="${i}">${d.guided?"① GUIDÉ":"② SANS AIDE"} · ${esc(d.title.split(":")[0])}</button>`).join("")}</div></div><div id="db"></div>`;
+ $("#dd").onclick=e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll("#dd button").forEach(x=>x.classList.toggle("on",x===b));docRun(DOCS[+b.dataset.i])};
+}
+function docRun(d){
+ const box=$("#db");const g=d.guided;
+ let h=`<div class="card"><h2>${esc(d.title)}</h2>`+d.src.map(s=>`<h3>${esc(s[0])}</h3><p style="font-size:14.5px">${esc(s[1])}</p>`).join("")+(g?`<p class="small">Garde ton polycopié sous les yeux (extraits reformulés ici).</p>`:"")+`</div>`;
+ d.steps.forEach((s,si)=>{
+  h+=`<div class="card"><h3 style="margin-top:0">${esc(s.t)}</h3>${s.intro?`<p class="small">${esc(s.intro)}</p>`:""}`;
+  s.slots.forEach((sl,k)=>{const ord=shuffle(sl.o.map((_,i)=>i));h+=`<div style="margin:10px 0"><b>${esc(sl.l)}</b><select data-s="${si}" data-k="${k}" style="width:100%;padding:9px;margin-top:4px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit"><option value="">— choisir —</option>${ord.map(i=>`<option value="${i}">${esc(sl.o[i])}</option>`).join("")}</select><div class="sf" id="f${si}_${k}"></div></div>`});
+  h+=`</div>`});
+ h+=`<div class="card"><h3 style="margin-top:0">${esc(d.write.q)}</h3>${g&&d.write.starter?`<div class="hint">💡 ${esc(d.write.starter)}</div>`:""}<textarea id="wt" placeholder="Écris ici…"></textarea><div id="wf"></div></div><div class="card" id="dfin"></div>`;
+ box.innerHTML=h;
+ const mark=(sel,final)=>{const s=d.steps[+sel.dataset.s],sl=s.slots[+sel.dataset.k],f=$("#f"+sel.dataset.s+"_"+sel.dataset.k);
+  if(sel.value===""){f.innerHTML=final?`<div class="fb bad">Non répondu. Attendu : ${esc(sl.o[sl.a])}. ${esc(sl.e)}</div>`:"";return false}
+  const ok=+sel.value===sl.a;sel.style.borderColor=ok?"var(--ok)":"var(--ko)";
+  f.innerHTML=`<div class="fb ${ok?"good":"bad"}">${ok?"✔ ":"✘ "}${ok?esc(sl.e):(g?esc(sl.h||"")+" Réessaie.":"Attendu : "+esc(sl.o[sl.a])+". "+esc(sl.e))}</div>`;return ok};
+ if(g)box.querySelectorAll("select").forEach(s=>s.onchange=()=>{mark(s,false);gfin()});
+ const gfin=()=>{const all=[...box.querySelectorAll("select")];const n=all.filter(s=>s.value!==""&&+s.value===d.steps[+s.dataset.s].slots[+s.dataset.k].a).length;$("#dfin").innerHTML=g?`<div class="small">${n} / ${all.length} bonnes réponses · puis vérifie ton paragraphe</div><button class="btn" id="wk">Vérifier mon paragraphe</button>`:`<button class="btn" id="cor">Corriger tout l'exercice</button>`;
+  const wk=$("#wk");if(wk)wk.onclick=()=>writeCheck();const cor=$("#cor");if(cor)cor.onclick=()=>{let ok=0;const all2=[...box.querySelectorAll("select")];all2.forEach(s=>{if(mark(s,true))ok++});const w=writeCheck();$("#dfin").innerHTML=`<div class="score">${ok} / ${all2.length}</div><p>réponses justes aux questions de choix, + ${w.n} / ${d.write.kw.length} critères dans ton paragraphe.</p><p class="small">Relis les explications sous chaque question.</p>`}};
+ const writeCheck=()=>{const t=norm($("#wt").value);const res=d.write.kw.map(k=>[k[0],k[1].test(t)]);const n=res.filter(r=>r[1]).length;
+  $("#wf").innerHTML=`<h3>Critères détectés (${n} / ${res.length})</h3>`+res.map(r=>`<div>${r[1]?"✅":"⬜"} ${esc(r[0])}</div>`).join("")+`<details><summary>Voir un paragraphe modèle</summary><p>${esc(d.write.model)}</p></details><p class="small">La détection repère des mots-clés : relis toi aussi ton texte.</p>`;return{n}};
+ gfin();
+}
+
+const VIEWS={home:homeView,cours:coursView,flash:flashView,qcm:()=>quizView("qcm"),vf:()=>quizView("vf"),jeux:jeuxView,cartes:cartesView,docs:docsView};
+go(store.get("tab","home"));
+</script>
+</body>
+</html>
