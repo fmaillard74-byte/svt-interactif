@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lexique SVT 3ᵉ – Réviser les définitions</title>
+<style>
+:root{--bg:#f6f7f4;--card:#fff;--ink:#1f2a24;--mut:#5d6b63;--line:#d9dfd8;--acc:#2f7d5b;--acc2:#e8f3ee;--ok:#1d7a3e;--okbg:#e2f4e8;--ko:#b3261e;--kobg:#fbe5e3;--warn:#b26a00;--warnbg:#fff1d6;--focus:#1a56db}
+@media (prefers-color-scheme:dark){:root{--bg:#161b18;--card:#1f2622;--ink:#e8eee9;--mut:#a1afa6;--line:#34403a;--acc:#5fc79a;--acc2:#23332b;--ok:#6fdc94;--okbg:#1b3324;--ko:#ff8a80;--kobg:#3a1f1d;--warn:#ffc15c;--warnbg:#3a2d14;--focus:#8ab4ff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:780px;margin:0 auto;padding:16px 14px 60px}
+h1{font-size:1.5rem;margin:.2em 0}h2{font-size:1.2rem;margin:.3em 0}h3{font-size:1.05rem;margin:.2em 0}
+[tabindex="-1"]:focus{outline:none}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.sp{justify-content:space-between}
+.mut{color:var(--mut);font-size:.92rem}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:10px 16px;font-weight:600}
+[data-theme=dark] .btn{color:#000}
+@media (prefers-color-scheme:dark){.btn{color:#08130d}}
+.btn.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.sm{padding:6px 10px;font-size:.9rem}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:1px 10px;font-size:.82rem;color:var(--mut);background:var(--card)}
+.chip.ok{background:var(--okbg);color:var(--ok);border-color:var(--ok)}
+.chip.rec{background:var(--warnbg);color:var(--warn);border-color:var(--warn)}
+.bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.b0{background:#d9534f}.b1{background:#f0ad4e}.b2{background:#e6d84f}.b3{background:#7cc576}.b4{background:#2f7d5b}
+.steps{display:grid;gap:8px;margin-top:8px}
+.step{display:flex;gap:10px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card)}
+.step.done{border-color:var(--ok);background:var(--okbg)}
+.step .t{font-weight:600}
+.opt{display:block;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;line-height:1.45}
+.opt:hover:not([disabled]){border-color:var(--acc)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.ko{border-color:var(--ko);background:var(--kobg)}
+.opt kbd{display:inline-block;min-width:1.6em;text-align:center;border:1px solid var(--line);border-radius:6px;margin-right:8px;font-size:.85rem;background:var(--bg)}
+.word{font-size:1.35rem;font-weight:700;color:var(--acc)}
+.fb{border-radius:10px;padding:8px 12px;margin:8px 0}
+.fb.ok{background:var(--okbg);color:var(--ok)}.fb.ko{background:var(--kobg);color:var(--ko)}
+.cloze{font-size:1.1rem;line-height:2.3}
+.cloze input[type=text]{width:9.5em;border:0;border-bottom:2px solid var(--acc);border-bottom:2px solid var(--acc);background:var(--acc2);border-radius:6px 6px 0 0;padding:2px 6px;text-align:center;line-height:1.4;margin:0 2px}
+.cloze input[type=text].ok{border-color:var(--ok);background:var(--okbg);color:var(--ok);font-weight:600}
+.cloze input[type=text].ko{border-color:var(--ko);background:var(--kobg);color:var(--ko)}
+.ans{color:var(--ok);font-weight:600}
+.bank{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.bank span{background:var(--acc2);border-radius:8px;padding:2px 10px;font-size:.95rem}
+.flash{min-height:190px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border:2px solid var(--line);border-radius:16px;background:var(--card);padding:20px;width:100%;margin:10px 0}
+.flash.back{border-color:var(--acc);background:var(--acc2)}
+.flash .small{font-size:.85rem;color:var(--mut);margin-bottom:8px}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+th{background:var(--acc2)}
+.defl{list-style:none;padding:0;margin:0}
+.defl li{padding:8px 0;border-bottom:1px solid var(--line)}
+.defl b{color:var(--acc)}
+textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:8px}
+input[type=text]{border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--card)}
+.prog{font-size:.9rem;color:var(--mut)}
+nav.top{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:6px}
+.sr{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<main id="app" aria-live="off"></main>
+<div id="live" class="sr" aria-live="polite"></div>
+<script type="application/json" id="data">{"items": [{"id": 0, "w": "lithosphère", "d": "Enveloppe rigide externe de la Terre (croûte + haut du manteau), découpée en plaques, d'environ 100 km d'épaisseur.", "c": 0, "t": 0, "s": 0, "cz": "⟦Enveloppe⟧ rigide externe de la Terre (croûte + haut du manteau), ⟦découpée⟧ en plaques, d'environ 100 km d'⟦épaisseur⟧."}, {"id": 1, "w": "asthénosphère", "d": "Couche du manteau terrestre molle (ductile), située sous la lithosphère. Les plaques lithosphériques se déplacent dessus.", "c": 0, "t": 0, "s": 0, "cz": "Couche du manteau ⟦terrestre⟧ molle (ductile), située sous la ⟦lithosphère⟧. Les plaques ⟦lithosphériques⟧ se déplacent dessus."}, {"id": 2, "w": "plaque lithosphérique", "d": "Morceau de lithosphère rigide qui se déplace lentement (quelques mm à cm par an) sur l'asthénosphère.", "c": 0, "t": 0, "s": 0, "cz": "Morceau de ⟦lithosphère⟧ rigide qui se déplace ⟦lentement⟧ (quelques mm à cm par an) sur l'⟦asthénosphère⟧."}, {"id": 3, "w": "tectonique des plaques", "d": "Théorie (fin des années 1960) qui explique les mouvements des plaques lithosphériques, et la répartition des séismes, volcans et montagnes sur Terre.", "c": 0, "t": 0, "s": 0, "cz": "Théorie (fin des années 1960) qui explique les ⟦mouvements⟧ des plaques ⟦lithosphériques⟧, et la ⟦répartition⟧ des séismes, volcans et montagnes sur Terre."}, {"id": 4, "w": "dérive des continents", "d": "Idée (Wegener, début du XXᵉ siècle) que les continents se déplacent très lentement au cours des temps géologiques. Idée longtemps rejetée en raison de la méconnaissance de la structure profonde de la Terre.", "c": 0, "t": 0, "s": 0, "cz": "Idée (Wegener, début du XXᵉ siècle) que les continents se ⟦déplacent⟧ très ⟦lentement⟧ au cours des temps ⟦géologiques⟧. Idée longtemps rejetée en raison de la ⟦méconnaissance⟧ de la structure profonde de la Terre."}, {"id": 5, "w": "dorsale océanique", "d": "Chaîne volcanique sous-marine où deux plaques lithosphériques s'écartent et où se forme de la nouvelle lithosphère océanique.", "c": 0, "t": 0, "s": 0, "cz": "Chaîne volcanique ⟦sous-marine⟧ où deux plaques ⟦lithosphériques⟧ s'écartent et où se forme de la nouvelle ⟦lithosphère⟧ océanique."}, {"id": 6, "w": "subduction", "d": "Une plaque océanique se casse, plonge et s'enfonce dans le manteau.", "c": 0, "t": 0, "s": 0, "cz": "Une plaque ⟦océanique⟧ se casse, plonge et s'⟦enfonce⟧ dans le manteau."}, {"id": 7, "w": "fosse océanique", "d": "Creux très profond du fond de l'océan qui se forme à l'endroit où une plaque océanique plonge (subduction).", "c": 0, "t": 0, "s": 0, "cz": "Creux très ⟦profond⟧ du fond de l'océan qui se forme à l'endroit où une ⟦plaque⟧ océanique ⟦plonge⟧ (subduction)."}, {"id": 8, "w": "zone de convergence", "d": "Zone où deux plaques se rapprochent (exemple : subduction ou collision).", "c": 0, "t": 0, "s": 0, "cz": "Zone où deux ⟦plaques⟧ se ⟦rapprochent⟧ (exemple : subduction ou collision)."}, {"id": 9, "w": "zone de divergence", "d": "Zone où deux plaques s'écartent (exemple : dorsale océanique).", "c": 0, "t": 0, "s": 0, "cz": "Zone où deux ⟦plaques⟧ s'⟦écartent⟧ (exemple : dorsale océanique)."}, {"id": 10, "w": "séisme", "d": "Tremblement de terre : vibration brutale du sol causée par la rupture de roches en profondeur.", "c": 1, "t": 0, "s": 0, "cz": "⟦Tremblement⟧ de terre : ⟦vibration⟧ brutale du sol causée par la rupture de roches en ⟦profondeur⟧."}, {"id": 11, "w": "faille", "d": "Cassure dans les roches, le long de laquelle deux blocs glissent l'un par rapport à l'autre.", "c": 1, "t": 0, "s": 0, "cz": "⟦Cassure⟧ dans les roches, le long de laquelle deux ⟦blocs⟧ ⟦glissent⟧ l'un par rapport à l'autre."}, {"id": 12, "w": "foyer", "d": "Endroit en profondeur où les roches se rompent et où naissent les ondes sismiques.", "c": 1, "t": 0, "s": 0, "cz": "Endroit en ⟦profondeur⟧ où les roches se ⟦rompent⟧ et où ⟦naissent⟧ les ondes sismiques."}, {"id": 13, "w": "épicentre", "d": "Point de la surface situé à la verticale du foyer sismique, généralement là où les secousses sont les plus fortes.", "c": 1, "t": 0, "s": 0, "cz": "Point de la surface situé à la ⟦verticale⟧ du foyer sismique, généralement là où les ⟦secousses⟧ sont les plus fortes."}, {"id": 14, "w": "onde sismique", "d": "Vibration qui se propage dans les roches à partir du foyer. Elles se dirigent dans toutes les directions.", "c": 1, "t": 0, "s": 0, "cz": "⟦Vibration⟧ qui se ⟦propage⟧ dans les roches à partir du foyer. Elles se dirigent dans toutes les ⟦directions⟧."}, {"id": 15, "w": "sismographe", "d": "Appareil qui enregistre les vibrations du sol (le tracé obtenu s'appelle un sismogramme).", "c": 1, "t": 0, "s": 0, "cz": "⟦Appareil⟧ qui ⟦enregistre⟧ les ⟦vibrations⟧ du sol (le tracé obtenu s'appelle un sismogramme)."}, {"id": 16, "w": "éruption volcanique", "d": "Sortie de magma, de gaz et de cendres à la surface de la Terre par un volcan.", "c": 2, "t": 0, "s": 0, "cz": "⟦Sortie⟧ de magma, de gaz et de ⟦cendres⟧ à la ⟦surface⟧ de la Terre par un volcan."}, {"id": 17, "w": "volcanisme explosif", "d": "Éruption volcanique violente avec projections de cendres et de gaz, causée par un magma pâteux riche en gaz.", "c": 2, "t": 0, "s": 0, "cz": "⟦Éruption⟧ volcanique violente avec ⟦projections⟧ de cendres et de gaz, causée par un magma pâteux riche en gaz."}, {"id": 18, "w": "volcanisme effusif", "d": "Éruption calme avec écoulement de lave fluide.", "c": 2, "t": 0, "s": 0, "cz": "⟦Éruption⟧ calme avec ⟦écoulement⟧ de lave fluide."}, {"id": 19, "w": "magma", "d": "Roche fondue qui se trouve en profondeur (sous la terre) et contient des gaz dissous.", "c": 2, "t": 0, "s": 0, "cz": "⟦Roche⟧ fondue qui se trouve en ⟦profondeur⟧ (sous la terre) et contient des gaz ⟦dissous⟧."}, {"id": 20, "w": "lave", "d": "Magma arrivé à la surface, libéré de ses gaz, et qui s'écoule du volcan.", "c": 2, "t": 0, "s": 0, "cz": "Magma arrivé à la ⟦surface⟧, ⟦libéré⟧ de ses gaz, et qui s'⟦écoule⟧ du volcan."}, {"id": 21, "w": "chambre magmatique", "d": "Réservoir de magma situé en profondeur sous le volcan.", "c": 2, "t": 0, "s": 0, "cz": "⟦Réservoir⟧ de magma situé en ⟦profondeur⟧ sous le volcan."}, {"id": 22, "w": "aléa", "d": "Phénomène naturel dangereux qui peut se produire (séisme, éruption, inondation...).", "c": 3, "t": 0, "s": 0, "cz": "⟦Phénomène⟧ naturel ⟦dangereux⟧ qui peut se produire (séisme, éruption, inondation...)."}, {"id": 23, "w": "enjeu", "d": "Tout ce qui est en lien avec les humains et qui peut être touché par un aléa : personnes, bâtiments, activités, environnement.", "c": 3, "t": 0, "s": 0, "cz": "Tout ce qui est en lien avec les humains et qui peut être touché par un aléa : ⟦personnes⟧, ⟦bâtiments⟧, activités, ⟦environnement⟧."}, {"id": 24, "w": "vulnérabilité", "d": "Degré de fragilité des enjeux face à l'aléa (constructions, préparation, moyens de secours).", "c": 3, "t": 0, "s": 0, "cz": "⟦Degré⟧ de ⟦fragilité⟧ des ⟦enjeux⟧ face à l'aléa (constructions, préparation, moyens de secours)."}, {"id": 25, "w": "risque", "d": "Mesure du danger qui résulte de la rencontre d'un aléa sur un enjeu plus ou moins vulnérable. Plus l'aléa est fort et les enjeux nombreux et fragiles, plus le risque est grand.", "c": 3, "t": 0, "s": 0, "cz": "Mesure du danger qui résulte de la ⟦rencontre⟧ d'un aléa sur un enjeu plus ou moins ⟦vulnérable⟧. Plus l'aléa est fort et les enjeux ⟦nombreux⟧ et ⟦fragiles⟧, plus le risque est grand."}, {"id": 26, "w": "météorologie", "d": "Étude du temps qu'il fait à court terme en un lieu donné (température, pluie, vent...).", "c": 4, "t": 0, "s": 1, "cz": "Étude du ⟦temps⟧ qu'il fait à ⟦court⟧ terme en un lieu donné (température, pluie, vent...)."}, {"id": 27, "w": "climat", "d": "Conditions météorologiques moyennes d'une région, observées sur une longue période (au moins 30 ans).", "c": 4, "t": 0, "s": 1, "cz": "Conditions ⟦météorologiques⟧ ⟦moyennes⟧ d'une région, observées sur une longue ⟦période⟧ (au moins 30 ans)."}, {"id": 28, "w": "gaz à effet de serre", "d": "Gaz de l'atmosphère (dioxyde de carbone, méthane, vapeur d'eau...) qui retiennent une partie de la chaleur renvoyée par la Terre.", "c": 5, "t": 0, "s": 1, "cz": "Gaz de l'⟦atmosphère⟧ (dioxyde de carbone, méthane, vapeur d'eau...) qui ⟦retiennent⟧ une partie de la chaleur ⟦renvoyée⟧ par la Terre."}, {"id": 29, "w": "effet de serre", "d": "Phénomène naturel par lequel certains gaz, dits à effet de serre, retiennent la chaleur de la Terre. Aujourd'hui renforcé par les activités humaines, il provoque le réchauffement climatique actuel.", "c": 5, "t": 0, "s": 1, "cz": "⟦Phénomène⟧ naturel par lequel certains gaz, dits à effet de serre, ⟦retiennent⟧ la chaleur de la Terre. Aujourd'hui renforcé par les activités humaines, il provoque le ⟦réchauffement⟧ climatique actuel."}, {"id": 30, "w": "énergie fossile", "d": "Énergie issue de ressources formées il y a des millions d'années (pétrole, charbon, gaz) ; leur combustion rejette du CO₂, un gaz à effet de serre.", "c": 5, "t": 0, "s": 1, "cz": "Énergie issue de ⟦ressources⟧ formées il y a des ⟦millions⟧ d'années (pétrole, charbon, gaz) ; leur ⟦combustion⟧ rejette du CO₂, un gaz à effet de serre."}, {"id": 31, "w": "ressource renouvelable", "d": "Ressource qui se reconstitue assez vite à l'échelle humaine (bois, eau, vent, soleil) si on l'exploite raisonnablement.", "c": 6, "t": 0, "s": 1, "cz": "Ressource qui se ⟦reconstitue⟧ assez vite à l'échelle humaine (bois, eau, vent, soleil) si on l'⟦exploite⟧ raisonnablement."}, {"id": 32, "w": "ressource non renouvelable", "d": "Ressource qui se forme beaucoup trop lentement pour être renouvelée (pétrole, charbon, minerais) : elle peut s'épuiser.", "c": 6, "t": 0, "s": 1, "cz": "Ressource qui se forme beaucoup trop ⟦lentement⟧ pour être ⟦renouvelée⟧ (pétrole, charbon, minerais) : elle peut s'⟦épuiser⟧."}, {"id": 33, "w": "cycle de l'eau", "d": "Circulation permanente de l'eau entre océans, atmosphère et continents (évaporation, condensation, précipitations, ruissellement).", "c": 6, "t": 0, "s": 1, "cz": "⟦Circulation⟧ permanente de l'eau entre océans, ⟦atmosphère⟧ et continents (évaporation, condensation, précipitations, ruissellement)."}, {"id": 34, "w": "écosystème", "d": "Ensemble formé par un milieu de vie et les êtres vivants qui y vivent et interagissent.", "c": 7, "t": 0, "s": 1, "cz": "Ensemble formé par un ⟦milieu⟧ de vie et les êtres ⟦vivants⟧ qui y vivent et ⟦interagissent⟧."}, {"id": 35, "w": "biodiversité", "d": "Diversité du vivant : variété des écosystèmes, des espèces et des gènes (allèles) au sein d'une espèce.", "c": 7, "t": 0, "s": 1, "cz": "⟦Diversité⟧ du vivant : ⟦variété⟧ des ⟦écosystèmes⟧, des espèces et des gènes (allèles) au sein d'une espèce."}, {"id": 36, "w": "érosion des sols", "d": "Usure et transport de la couche superficielle du sol par l'eau et le vent. Elle est aggravée par la déforestation.", "c": 7, "t": 0, "s": 1, "cz": "Usure et ⟦transport⟧ de la couche ⟦superficielle⟧ du sol par l'eau et le vent. Elle est aggravée par la ⟦déforestation⟧."}, {"id": 37, "w": "développement durable", "d": "Manière pour une société de se développer qui répond aux besoins d'aujourd'hui sans empêcher les générations futures de répondre aux leurs.", "c": 7, "t": 0, "s": 1, "cz": "Manière pour une société de se ⟦développer⟧ qui répond aux besoins d'aujourd'hui sans ⟦empêcher⟧ les ⟦générations⟧ futures de répondre aux leurs."}, {"id": 38, "w": "organisme", "d": "Être vivant dans son ensemble, qui peut être formé d'organes ou simplement de cellules.", "c": 8, "t": 1, "s": 2, "cz": "Être ⟦vivant⟧ dans son ensemble, qui peut être formé d'⟦organes⟧ ou simplement de ⟦cellules⟧."}, {"id": 39, "w": "cellule", "d": "Plus petite unité du vivant, entourée d'une membrane ; tous les êtres vivants sont faits de cellules.", "c": 8, "t": 1, "s": 2, "cz": "Plus petite unité du vivant, ⟦entourée⟧ d'une ⟦membrane⟧ ; tous les êtres ⟦vivants⟧ sont faits de cellules."}, {"id": 40, "w": "digestion", "d": "Transformation des aliments en nutriments : broyage (digestion mécanique) puis action des enzymes (digestion chimique) dans le tube digestif.", "c": 8, "t": 1, "s": 2, "cz": "⟦Transformation⟧ des ⟦aliments⟧ en ⟦nutriments⟧ : broyage (digestion mécanique) puis action des enzymes (digestion chimique) dans le tube digestif."}, {"id": 41, "w": "nutriment", "d": "Petite molécule issue de la digestion : glucide, acide aminé, lipide. Elle est assez petite pour passer dans le sang et être utilisée par les cellules.", "c": 8, "t": 1, "s": 2, "cz": "Petite ⟦molécule⟧ issue de la ⟦digestion⟧ : glucide, acide aminé, lipide. Elle est assez petite pour passer dans le sang et être ⟦utilisée⟧ par les ⟦cellules⟧."}, {"id": 42, "w": "microbiote", "d": "Ensemble des micro-organismes qui vivent dans un organisme, à sa surface ou dans ses muqueuses, sans déclencher de maladie. Par exemple, le microbiote de l'intestin, où ils aident à la digestion.", "c": 8, "t": 1, "s": 2, "cz": "Ensemble des ⟦micro-organismes⟧ qui vivent dans un ⟦organisme⟧, à sa surface ou dans ses ⟦muqueuses⟧, sans ⟦déclencher⟧ de maladie. Par exemple, le microbiote de l'intestin, où ils aident à la digestion."}, {"id": 43, "w": "surface d'échange", "d": "Zone très fine et très étendue où des substances passent entre le milieu extérieur et le sang. Chez l'humain, on parle de la surface d'échanges entre les alvéoles pulmonaires et le sang, et de celle entre les villosités intestinales et le sang.", "c": 8, "t": 1, "s": 2, "cz": "Zone très fine et très étendue où des ⟦substances⟧ passent entre le milieu extérieur et le sang. Chez l'humain, on parle de la surface d'échanges entre les alvéoles ⟦pulmonaires⟧ et le sang, et de celle entre les ⟦villosités⟧ intestinales et le sang."}, {"id": 44, "w": "appareil circulatoire", "d": "Ensemble formé par le cœur et les vaisseaux sanguins. Il participe au transport du sang, qui distribue nutriments et dioxygène aux organes et récupère leurs déchets.", "c": 8, "t": 1, "s": 2, "cz": "Ensemble formé par le ⟦cœur⟧ et les ⟦vaisseaux⟧ sanguins. Il participe au ⟦transport⟧ du sang, qui distribue nutriments et dioxygène aux organes et récupère leurs déchets."}, {"id": 45, "w": "cellule chlorophyllienne", "d": "Cellule végétale contenant de la chlorophylle, capable de faire la photosynthèse.", "c": 9, "t": 1, "s": 2, "cz": "Cellule végétale contenant de la ⟦chlorophylle⟧, capable de faire la ⟦photosynthèse⟧."}, {"id": 46, "w": "sève brute", "d": "Eau et sels minéraux prélevés par les racines, qui montent vers les feuilles dans les vaisseaux conducteurs.", "c": 9, "t": 1, "s": 2, "cz": "Eau et sels ⟦minéraux⟧ prélevés par les racines, qui montent vers les feuilles dans les ⟦vaisseaux⟧ conducteurs."}, {"id": 47, "w": "sève élaborée", "d": "Liquide riche en sucres fabriqués par la photosynthèse, qui circule des feuilles vers les autres organes de la plante.", "c": 9, "t": 1, "s": 2, "cz": "Liquide riche en sucres ⟦fabriqués⟧ par la ⟦photosynthèse⟧, qui circule des ⟦feuilles⟧ vers les autres organes de la plante."}, {"id": 48, "w": "photosynthèse", "d": "Fabrication de matière organique (glucose) par les cellules chlorophylliennes à partir d'eau, de dioxyde de carbone et d'énergie lumineuse, avec rejet de dioxygène.", "c": 9, "t": 1, "s": 2, "cz": "⟦Fabrication⟧ de matière ⟦organique⟧ (glucose) par les cellules ⟦chlorophylliennes⟧ à partir d'eau, de dioxyde de carbone et d'énergie lumineuse, avec rejet de dioxygène."}, {"id": 49, "w": "symbiose", "d": "Association à bénéfices réciproques entre deux êtres vivants d'espèces différentes (exemple : racines et champignons du sol).", "c": 9, "t": 1, "s": 2, "cz": "⟦Association⟧ à ⟦bénéfices⟧ réciproques entre deux êtres vivants d'espèces différentes (exemple : racines et champignons du sol)."}, {"id": 50, "w": "respiration cellulaire", "d": "Réaction chimique dans les cellules qui utilise du dioxygène et du glucose pour libérer de l'énergie, en produisant du dioxyde de carbone et de l'eau.", "c": 10, "t": 1, "f": "Dioxygène + glucose -> énergie + eau + dioxyde de carbone", "s": 2, "cz": "Réaction chimique dans les cellules qui utilise du ⟦dioxygène⟧ et du ⟦glucose⟧ pour libérer de l'⟦énergie⟧, en produisant du dioxyde de carbone et de l'eau."}, {"id": 51, "w": "matière organique", "d": "Matière fabriquée par les êtres vivants (glucose, protéines, graisses...) ; elle contient du carbone.", "c": 10, "t": 1, "s": 2, "cz": "Matière ⟦fabriquée⟧ par les êtres ⟦vivants⟧ (glucose, protéines, graisses...) ; elle ⟦contient⟧ du carbone."}, {"id": 52, "w": "matière minérale", "d": "Matière non fabriquée par le vivant : eau, sels minéraux, dioxyde de carbone.", "c": 10, "t": 1, "s": 2, "cz": "Matière non ⟦fabriquée⟧ par le vivant : eau, sels ⟦minéraux⟧, dioxyde de carbone."}, {"id": 53, "w": "reproduction sexuée", "d": "Reproduction avec fécondation de deux gamètes : les descendants sont différents de leurs parents.", "c": 11, "t": 1, "s": 3, "cz": "Reproduction avec ⟦fécondation⟧ de deux ⟦gamètes⟧ : les ⟦descendants⟧ sont différents de leurs parents."}, {"id": 54, "w": "reproduction asexuée", "d": "Reproduction à partir d'un seul parent, sans gamètes : les descendants lui sont identiques (exemple : bouturage).", "c": 11, "t": 1, "s": 3, "cz": "Reproduction à partir d'un seul parent, sans ⟦gamètes⟧ : les ⟦descendants⟧ lui sont ⟦identiques⟧ (exemple : bouturage)."}, {"id": 55, "w": "gamète", "d": "Cellule reproductrice (spermatozoïde, ovule) qui contient la moitié de l'information génétique d'un individu.", "c": 11, "t": 1, "s": 3, "cz": "Cellule ⟦reproductrice⟧ (spermatozoïde, ovule) qui contient la moitié de l'⟦information⟧ génétique d'un individu."}, {"id": 56, "w": "fécondation", "d": "Rencontre des gamètes dans le cas d'une reproduction sexuée. Il y a alors formation d'une cellule-œuf.", "c": 11, "t": 1, "s": 3, "cz": "⟦Rencontre⟧ des gamètes dans le cas d'une ⟦reproduction⟧ sexuée. Il y a alors formation d'une ⟦cellule-œuf⟧."}, {"id": 57, "w": "fécondation externe", "d": "Rencontre des gamètes à l'extérieur du corps des parents, dans l'eau (exemple : grenouille, poisson).", "c": 11, "t": 1, "s": 3, "cz": "⟦Rencontre⟧ des ⟦gamètes⟧ à l'⟦extérieur⟧ du corps des parents, dans l'eau (exemple : grenouille, poisson)."}, {"id": 58, "w": "fécondation interne", "d": "Rencontre des gamètes à l'intérieur du corps de la femelle (exemple : être humain, oiseau).", "c": 11, "t": 1, "s": 3, "cz": "⟦Rencontre⟧ des ⟦gamètes⟧ à l'⟦intérieur⟧ du corps de la femelle (exemple : être humain, oiseau)."}, {"id": 59, "w": "oviparité", "d": "Mode de reproduction où l'embryon se développe dans un œuf pondu hors du corps de la mère.", "c": 11, "t": 1, "s": 3, "cz": "Mode de ⟦reproduction⟧ où l'⟦embryon⟧ se ⟦développe⟧ dans un œuf pondu hors du corps de la mère."}, {"id": 60, "w": "pollinisation", "d": "Transport du pollen (gamète mâle) jusqu'à la fleur, par le vent ou les animaux.", "c": 11, "t": 1, "s": 3, "cz": "⟦Transport⟧ du ⟦pollen⟧ (gamète mâle) jusqu'à la fleur, par le vent ou les ⟦animaux⟧."}, {"id": 61, "w": "clone", "d": "Individu génétiquement identique à son parent, obtenu par reproduction asexuée.", "c": 11, "t": 1, "s": 3, "cz": "Individu ⟦génétiquement⟧ identique à son parent, obtenu par ⟦reproduction⟧ asexuée."}, {"id": 62, "w": "population", "d": "Ensemble d'individus de la même espèce qui vivent dans le même milieu au même moment.", "c": 11, "t": 1, "s": 3, "cz": "Ensemble d'⟦individus⟧ de la même ⟦espèce⟧ qui ⟦vivent⟧ dans le même milieu au même moment."}, {"id": 63, "w": "noyau", "d": "Compartiment dans la cellule qui contient l'ADN (les chromosomes).", "c": 12, "t": 1, "s": 3, "cz": "⟦Compartiment⟧ dans la cellule qui contient l'ADN (les chromosomes)."}, {"id": 64, "w": "chromosome", "d": "Structure en bâtonnet formée d'ADN très enroulé, située dans le noyau et portant les informations génétiques (23 paires chez l'être humain).", "c": 12, "t": 1, "s": 3, "cz": "Structure en ⟦bâtonnet⟧ formée d'ADN très ⟦enroulé⟧, située dans le ⟦noyau⟧ et portant les ⟦informations⟧ génétiques (23 paires chez l'être humain)."}, {"id": 65, "w": "ADN", "d": "Molécule qui compose les chromosomes. Elle porte les informations génétiques, les gènes.", "c": 12, "t": 1, "s": 3, "cz": "Molécule qui compose les ⟦chromosomes⟧. Elle porte les ⟦informations⟧ génétiques, les gènes."}, {"id": 66, "w": "gène", "d": "Morceau de chromosome qui détermine un caractère héréditaire.", "c": 12, "t": 1, "s": 3, "cz": "Morceau de ⟦chromosome⟧ qui détermine un caractère ⟦héréditaire⟧."}, {"id": 67, "w": "allèle", "d": "Version possible d'un gène (exemple : différentes versions du gène de la couleur des yeux).", "c": 12, "t": 1, "s": 3, "cz": "Version possible d'un ⟦gène⟧ (exemple : différentes versions du gène de la couleur des yeux)."}, {"id": 68, "w": "génotype", "d": "Ensemble des allèles qu'un individu possède pour un ou plusieurs gènes.", "c": 12, "t": 1, "s": 3, "cz": "Ensemble des ⟦allèles⟧ qu'un ⟦individu⟧ possède pour un ou plusieurs gènes."}, {"id": 69, "w": "phénotype", "d": "Ensemble des caractères observables d'un individu. Il est le résultat de son génotype et de l'environnement.", "c": 12, "t": 1, "s": 3, "cz": "Ensemble des ⟦caractères⟧ observables d'un individu. Il est le résultat de son génotype et de l'⟦environnement⟧."}, {"id": 70, "w": "caractère héréditaire", "d": "Caractère transmis des parents aux enfants.", "c": 12, "t": 1, "s": 3, "cz": "Caractère ⟦transmis⟧ des ⟦parents⟧ aux enfants."}, {"id": 71, "w": "mitose", "d": "Division d'une cellule en deux cellules identiques, avec le même nombre de chromosomes ; elle permet la croissance et le renouvellement des tissus.", "c": 12, "t": 1, "s": 3, "cz": "Division d'une cellule en deux cellules ⟦identiques⟧, avec le même nombre de ⟦chromosomes⟧ ; elle permet la croissance et le ⟦renouvellement⟧ des tissus."}, {"id": 72, "w": "méiose", "d": "Division cellulaire qui permet la formation des gamètes (cellules reproductrices). Elle forme des cellules qui contiennent la moitié du patrimoine génétique.", "c": 12, "t": 1, "s": 3, "cz": "Division ⟦cellulaire⟧ qui permet la formation des gamètes (cellules reproductrices). Elle forme des cellules qui ⟦contiennent⟧ la moitié du ⟦patrimoine⟧ génétique."}, {"id": 73, "w": "brassage génétique", "d": "Répartition aléatoire des allèles lors de la formation des cellules reproductrices (méiose) et de la fécondation. Le brassage génétique permet la création d'individus génétiquement uniques.", "c": 12, "t": 1, "s": 3, "cz": "⟦Répartition⟧ aléatoire des allèles lors de la formation des cellules ⟦reproductrices⟧ (méiose) et de la ⟦fécondation⟧. Le brassage génétique permet la création d'individus ⟦génétiquement⟧ uniques."}, {"id": 74, "w": "mutation", "d": "Modification rare et accidentelle de l'ADN, qui peut créer un nouvel allèle.", "c": 12, "t": 1, "s": 3, "cz": "⟦Modification⟧ rare et ⟦accidentelle⟧ de l'ADN, qui peut créer un nouvel ⟦allèle⟧."}, {"id": 75, "w": "héritabilité", "d": "Possibilité qu'un caractère soit transmis des parents aux descendants par transmission d'un allèle au cours de la reproduction sexuée.", "c": 12, "t": 1, "s": 3, "cz": "Possibilité qu'un caractère soit transmis des parents aux ⟦descendants⟧ par ⟦transmission⟧ d'un allèle au cours de la ⟦reproduction⟧ sexuée."}, {"id": 76, "w": "diversité génétique", "d": "Variété des allèles dans une population : elle explique que les individus soient tous différents.", "c": 12, "t": 1, "s": 3, "cz": "Variété des allèles dans une ⟦population⟧ : elle ⟦explique⟧ que les ⟦individus⟧ soient tous différents."}, {"id": 77, "w": "caractère partagé", "d": "Caractéristique physique commune à plusieurs espèces (exemple : les plumes), héritée d'un ancêtre commun.", "c": 13, "t": 1, "s": 4, "cz": "⟦Caractéristique⟧ physique ⟦commune⟧ à plusieurs espèces (exemple : les plumes), héritée d'un ancêtre commun."}, {"id": 78, "w": "classification", "d": "Rangement des êtres vivants en groupes emboîtés ou en arbres de parenté, selon les caractères qu'ils partagent. Cette organisation permet de retracer les liens de parenté des espèces au cours de l'évolution : plus deux espèces partagent de caractères, plus elles sont proches.", "c": 13, "t": 1, "s": 4, "cz": "⟦Rangement⟧ des êtres vivants en groupes emboîtés ou en arbres de parenté, selon les ⟦caractères⟧ qu'ils ⟦partagent⟧. Cette ⟦organisation⟧ permet de retracer les liens de parenté des espèces au cours de l'évolution : plus deux espèces partagent de caractères, plus elles sont proches."}, {"id": 79, "w": "ancêtre commun", "d": "Espèce dont descendent plusieurs espèces, qui héritent donc de ses caractères.", "c": 13, "t": 1, "s": 4, "cz": "Espèce dont ⟦descendent⟧ plusieurs espèces, qui héritent donc de ses ⟦caractères⟧."}, {"id": 80, "w": "arbre de parenté", "d": "Schéma qui montre les liens de parenté entre espèces : plus deux espèces partagent de caractères, plus elles sont proches.", "c": 13, "t": 1, "s": 4, "cz": "Schéma qui montre les liens de parenté entre ⟦espèces⟧ : plus deux espèces ⟦partagent⟧ de ⟦caractères⟧, plus elles sont proches."}, {"id": 81, "w": "espèce fossile", "d": "Espèce disparue, connue grâce à ses restes ou à ses traces conservés dans les roches.", "c": 13, "t": 1, "s": 4, "cz": "Espèce ⟦disparue⟧, connue grâce à ses restes ou à ses traces ⟦conservés⟧ dans les roches."}, {"id": 82, "w": "évolution", "d": "Ensemble des changements des caractères subis par les espèces au cours du temps et expliquant leur diversité.", "c": 14, "t": 1, "s": 4, "cz": "Ensemble des ⟦changements⟧ des ⟦caractères⟧ subis par les espèces au cours du temps et ⟦expliquant⟧ leur diversité."}, {"id": 83, "w": "sélection naturelle", "d": "Théorie (Darwin, L'origine des espèces, 1859) selon laquelle les individus dont les caractères sont les mieux adaptés au milieu survivent et se reproduisent davantage : ces caractères deviennent plus fréquents dans la population. Théorie validée par de nombreux exemples.", "c": 14, "t": 1, "s": 4, "cz": "Théorie (Darwin, L'origine des espèces, 1859) selon laquelle les individus dont les ⟦caractères⟧ sont les mieux adaptés au milieu survivent et se ⟦reproduisent⟧ davantage : ces caractères ⟦deviennent⟧ plus fréquents dans la ⟦population⟧. Théorie validée par de nombreux exemples."}, {"id": 84, "w": "rythme cardiaque", "d": "Nombre de battements du cœur par minute ; il augmente pendant l'effort.", "c": 15, "t": 2, "s": 5, "cz": "Nombre de ⟦battements⟧ du cœur par ⟦minute⟧ ; il ⟦augmente⟧ pendant l'effort."}, {"id": 85, "w": "rythme respiratoire", "d": "Nombre de mouvements respiratoires (inspiration – expiration) par minute ; il augmente pendant l'effort.", "c": 15, "t": 2, "s": 5, "cz": "Nombre de ⟦mouvements⟧ respiratoires (inspiration – expiration) par ⟦minute⟧ ; il ⟦augmente⟧ pendant l'effort."}, {"id": 86, "w": "artère", "d": "Vaisseau sanguin qui part du cœur et amène le sang vers les organes.", "c": 15, "t": 2, "s": 5, "cz": "⟦Vaisseau⟧ sanguin qui part du cœur et amène le sang vers les ⟦organes⟧."}, {"id": 87, "w": "veine", "d": "Vaisseau sanguin qui ramène le sang des organes vers le cœur.", "c": 15, "t": 2, "s": 5, "cz": "⟦Vaisseau⟧ sanguin qui ramène le sang des organes vers le cœur."}, {"id": 88, "w": "capillaire", "d": "Vaisseau sanguin très fin, au niveau des organes, où se font les échanges entre le sang et les cellules.", "c": 15, "t": 2, "s": 5, "cz": "⟦Vaisseau⟧ sanguin très fin, au niveau des organes, où se font les ⟦échanges⟧ entre le sang et les ⟦cellules⟧."}, {"id": 89, "w": "message nerveux", "d": "Signal électrique transmis par les neurones : il porte une information sensorielle ou un ordre vers un muscle.", "c": 16, "t": 2, "s": 5, "cz": "Signal ⟦électrique⟧ transmis par les neurones : il porte une ⟦information⟧ sensorielle ou un ordre vers un muscle."}, {"id": 90, "w": "neurone", "d": "Cellule nerveuse spécialisée dans la transmission du message nerveux.", "c": 16, "t": 2, "s": 5, "cz": "Cellule nerveuse ⟦spécialisée⟧ dans la ⟦transmission⟧ du message nerveux."}, {"id": 91, "w": "synapse", "d": "Zone de contact entre deux neurones, où le message passe d'un neurone à l'autre sous forme chimique, grâce aux neuromédiateurs (aussi appelés neurotransmetteurs).", "c": 16, "t": 2, "s": 5, "cz": "Zone de contact entre deux ⟦neurones⟧, où le message passe d'un neurone à l'autre sous forme ⟦chimique⟧, grâce aux ⟦neuromédiateurs⟧ (aussi appelés neurotransmetteurs)."}, {"id": 92, "w": "neuromédiateur", "d": "Molécule chimique libérée dans la synapse, qui transmet le message nerveux d'un neurone à l'autre. Exemple : adrénaline, endorphine.", "c": 16, "t": 2, "s": 5, "cz": "⟦Molécule⟧ chimique libérée dans la synapse, qui ⟦transmet⟧ le message nerveux d'un neurone à l'autre. Exemple : adrénaline, endorphine."}, {"id": 93, "w": "nerf", "d": "Structure constituée des prolongements de neurones qui transportent le message nerveux entre les organes et les centres nerveux.", "c": 16, "t": 2, "s": 5, "cz": "Structure ⟦constituée⟧ des ⟦prolongements⟧ de neurones qui ⟦transportent⟧ le message nerveux entre les organes et les centres nerveux."}, {"id": 94, "w": "cerveau", "d": "Centre nerveux situé dans le crâne : il reçoit et analyse les informations et commande les réponses.", "c": 16, "t": 2, "s": 5, "cz": "Centre nerveux situé dans le crâne : il reçoit et analyse les ⟦informations⟧ et ⟦commande⟧ les ⟦réponses⟧."}, {"id": 95, "w": "moelle épinière", "d": "Centre nerveux situé dans la colonne vertébrale, qui relie le cerveau au reste du corps.", "c": 16, "t": 2, "s": 5, "cz": "Centre ⟦nerveux⟧ situé dans la ⟦colonne⟧ vertébrale, qui relie le cerveau au reste du corps."}, {"id": 96, "w": "dopage", "d": "Usage de substances ou de méthodes interdites pour améliorer artificiellement ses performances ; dangereux pour la santé.", "c": 17, "t": 2, "s": 5, "cz": "Usage de ⟦substances⟧ ou de méthodes interdites pour améliorer ⟦artificiellement⟧ ses ⟦performances⟧ ; dangereux pour la santé."}, {"id": 97, "w": "addiction", "d": "Dépendance : besoin irrépressible de consommer une substance (tabac, alcool, drogue) ou de répéter une activité (jeux, écrans), malgré ses effets négatifs.", "c": 17, "t": 2, "s": 5, "cz": "⟦Dépendance⟧ : besoin ⟦irrépressible⟧ de ⟦consommer⟧ une substance (tabac, alcool, drogue) ou de répéter une activité (jeux, écrans), malgré ses effets négatifs."}, {"id": 98, "w": "digestion", "d": "Transformation des aliments en nutriments : broyage (digestion mécanique) puis action des enzymes (digestion chimique) dans le tube digestif.", "c": 18, "t": 2, "s": 6, "cz": "⟦Transformation⟧ des ⟦aliments⟧ en ⟦nutriments⟧ : broyage (digestion mécanique) puis action des enzymes (digestion chimique) dans le tube digestif."}, {"id": 99, "w": "nutriment", "d": "Petite molécule issue de la digestion des aliments, qui passe dans le sang et est utilisée par les cellules.", "c": 18, "t": 2, "s": 6, "cz": "Petite ⟦molécule⟧ issue de la ⟦digestion⟧ des ⟦aliments⟧, qui passe dans le sang et est utilisée par les cellules."}, {"id": 100, "w": "microbiote intestinal", "d": "Micro-organismes qui vivent dans l'intestin (flore intestinale) : ils aident à digérer certains aliments et protègent l'intestin.", "c": 18, "t": 2, "s": 6, "cz": "⟦Micro-organismes⟧ qui vivent dans l'⟦intestin⟧ (flore intestinale) : ils aident à digérer certains aliments et ⟦protègent⟧ l'intestin."}, {"id": 101, "w": "micro-organisme", "d": "Être vivant microscopique, visible seulement au microscope (bactéries, virus, champignons...).", "c": 19, "t": 2, "s": 6, "cz": "Être vivant ⟦microscopique⟧, visible seulement au ⟦microscope⟧ (bactéries, virus, champignons...)."}, {"id": 102, "w": "bactérie", "d": "Micro-organisme formé d'une seule cellule sans noyau ; certaines sont pathogènes, beaucoup sont utiles.", "c": 19, "t": 2, "s": 6, "cz": "⟦Micro-organisme⟧ formé d'une seule ⟦cellule⟧ sans noyau ; certaines sont ⟦pathogènes⟧, beaucoup sont utiles."}, {"id": 103, "w": "virus", "d": "Agent microscopique bien plus petit qu'une bactérie, qui ne se multiplie qu'à l'intérieur d'une cellule qu'il infecte.", "c": 19, "t": 2, "s": 6, "cz": "Agent ⟦microscopique⟧ bien plus petit qu'une bactérie, qui ne se ⟦multiplie⟧ qu'à l'⟦intérieur⟧ d'une cellule qu'il infecte."}, {"id": 104, "w": "contamination", "d": "Entrée d'un micro-organisme dans l'organisme (par la peau, la bouche, le nez, le sang...).", "c": 19, "t": 2, "s": 6, "cz": "⟦Entrée⟧ d'un ⟦micro-organisme⟧ dans l'⟦organisme⟧ (par la peau, la bouche, le nez, le sang...)."}, {"id": 105, "w": "infection", "d": "Multiplication de micro-organismes pathogènes dans l'organisme, pouvant provoquer une maladie.", "c": 19, "t": 2, "s": 6, "cz": "⟦Multiplication⟧ de ⟦micro-organismes⟧ pathogènes dans l'organisme, pouvant provoquer une maladie."}, {"id": 106, "w": "antibiotique", "d": "Médicament qui tue les bactéries ou empêche leur multiplication ; il est inefficace contre les virus.", "c": 19, "t": 2, "s": 6, "cz": "⟦Médicament⟧ qui tue les bactéries ou empêche leur ⟦multiplication⟧ ; il est ⟦inefficace⟧ contre les virus."}, {"id": 107, "w": "résistance bactérienne", "d": "Capacité de certaines bactéries à survivre à un antibiotique : elles se multiplient et deviennent plus nombreuses quand il est mal utilisé.", "c": 19, "t": 2, "s": 6, "cz": "Capacité de certaines bactéries à survivre à un ⟦antibiotique⟧ : elles se ⟦multiplient⟧ et ⟦deviennent⟧ plus nombreuses quand il est mal utilisé."}, {"id": 108, "w": "réaction immunitaire", "d": "Ensemble des réactions de défense de l'organisme (globules blancs, anticorps...) contre un micro-organisme.", "c": 19, "t": 2, "s": 6, "cz": "Ensemble des réactions de ⟦défense⟧ de l'⟦organisme⟧ (globules blancs, anticorps...) contre un ⟦micro-organisme⟧."}, {"id": 109, "w": "phagocytose", "d": "Mécanisme par lequel certains globules blancs englobent et détruisent un micro-organisme.", "c": 19, "t": 2, "s": 6, "cz": "Mécanisme par lequel certains globules blancs englobent et ⟦détruisent⟧ un ⟦micro-organisme⟧."}, {"id": 110, "w": "anticorps", "d": "Molécule produite par des globules blancs, qui se fixe sur un microbe précis pour le neutraliser.", "c": 19, "t": 2, "s": 6, "cz": "⟦Molécule⟧ produite par des globules blancs, qui se fixe sur un microbe précis pour le ⟦neutraliser⟧."}, {"id": 111, "w": "vaccin", "d": "Produit contenant un microbe affaibli ou tué (ou un morceau de microbe) : il déclenche une réaction immunitaire sans provoquer la maladie et crée une mémoire immunitaire.", "c": 19, "t": 2, "s": 6, "cz": "Produit ⟦contenant⟧ un microbe affaibli ou tué (ou un morceau de microbe) : il ⟦déclenche⟧ une réaction ⟦immunitaire⟧ sans ⟦provoquer⟧ la maladie et crée une mémoire immunitaire."}, {"id": 112, "w": "vaccination", "d": "Injection d'un vaccin afin de stimuler le système immunitaire (lymphocytes mémoire) et protéger durablement contre une maladie. La vaccination permet une protection individuelle mais aussi collective en limitant la circulation du microbe.", "c": 19, "t": 2, "s": 6, "cz": "Injection d'un vaccin afin de stimuler le système ⟦immunitaire⟧ (lymphocytes mémoire) et protéger ⟦durablement⟧ contre une maladie. La vaccination permet une protection ⟦individuelle⟧ mais aussi collective en limitant la ⟦circulation⟧ du microbe."}, {"id": 113, "w": "puberté", "d": "Période où le corps change et où les organes reproducteurs deviennent fonctionnels, sous l'effet des hormones.", "c": 20, "t": 2, "s": 7, "cz": "Période où le corps change et où les organes ⟦reproducteurs⟧ deviennent ⟦fonctionnels⟧, sous l'effet des ⟦hormones⟧."}, {"id": 114, "w": "organes reproducteurs", "d": "Organes qui produisent les cellules reproductrices (gamètes) et permettent la reproduction.", "c": 20, "t": 2, "s": 7, "cz": "Organes qui produisent les ⟦cellules⟧ ⟦reproductrices⟧ (gamètes) et permettent la reproduction."}, {"id": 115, "w": "spermatozoïde", "d": "Cellule reproductrice (gamète) mâle. Pour l'espèce humaine, produit en continu par les testicules à partir de la puberté.", "c": 20, "t": 2, "s": 7, "cz": "Cellule reproductrice (gamète) ⟦mâle⟧. Pour l'espèce humaine, produit en continu par les ⟦testicules⟧ à partir de la ⟦puberté⟧."}, {"id": 116, "w": "ovule", "d": "Cellule reproductrice (gamète) femelle. Pour l'espèce humaine, libérée par un ovaire environ une fois par mois à partir de la puberté.", "c": 20, "t": 2, "s": 7, "cz": "Cellule reproductrice (gamète) ⟦femelle⟧. Pour l'espèce humaine, libérée par un ⟦ovaire⟧ environ une fois par mois à partir de la ⟦puberté⟧."}, {"id": 117, "w": "hormone", "d": "Substance chimique produite par un organe, transportée par le sang et qui agit sur d'autres organes. Les hormones agissent comme messagers et permettent une communication entre organes.", "c": 20, "t": 2, "s": 7, "cz": "⟦Substance⟧ chimique produite par un organe, transportée par le ⟦sang⟧ et qui agit sur d'autres organes. Les hormones agissent comme ⟦messagers⟧ et permettent une communication entre organes."}, {"id": 118, "w": "fécondation", "d": "Union d'un spermatozoïde et d'un ovule. Elle donne la cellule-œuf.", "c": 20, "t": 2, "s": 7, "cz": "Union d'un ⟦spermatozoïde⟧ et d'un ovule. Elle donne la ⟦cellule-œuf⟧."}, {"id": 119, "w": "cellule-œuf", "d": "Première cellule d'un nouvel individu, formée par la réunion d'un spermatozoïde et d'un ovule au cours de la fécondation.", "c": 20, "t": 2, "s": 7, "cz": "Première cellule d'un nouvel individu, formée par la ⟦réunion⟧ d'un ⟦spermatozoïde⟧ et d'un ovule au cours de la ⟦fécondation⟧."}, {"id": 120, "w": "grossesse", "d": "Période (environ 9 mois) pendant laquelle l'embryon puis le fœtus se développe dans l'utérus.", "c": 20, "t": 2, "s": 7, "cz": "Période (environ 9 mois) pendant laquelle l'⟦embryon⟧ puis le ⟦fœtus⟧ se développe dans l'⟦utérus⟧."}, {"id": 121, "w": "fertilité", "d": "Capacité à avoir des enfants.", "c": 20, "t": 2, "s": 7, "cz": "Capacité à avoir des ⟦enfants⟧."}, {"id": 122, "w": "contraception", "d": "Moyens utilisés pour éviter une grossesse (préservatif, pilule...).", "c": 20, "t": 2, "s": 7, "cz": "Moyens ⟦utilisés⟧ pour éviter une ⟦grossesse⟧ (préservatif, pilule...)."}, {"id": 123, "w": "aide à la procréation", "d": "Techniques médicales qui aident un couple à avoir un enfant (exemple : fécondation in vitro).", "c": 20, "t": 2, "s": 7, "cz": "⟦Techniques⟧ médicales qui ⟦aident⟧ un couple à avoir un enfant (exemple : fécondation in vitro)."}, {"id": 124, "w": "infection sexuellement transmissible (IST)", "d": "Infection transmise lors de rapports sexuels (VIH, chlamydia...) ; le préservatif protège contre elles.", "c": 20, "t": 2, "s": 7, "cz": "Infection ⟦transmise⟧ lors de rapports ⟦sexuels⟧ (VIH, chlamydia...) ; le ⟦préservatif⟧ protège contre elles."}], "chapters": [{"n": "Le globe terrestre et la tectonique des plaques", "t": 0}, {"n": "Les séismes", "t": 0}, {"n": "Les volcans", "t": 0}, {"n": "Les risques naturels", "t": 0}, {"n": "Météorologie et climat", "t": 0}, {"n": "Le changement climatique", "t": 0}, {"n": "Les ressources naturelles", "t": 0}, {"n": "Écosystèmes, biodiversité et action humaine", "t": 0}, {"n": "Nutrition des animaux et organisation du vivant", "t": 1}, {"n": "Nutrition des végétaux", "t": 1}, {"n": "Énergie cellulaire", "t": 1}, {"n": "Reproduction et dynamique des populations", "t": 1}, {"n": "Génétique et diversité des individus", "t": 1}, {"n": "Parenté et classification du vivant", "t": 1}, {"n": "Évolution et biodiversité", "t": 1}, {"n": "Effort physique, cœur et poumons", "t": 2}, {"n": "Système nerveux et cerveau", "t": 2}, {"n": "Hygiène de vie et conduites à risque", "t": 2}, {"n": "Alimentation et digestion", "t": 2}, {"n": "Micro-organismes et défense de l'organisme", "t": 2}, {"n": "Puberté, reproduction et sexualité", "t": 2}], "themes": ["La planète Terre, l'environnement et l'action humaine", "Le vivant et son évolution", "Le corps humain et la santé"], "series": [{"n": 1, "ch": [0, 1, 2, 3], "sem": [1, 2]}, {"n": 2, "ch": [4, 5, 6, 7], "sem": [3, 4]}, {"n": 3, "ch": [8, 9, 10], "sem": [5, 6]}, {"n": 4, "ch": [11, 12], "sem": [7, 8]}, {"n": 5, "ch": [13, 14], "sem": [9, 10]}, {"n": 6, "ch": [15, 16, 17], "sem": [11, 12]}, {"n": 7, "ch": [18, 19], "sem": [13, 14]}, {"n": 8, "ch": [20], "sem": [15, 16]}], "groups": [["effet de serre", "gaz à effet de serre", "énergie fossile"], ["vaccin", "vaccination"], ["microbiote", "microbiote intestinal"], ["clone", "reproduction asexuée"], ["chambre magmatique", "lave", "magma", "éruption volcanique"], ["cellule-œuf", "fécondation", "fécondation externe", "fécondation interne"], ["contamination", "infection", "infection sexuellement transmissible (IST)"], ["fosse océanique", "subduction", "zone de convergence"], ["dorsale océanique", "zone de divergence"], ["caractère héréditaire", "héritabilité"], ["aide à la procréation", "fertilité"], ["ressource non renouvelable", "énergie fossile"], ["digestion", "nutriment"], ["ressource non renouvelable", "ressource renouvelable"], ["arbre de parenté", "classification"], ["gamète", "ovule", "spermatozoïde"], ["artère", "capillaire", "veine"], ["nerf", "neuromédiateur", "neurone", "synapse"], ["aléa", "enjeu", "risque", "vulnérabilité"], ["sève brute", "sève élaborée"], ["mitose", "méiose"], ["allèle", "gène", "génotype", "phénotype"], ["bactérie", "micro-organisme", "virus"], ["reproduction asexuée", "reproduction sexuée"], ["rythme cardiaque", "rythme respiratoire"], ["climat", "météorologie"]]}</script>
+<script>
+"use strict";
+const D = JSON.parse(document.getElementById("data").textContent);
+const ITEMS = D.items, CH = D.chapters, SER = D.series, TH = D.themes;
+const P = "svt3e2:";
+/* ---------- utilitaires ---------- */
+const norm = s => s.toLowerCase().replace(/œ/g, "oe").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+const GN = D.groups.map(g => new Set(g.map(norm)));
+const sameGroup = (a, b) => { const x = norm(a), y = norm(b); return GN.some(g => g.has(x) && g.has(y)); };
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(P + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(P + k, JSON.stringify(v)); } catch (e) {} },
+  clear() { try { Object.keys(localStorage).filter(k => k.startsWith(P)).forEach(k => localStorage.removeItem(k)); } catch (e) {} }
+};
+function h(tag, props, ...kids) {
+  const el = document.createElement(tag);
+  for (const k in (props || {})) {
+    const v = props[k];
+    if (k === "class") el.className = v;
+    else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+    else if (v === true) el.setAttribute(k, "");
+    else if (v !== false && v != null) el.setAttribute(k, v);
+  }
+  kids.flat(9).forEach(c => { if (c == null || c === false) return; el.append(c.nodeType ? c : document.createTextNode(c)); });
+  return el;
+}
+const say = t => { const l = document.getElementById("live"); l.textContent = ""; setTimeout(() => l.textContent = t, 30); };
+function lev(a, b) {
+  const m = a.length, n = b.length; if (!m) return n; if (!n) return m;
+  let p = Array.from({ length: n + 1 }, (_, j) => j);
+  for (let i = 1; i <= m; i++) { const c = [i]; for (let j = 1; j <= n; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c; }
+  return p[n];
+}
+const itemsOf = s => ITEMS.filter(i => i.s === s);
+const before = s => ITEMS.filter(i => i.s < s);
+const fmtMin = sec => sec < 60 ? sec + " s" : Math.round(sec / 60) + " min";
+
+/* ---------- état persistant ---------- */
+let ST = store.get("items", {});      // id -> {b,seen,ok,ko,last}
+let LOG = store.get("log", []);       // activités terminées
+let ME = store.get("me", { nom: "", classe: "" });
+let TIME = store.get("time", 0);      // secondes actives
+const stOf = id => ST[id] || (ST[id] = { b: 0, seen: 0, ok: 0, ko: 0, last: 0 });
+function mark(id, good, kind) {
+  const s = stOf(id); s.seen++; s.last = Date.now();
+  if (good) { s.ok++; if (kind === "flash") s.b = Math.min(4, s.b + 1); else if (s.b === 0) s.b = 1; }
+  else { s.ko++; s.b = 0; }
+  store.set("items", ST);
+}
+let lastAct = Date.now();
+["pointerdown", "keydown", "scroll"].forEach(e => addEventListener(e, () => lastAct = Date.now(), { passive: true }));
+setInterval(() => { if (!document.hidden && Date.now() - lastAct < 60000) { TIME += 5; store.set("time", TIME); } }, 5000);
+function record(ser, act, score, total, t0) {
+  LOG.push({ ts: Date.now(), s: ser, a: act, sc: score, n: total, d: TIME - t0 });
+  store.set("log", LOG);
+}
+const best = (ser, act) => LOG.filter(l => l.s === ser && l.a === act).reduce((m, l) => Math.max(m, l.n ? Math.round(100 * l.sc / l.n) : 0), -1);
+const done = (ser, act) => LOG.some(l => l.s === ser && l.a === act);
+const ACTS = [["lire", "Lire les définitions"], ["qcm", "QCM"], ["trous", "Texte à trous"], ["flash", "Flashcards"], ["rev", "Révision des séries précédentes"]];
+const serieDone = s => ["lire", "qcm", "trous", "flash"].every(a => done(s, a));
+const recommended = () => { for (let s = 0; s < SER.length; s++) if (!serieDone(s)) return s; return -1; };
+
+/* ---------- routeur ---------- */
+let view = { name: "home" };
+let cleanup = null;
+function go(v) { if (cleanup) { cleanup(); cleanup = null; } view = v; render(); window.scrollTo(0, 0); }
+function render() {
+  const app = document.getElementById("app"); app.replaceChildren();
+  const fn = { home, serie, lire, qcm, trous, flash, suivi, prof }[view.name];
+  app.append(fn(view));
+  const t = app.querySelector("h1,h2"); if (t) { t.setAttribute("tabindex", "-1"); t.focus({ preventScroll: true }); }
+}
+const back = (label, v) => h("button", { class: "btn sec sm", onclick: () => go(v) }, "← " + label);
+const serieLabel = s => `Série ${s + 1} · semaines ${SER[s].sem[0]}-${SER[s].sem[1]}`;
+
+/* ---------- accueil ---------- */
+function home() {
+  const rec = recommended();
+  const root = h("div", {},
+    h("h1", {}, "Lexique SVT 3ᵉ : apprendre les définitions"),
+    h("p", { class: "mut" }, "Une nouvelle série toutes les 2 semaines. Dans chaque série : lire, QCM, texte à trous, flashcards, puis révision des séries précédentes."),
+    h("div", { class: "card row sp" },
+      h("label", {}, "Mon prénom : ", h("input", { type: "text", value: ME.nom, size: 14, "aria-label": "Prénom", onchange: e => { ME.nom = e.target.value.trim(); store.set("me", ME); } })),
+      h("label", {}, "Classe : ", h("input", { type: "text", value: ME.classe, size: 6, "aria-label": "Classe", onchange: e => { ME.classe = e.target.value.trim(); store.set("me", ME); } }))),
+    SER.map((s, k) => {
+      const its = itemsOf(k), nd = ["lire", "qcm", "trous", "flash"].filter(a => done(k, a)).length;
+      return h("div", { class: "card" },
+        h("div", { class: "row sp" }, h("h2", {}, serieLabel(k)),
+          h("span", {}, k === rec ? h("span", { class: "chip rec" }, "à faire en ce moment") : null, " ", serieDone(k) ? h("span", { class: "chip ok" }, "série terminée ✓") : null)),
+        h("div", { class: "mut" }, its.length + " mots · " + s.ch.map(c => CH[c].n).join(" · ")),
+        h("div", { class: "row sp", style: "margin-top:8px" }, h("span", { class: "prog" }, nd + " / 4 étapes réalisées"),
+          h("button", { class: "btn sm", onclick: () => go({ name: "serie", s: k }) }, nd ? "Continuer" : "Commencer")));
+    }),
+    h("div", { class: "row", style: "margin-top:12px" },
+      h("button", { class: "btn sec", onclick: () => go({ name: "suivi" }) }, "📈 Mon suivi"),
+      h("button", { class: "btn sec", onclick: () => go({ name: "prof" }) }, "Espace enseignant")),
+    h("p", { class: "mut" }, "Tes résultats sont enregistrés uniquement dans ce navigateur (ce téléphone ou cet ordinateur). Pour que ton professeur les voie, utilise « Mon suivi » → « Copier mon code ».")
+  );
+  return root;
+}
+
+/* ---------- hub d'une série ---------- */
+function serie(v) {
+  const k = v.s, its = itemsOf(k), prev = before(k);
+  const stepBtn = (a, label, desc, view, extra) => {
+    const d = done(k, a), b = best(k, a);
+    return h("div", { class: "step" + (d ? " done" : "") },
+      h("div", {}, h("div", { class: "t" }, (d ? "✓ " : "") + label), h("div", { class: "mut" }, desc + (b >= 0 ? ` · meilleur score ${b} %` : ""))),
+      h("button", { class: "btn sm", disabled: extra === false, onclick: () => go(view) }, d ? "Refaire" : "Lancer"));
+  };
+  return h("div", {},
+    h("nav", { class: "top" }, back("Accueil", { name: "home" })),
+    h("h1", {}, serieLabel(k)),
+    h("div", { class: "mut" }, its.length + " nouveaux mots : " + its.map(i => i.w).join(", ")),
+    h("div", { class: "card" }, h("h3", {}, "1. Les nouveaux mots (à faire d'abord)"),
+      h("div", { class: "steps" },
+        stepBtn("lire", "Lire les définitions", "Prends le temps de lire chaque définition.", { name: "lire", s: k }),
+        stepBtn("qcm", "QCM", "4 propositions du même chapitre : 2 sont faciles à écarter, une est proche.", { name: "qcm", s: k }),
+        stepBtn("trous", "Texte à trous", "Complète les mots manquants de chaque définition.", { name: "trous", s: k }),
+        stepBtn("flash", "Flashcards", "Retourne les cartes et dis-toi si tu savais.", { name: "flash", s: k, mode: "new" }))),
+    h("div", { class: "card" }, h("h3", {}, "2. Révision des séries précédentes"),
+      h("div", { class: "steps" },
+        prev.length ? stepBtn("rev", "Flashcards de révision", "Les mots les moins bien sus des séries 1 à " + k + " en premier.", { name: "flash", s: k, mode: "rev" })
+          : h("div", { class: "mut" }, "Pas encore de révision : c'est la première série."))));
+}
+function lire(v) {
+  const k = v.s;
+  return h("div", {}, h("nav", { class: "top" }, back("Série " + (k + 1), { name: "serie", s: k })),
+    h("h1", {}, "Lire : " + serieLabel(k)),
+    SER[k].ch.map(c => h("div", { class: "card" }, h("h3", {}, CH[c].n),
+      h("ul", { class: "defl" }, ITEMS.filter(i => i.c === c).map(i => h("li", {}, h("b", {}, i.w), " : ", i.d, i.f ? h("div", { class: "ans" }, i.f) : null))))),
+    h("button", { class: "btn", onclick: () => { if (!done(k, "lire")) record(k, "lire", 1, 1, TIME); go({ name: "serie", s: k }); } }, "J'ai lu les définitions ✓"));
+}
+
+/* ---------- QCM ---------- */
+const toks = s => new Set(norm(s).split(" ").filter(w => w.length > 3));
+const ov = (a, b) => { const A = toks(a), B = toks(b); let c = 0; A.forEach(x => B.has(x) && c++); return c / (Math.min(A.size, B.size) || 1); };
+function distractors(it, n) {
+  const nd = " " + norm(it.w) + " ";
+  const pool = ITEMS.filter(o => o.w !== it.w && o.d !== it.d && !sameGroup(it.w, o.w) && !(" " + norm(o.d) + " ").includes(nd));
+  const same = pool.filter(o => o.c === it.c).map(o => [o, ov(it.d, o.d) + Math.random() * .15]).sort((a, b) => b[1] - a[1]).map(x => x[0]);
+  const theme = shuffle(pool.filter(o => o.c !== it.c && o.t === it.t)), other = shuffle(pool.filter(o => o.t !== it.t));
+  // 1 proposition proche (même chapitre), puis celles du chapitre les plus éloignées = faciles à écarter
+  const order = [...same.slice(0, 1), ...same.slice(1).reverse(), ...theme, ...other], res = [];
+  for (const o of order) if (res.length < n && res.every(r => r.d !== o.d)) res.push(o);
+  return res;
+}
+function qcm(v) {
+  const k = v.s, nopt = 4, act = "qcm";
+  const Q = shuffle(itemsOf(k)).map(it => ({ it, opts: shuffle([it, ...distractors(it, nopt - 1)]) }));
+  const S = { i: 0, sc: 0, wrong: [], t0: TIME, locked: false };
+  const box = h("div", {});
+  const keyh = e => { const n = parseInt(e.key); if (!S.locked && n >= 1 && n <= nopt) { const b = box.querySelectorAll(".opt")[n - 1]; if (b) b.click(); } else if (S.locked && (e.key === "Enter")) { const nx = box.querySelector("[data-next]"); if (nx) nx.click(); } };
+  document.addEventListener("keydown", keyh); cleanup = () => document.removeEventListener("keydown", keyh);
+  function draw() {
+    box.replaceChildren(); S.locked = false;
+    if (S.i >= Q.length) return end();
+    const q = Q[S.i];
+    box.append(h("div", { class: "row sp" }, h("span", { class: "prog" }, `Question ${S.i + 1} / ${Q.length}`), h("span", { class: "chip" }, CH[q.it.c].n)),
+      h("div", { class: "card" }, h("div", {}, "Quelle est la définition de"), h("div", { class: "word" }, q.it.w), h("div", {}, "?")));
+    const fb = h("div", {});
+    q.opts.forEach((o, n) => box.append(h("button", { class: "opt", onclick: e => pick(q, o, e.currentTarget, fb) }, h("kbd", {}, n + 1), o.d)));
+    box.append(fb);
+  }
+  function pick(q, o, btn, fb) {
+    if (S.locked) return; S.locked = true;
+    const good = o === q.it; mark(q.it.id, good, "qcm"); if (good) S.sc++; else S.wrong.push(q.it);
+    box.querySelectorAll(".opt").forEach((b, n) => { b.disabled = true; if (q.opts[n] === q.it) b.classList.add("ok"); });
+    if (!good) btn.classList.add("ko");
+    fb.append(h("div", { class: "fb " + (good ? "ok" : "ko") }, good ? "✔ Bravo !" : "✘ Ce n'est pas la bonne. La bonne définition est surlignée en vert."),
+      h("button", { class: "btn", "data-next": "1", onclick: () => { S.i++; draw(); } }, S.i + 1 < Q.length ? "Question suivante" : "Voir mon résultat"));
+    say(good ? "Bonne réponse" : "Mauvaise réponse");
+  }
+  function end() {
+    record(k, act, S.sc, Q.length, S.t0);
+    box.append(h("div", { class: "card" }, h("h2", {}, `Résultat : ${S.sc} / ${Q.length}`),
+      h("p", {}, S.sc === Q.length ? "Parfait ! 🎉" : S.sc >= Q.length * .8 ? "Très bien, il reste un peu de travail sur les mots ci-dessous." : "Relis les définitions ci-dessous, puis recommence."),
+      S.wrong.length ? h("ul", { class: "defl" }, S.wrong.map(i => h("li", {}, h("b", {}, i.w), " : ", i.d))) : null),
+      h("div", { class: "row" }, h("button", { class: "btn", onclick: () => go(v) }, "Recommencer"),
+        h("button", { class: "btn sec", onclick: () => go({ name: "serie", s: k }) }, "Retour à la série")));
+  }
+  draw();
+  return h("div", {}, h("nav", { class: "top" }, back("Série " + (k + 1), { name: "serie", s: k })),
+    h("h1", {}, "QCM · série " + (k + 1)), box);
+}
+
+/* ---------- texte à trous ---------- */
+function parseCloze(cz) {
+  const parts = cz.split(/⟦|⟧/); // alternance texte / trou
+  return parts.map((t, i) => ({ blank: i % 2 === 1, t }));
+}
+function blankOK(user, ans) {
+  const u = norm(user).replace(/ /g, ""), a = norm(ans).replace(/ /g, "");
+  if (!u) return false; if (u === a) return true;
+  const tol = a.length >= 10 ? 2 : a.length >= 6 ? 1 : 0;
+  return lev(u, a) <= tol;
+}
+function trous(v) {
+  const k = v.s, Q = shuffle(itemsOf(k).filter(i => i.cz.includes("⟦")));
+  const S = { i: 0, sc: 0, t0: TIME, sub: false, wrong: [] };
+  const box = h("div", {});
+  const keyh = e => { if (e.key === "Enter") { e.preventDefault(); const b = box.querySelector("[data-act]"); if (b) b.click(); } };
+  document.addEventListener("keydown", keyh); cleanup = () => document.removeEventListener("keydown", keyh);
+  function draw() {
+    box.replaceChildren(); S.sub = false;
+    if (S.i >= Q.length) return end();
+    const it = Q[S.i], segs = parseCloze(it.cz), inputs = [], answers = [];
+    const sent = h("div", { class: "cloze" });
+    segs.forEach(sg => {
+      if (!sg.blank) sent.append(sg.t);
+      else { const inp = h("input", { type: "text", autocomplete: "off", autocapitalize: "off", spellcheck: "false", "aria-label": "Mot manquant n°" + (inputs.length + 1), size: Math.max(6, sg.t.length) }); inputs.push(inp); answers.push(sg.t); sent.append(inp); }
+    });
+    const bank = h("div", { class: "bank", "aria-label": "Mots à placer" }, shuffle(answers).map(a => h("span", {}, a)));
+    let hinted = false;
+    const fb = h("div", {}), actions = h("div", { class: "row" });
+    const hint = h("button", { class: "btn sec sm", onclick: () => { hinted = true; inputs.forEach((inp, n) => { if (!inp.value) inp.placeholder = answers[n][0] + "…"; }); hint.disabled = true; } }, "💡 Indice (1ʳᵉ lettre)");
+    const check = h("button", { class: "btn", "data-act": "1", onclick: () => {
+      if (!S.sub) {
+        S.sub = true; let all = true, nok = 0;
+        inputs.forEach((inp, n) => { const g = blankOK(inp.value, answers[n]); inp.disabled = true; inp.classList.add(g ? "ok" : "ko"); if (g) nok++; else { all = false; inp.after(h("span", { class: "ans" }, " " + answers[n] + " ")); } });
+        const good = all && !hinted; mark(it.id, good, "trous"); if (good) S.sc++; else S.wrong.push(it);
+        fb.append(h("div", { class: "fb " + (all ? "ok" : "ko") }, all ? (hinted ? "✔ Bien, mais avec l'indice : la question ne compte pas comme réussie." : "✔ Parfait !") : `✘ ${nok} / ${inputs.length} trou(s) juste(s). Les bonnes réponses sont en vert.`),
+          h("div", {}, h("b", {}, it.w), " : ", it.d));
+        check.textContent = S.i + 1 < Q.length ? "Suivant" : "Voir mon résultat"; hint.disabled = true;
+        say(all ? "Correct" : "Des erreurs");
+      } else { S.i++; draw(); }
+    } }, "Valider");
+    actions.append(check, hint);
+    box.append(h("div", { class: "row sp" }, h("span", { class: "prog" }, `Définition ${S.i + 1} / ${Q.length}`), h("span", { class: "chip" }, CH[it.c].n)),
+      h("div", { class: "card" }, h("div", { class: "word" }, it.w), h("p", { class: "mut" }, "Écris dans chaque case le mot qui manque (les accents ne sont pas obligatoires)."), bank, sent, fb, actions));
+    inputs[0] && inputs[0].focus();
+    inputs.forEach((inp, n) => inp.addEventListener("keydown", e => { if (e.key === "Enter" && n < inputs.length - 1 && !S.sub) { e.preventDefault(); e.stopPropagation(); inputs[n + 1].focus(); } }));
+  }
+  function end() {
+    record(k, "trous", S.sc, Q.length, S.t0);
+    box.append(h("div", { class: "card" }, h("h2", {}, `Résultat : ${S.sc} / ${Q.length} définitions réussies`),
+      S.wrong.length ? h("div", {}, h("p", {}, "À relire :"), h("ul", { class: "defl" }, S.wrong.map(i => h("li", {}, h("b", {}, i.w), " : ", i.d)))) : h("p", {}, "Parfait ! 🎉")),
+      h("div", { class: "row" }, h("button", { class: "btn", onclick: () => go(v) }, "Recommencer"), h("button", { class: "btn sec", onclick: () => go({ name: "serie", s: k }) }, "Retour à la série")));
+  }
+  draw();
+  return h("div", {}, h("nav", { class: "top" }, back("Série " + (k + 1), { name: "serie", s: k })), h("h1", {}, "Texte à trous · série " + (k + 1)), box);
+}
+
+/* ---------- flashcards ---------- */
+function buildDeck(k, mode, size) {
+  if (mode === "new") return shuffle(itemsOf(k));
+  const pool = before(k).map(i => ({ i, s: stOf(i.id) }));
+  // priorité : jamais vus / boîte basse, puis les plus anciens ; un peu d'aléatoire
+  pool.sort((a, b) => (a.s.b - b.s.b) || (a.s.last - b.s.last) || (Math.random() - .5));
+  return shuffle(pool.slice(0, size).map(x => x.i));
+}
+function flash(v) {
+  const k = v.s, mode = v.mode, size = v.size || 12;
+  let deck = buildDeck(k, mode, size), dir = store.get("dir", "wd");
+  const S = { i: 0, flipped: false, good: 0, again: [], t0: TIME };
+  const box = h("div", {});
+  const keyh = e => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); if (!S.flipped) flip(); } else if (S.flipped && e.key === "1") rate(true); else if (S.flipped && e.key === "2") rate(false); };
+  document.addEventListener("keydown", keyh); cleanup = () => document.removeEventListener("keydown", keyh);
+  const flip = () => { S.flipped = true; draw(); };
+  function rate(good) { const it = deck[S.i]; mark(it.id, good, "flash"); if (good) S.good++; else S.again.push(it); S.i++; S.flipped = false; draw(); }
+  function draw() {
+    box.replaceChildren();
+    if (!deck.length) { box.append(h("div", { class: "card" }, "Aucune carte à réviser pour l'instant.")); return; }
+    if (S.i >= deck.length) return end();
+    const it = deck[S.i], front = dir === "wd" ? it.w : it.d, backT = dir === "wd" ? it.d : it.w;
+    box.append(h("div", { class: "row sp" }, h("span", { class: "prog" }, `Carte ${S.i + 1} / ${deck.length}`),
+      h("span", {}, h("span", { class: "chip" }, "boîte " + (stOf(it.id).b + 1) + "/5"), " ",
+        h("button", { class: "btn sec sm", onclick: () => { dir = dir === "wd" ? "dw" : "wd"; store.set("dir", dir); draw(); } }, dir === "wd" ? "mot → définition" : "définition → mot"))));
+    box.append(h("button", { class: "flash" + (S.flipped ? " back" : ""), onclick: () => { if (!S.flipped) flip(); }, "aria-label": S.flipped ? "Réponse" : "Retourner la carte" },
+      h("div", { class: "small" }, S.flipped ? "Réponse" : (dir === "wd" ? "Quelle est la définition de ce mot ?" : "Quel est le mot défini ?")),
+      h("div", { class: !S.flipped && dir === "wd" ? "word" : "" }, S.flipped ? backT : front),
+      S.flipped && it.f ? h("div", { class: "ans" }, it.f) : null,
+      S.flipped ? null : h("div", { class: "mut", style: "margin-top:10px" }, "Essaie de répondre dans ta tête, puis touche la carte (ou Espace).")));
+    if (S.flipped) box.append(h("div", { class: "row" }, h("button", { class: "btn", onclick: () => rate(true) }, "✔ Je savais (1)"), h("button", { class: "btn sec", onclick: () => rate(false) }, "↻ À revoir (2)")));
+  }
+  function end() {
+    const act = mode === "new" ? "flash" : "rev";
+    record(k, act, S.good, deck.length, S.t0);
+    box.append(h("div", { class: "card" }, h("h2", {}, `${S.good} / ${deck.length} cartes sues`),
+      S.again.length ? h("div", {}, h("p", {}, "À revoir :"), h("ul", { class: "defl" }, S.again.map(i => h("li", {}, h("b", {}, i.w), " : ", i.d)))) : h("p", {}, "Toutes sues, bravo ! 🎉")),
+      h("div", { class: "row" },
+        h("button", { class: "btn", onclick: () => go({ name: "flash", s: k, mode, size }) }, mode === "rev" ? "Encore " + size + " cartes" : "Recommencer"),
+        S.again.length ? h("button", { class: "btn sec", onclick: () => { deck = shuffle(S.again); S.i = 0; S.good = 0; S.again = []; S.flipped = false; draw(); } }, "Refaire seulement celles à revoir") : null,
+        h("button", { class: "btn sec", onclick: () => go({ name: "serie", s: k }) }, "Retour à la série")));
+  }
+  draw();
+  return h("div", {}, h("nav", { class: "top" }, back("Série " + (k + 1), { name: "serie", s: k })),
+    h("h1", {}, mode === "new" ? "Flashcards · nouveaux mots" : "Révision des séries précédentes"),
+    mode === "rev" ? h("p", { class: "mut" }, "Les mots que tu connais le moins sont proposés en premier.") : null, box);
+}
+
+/* ---------- suivi élève ---------- */
+function summary() {
+  const mastered = ITEMS.filter(i => stOf(i.id).b >= 3).length, seen = ITEMS.filter(i => stOf(i.id).seen > 0).length;
+  return { mastered, seen };
+}
+function makeCode() {
+  const per = SER.map((s, k) => ["lire", "qcm", "trous", "flash", "rev"].map(a => { const b = best(k, a); return b < 0 ? "-" : b; }));
+  const o = { v: 2, n: ME.nom, c: ME.classe, ts: Date.now(), t: TIME, per, bx: ITEMS.map(i => stOf(i.id).b).join(""), sn: ITEMS.map(i => Math.min(9, stOf(i.id).seen)).join(""), na: LOG.length };
+  return "SVT3E2." + btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+}
+function suivi() {
+  const sm = summary(), code = makeCode();
+  const tiles = h("div", { class: "row" },
+    [["Mots maîtrisés", sm.mastered + " / " + ITEMS.length], ["Mots travaillés", sm.seen + " / " + ITEMS.length], ["Temps actif", fmtMin(TIME)], ["Activités", LOG.length]].map(([a, b]) =>
+      h("div", { class: "card", style: "flex:1;min-width:130px;text-align:center;margin:4px 0" }, h("div", { class: "mut" }, a), h("div", { class: "word" }, b))));
+  const rows = SER.map((s, k) => {
+    const its = itemsOf(k), cnt = [0, 0, 0, 0, 0];
+    its.forEach(i => cnt[stOf(i.id).b]++);
+    return h("tr", {}, h("td", {}, "Série " + (k + 1)), ...["lire", "qcm", "trous", "flash", "rev"].map(a => h("td", {}, a === "rev" && k === 0 ? "–" : (done(k, a) ? (a === "lire" ? "✓" : "✓ " + best(k, a) + " %") : "·"))),
+      h("td", { style: "min-width:120px" }, h("div", { class: "bar", role: "img", "aria-label": cnt.join(", ") + " mots par boîte" }, cnt.map((c, b) => h("i", { class: "b" + b, style: `width:${100 * c / its.length}%` })))));
+  });
+  const weak = ITEMS.filter(i => stOf(i.id).seen > 0 && stOf(i.id).b <= 1).sort((a, b) => stOf(b.id).ko - stOf(a.id).ko).slice(0, 12);
+  const ta = h("textarea", { readonly: true, "aria-label": "Mon code de suivi" }, code);
+  return h("div", {}, h("nav", { class: "top" }, back("Accueil", { name: "home" })), h("h1", {}, "Mon suivi" + (ME.nom ? " · " + ME.nom : "")), tiles,
+    h("div", { class: "card" }, h("h3", {}, "Mon avancée par série"), h("div", { style: "overflow-x:auto" }, h("table", {}, h("thead", {}, h("tr", {}, ["Série", "Lire", "QCM", "Trous", "Cartes", "Révision", "Niveau des mots"].map(t => h("th", {}, t)))), h("tbody", {}, rows))),
+      h("div", { class: "mut", style: "margin-top:8px" }, "Niveau des mots : ", ["rouge = à revoir", "orange", "jaune", "vert clair", "vert foncé = maîtrisé"].map((t, b) => h("span", { class: "chip" }, h("i", { class: "b" + b, style: "display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px" }), t, " ")))),
+    h("div", { class: "card" }, h("h3", {}, "Les mots à retravailler"), weak.length ? h("ul", { class: "defl" }, weak.map(i => h("li", {}, h("b", {}, i.w), " : ", i.d))) : h("p", { class: "mut" }, "Rien à signaler pour le moment.")),
+    h("div", { class: "card" }, h("h3", {}, "Envoyer mon suivi à mon professeur"),
+      h("p", { class: "mut" }, "Copie ce code et envoie-le par Pronote (messagerie) ou colle-le dans le document demandé."), ta,
+      h("div", { class: "row" }, h("button", { class: "btn", onclick: async e => { try { await navigator.clipboard.writeText(code); e.target.textContent = "Copié ✓"; } catch (_) { ta.select(); document.execCommand("copy"); e.target.textContent = "Copié ✓"; } } }, "Copier mon code"))),
+    h("div", { class: "card" }, h("h3", {}, "Effacer mes données"), h("p", { class: "mut" }, "Supprime tout ce qui est enregistré sur cet appareil (définitif)."),
+      h("button", { class: "btn sec sm", onclick: e => { const b = e.target; if (b.dataset.sure) { store.clear(); ST = {}; LOG = []; ME = { nom: "", classe: "" }; TIME = 0; go({ name: "home" }); } else { b.dataset.sure = 1; b.textContent = "Confirmer : tout effacer"; } } }, "Effacer")));
+}
+
+/* ---------- espace enseignant ---------- */
+function decode(code) {
+  const m = code.trim().match(/^SVT3E2\.([A-Za-z0-9+\/=]+)$/); if (!m) return null;
+  try { return JSON.parse(decodeURIComponent(escape(atob(m[1])))); } catch (e) { return null; }
+}
+function prof() {
+  const out = h("div", {});
+  const ta = h("textarea", { placeholder: "Colle ici les codes reçus (un par ligne)", "aria-label": "Codes élèves" });
+  let rows = [];
+  function analyse() {
+    rows = []; let bad = 0;
+    ta.value.split(/\s*\n\s*/).filter(Boolean).forEach(l => { const o = decode(l); if (o) rows.push(o); else bad++; });
+    out.replaceChildren();
+    if (bad) out.append(h("p", { class: "fb ko" }, bad + " ligne(s) non reconnue(s)."));
+    if (!rows.length) return;
+    const heads = ["Élève", "Classe", "Date du code", "Min actives", "Mots maîtrisés", ...SER.map((s, k) => "S" + (k + 1) + " (QCM/trous/cartes)")];
+    const data = rows.map(o => [o.n || "(sans nom)", o.c || "", new Date(o.ts).toLocaleDateString("fr-FR"), Math.round(o.t / 60), [...o.bx].filter(c => +c >= 3).length + " / " + o.bx.length,
+      ...o.per.map(p => [p[1], p[2], p[3]].map(x => x === "-" ? "–" : x).join(" / "))]);
+    out.append(h("div", { style: "overflow-x:auto" }, h("table", {}, h("thead", {}, h("tr", {}, heads.map(t => h("th", {}, t)))), h("tbody", {}, data.map(r => h("tr", {}, r.map(c => h("td", {}, String(c)))))))),
+      h("button", { class: "btn sec", onclick: () => {
+        const csv = "﻿" + [heads, ...data].map(r => r.map(c => '"' + String(c).replace(/"/g, '""') + '"').join(";")).join("\r\n");
+        const a = h("a", { href: URL.createObjectURL(new Blob([csv], { type: "text/csv" })), download: "suivi_svt3e.csv" }); document.body.append(a); a.click(); a.remove();
+      } }, "Télécharger en CSV (Excel)"));
+  }
+  return h("div", {}, h("nav", { class: "top" }, back("Accueil", { name: "home" })), h("h1", {}, "Espace enseignant"),
+    h("p", { class: "mut" }, "Les scores sont des meilleurs scores en % ; « – » = activité non faite. Rien n'est envoyé sur Internet : tout est calculé dans ton navigateur."),
+    ta, h("div", { class: "row", style: "margin:8px 0" }, h("button", { class: "btn", onclick: analyse }, "Analyser les codes")), out);
+}
+
+render();
+</script>
+</body>
+</html>
