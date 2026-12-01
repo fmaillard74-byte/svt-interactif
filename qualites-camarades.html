@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ce que mes camarades voient en moi</title>
+<style>
+:root{
+  --ink:#2b2a33; --paper:#fbf6ec; --card:#ffffff; --muted:#6b6878; --accent:#ff7a59;
+  --shadow:4px 4px 0 var(--ink);
+  --font: ui-rounded, "Hiragino Maru Gothic ProN", "Avenir Next Rounded", "Nunito", "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; font-family:var(--font); color:var(--ink); background:var(--paper);
+  background-image:radial-gradient(#e9dfc9 1.2px, transparent 1.3px); background-size:22px 22px;
+  line-height:1.45; min-height:100vh;
+}
+.wrap{max-width:1000px; margin:0 auto; padding:18px 16px 60px}
+header.top{display:flex; align-items:flex-start; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:10px}
+h1{font-size:clamp(1.6rem,4.4vw,2.5rem); line-height:1.1; margin:6px 0 4px; letter-spacing:-.01em}
+h1 .hl{background:linear-gradient(transparent 58%, #ffd86b 58%, #ffd86b 92%, transparent 92%); padding:0 .15em}
+.sub{margin:0; color:var(--muted); max-width:60ch}
+h2{font-size:clamp(1.3rem,3.4vw,1.8rem); margin:.2em 0 .3em}
+h3{margin:.2em 0 .4em; font-size:1.1rem}
+button{font-family:inherit; color:inherit}
+.btn{
+  border:2px solid var(--ink); background:#fff; border-radius:999px; padding:.6em 1.15em; font-weight:700; font-size:1rem;
+  cursor:pointer; box-shadow:3px 3px 0 var(--ink); transition:transform .08s, box-shadow .08s;
+}
+.btn:hover{transform:translate(-1px,-1px); box-shadow:4px 4px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px); box-shadow:1px 1px 0 var(--ink)}
+.btn.primary{background:var(--accent); color:#fff; text-shadow:0 1px 0 rgba(0,0,0,.18)}
+.btn.small{font-size:.85rem; padding:.4em .85em; box-shadow:2px 2px 0 var(--ink)}
+.btn.ghost{background:transparent; box-shadow:none; border-style:dashed}
+.btn[disabled]{opacity:.45; cursor:not-allowed; transform:none; box-shadow:3px 3px 0 var(--ink)}
+.btn:focus-visible, .chip:focus-visible, .bubble:focus-visible, .name:focus-visible{outline:3px solid #2f6fc4; outline-offset:2px}
+
+/* stepper */
+#stepper{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin:6px 0 18px}
+#stepper .step{display:flex; align-items:center; gap:8px; border:2px solid var(--ink); border-radius:999px; background:#fff; padding:.3em .9em .3em .35em; font-weight:700; font-size:.92rem; cursor:pointer}
+#stepper .step b{display:inline-grid; place-items:center; width:1.6em; height:1.6em; border-radius:50%; background:#eee; border:2px solid var(--ink); font-size:.85em}
+#stepper .step.on{background:var(--ink); color:#fff}
+#stepper .step.on b{background:#ffd86b; color:var(--ink)}
+#stepper .step.done b{background:#bfe8c8}
+#stepper .step[disabled]{opacity:.5; cursor:not-allowed}
+#stepper .who{margin-left:auto; display:flex; gap:8px; align-items:center; font-weight:700}
+
+.card{background:var(--card); border:2px solid var(--ink); border-radius:20px; box-shadow:var(--shadow); padding:20px 20px 22px}
+.lead{font-size:1.08rem; margin:.2em 0 1em}
+
+/* pick */
+.names{display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:10px; margin-top:12px}
+.name{
+  border:2px solid var(--ink); border-radius:14px; padding:.75em .5em; background:#fff; font-weight:800; font-size:1.05rem; cursor:pointer;
+  box-shadow:3px 3px 0 var(--ink); transition:transform .08s, box-shadow .08s, background .12s;
+}
+.name:hover{transform:translate(-1px,-1px); box-shadow:4px 4px 0 var(--ink); background:#fff3d6}
+.note{font-size:.88rem; color:var(--muted); margin-top:14px}
+
+.codeform{display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin:8px 0}
+.codein{font:inherit; font-size:1.8rem; font-weight:800; letter-spacing:.2em; text-transform:uppercase; text-align:center; width:11ch; max-width:100%; padding:.3em .4em; border:2px solid var(--ink); border-radius:14px; background:#fffdf8; box-shadow:3px 3px 0 var(--ink)}
+.codein:focus-visible{outline:3px solid #2f6fc4; outline-offset:2px}
+.err{color:#a3162b; font-weight:700; min-height:1.4em; margin:.4em 0 0}
+.why{display:grid; gap:10px; margin:12px 0 6px}
+.why div{border-radius:12px; padding:10px 12px; border:2px solid var(--ink); background:#fff}
+.why b{display:block; font-size:.85rem; text-transform:uppercase; letter-spacing:.04em; margin-bottom:2px}
+/* reveal */
+.cloud{display:flex; flex-wrap:wrap; gap:12px 12px; align-items:center; justify-content:center; padding:14px 6px 8px}
+.bubble{
+  position:relative; border:2px solid var(--ink); border-radius:999px; padding:.45em 1.1em; font-weight:800; cursor:pointer;
+  box-shadow:3px 3px 0 var(--ink); opacity:0; transform:scale(.6) rotate(-3deg); animation:pop .5s cubic-bezier(.2,1.4,.4,1) forwards;
+  transition:box-shadow .1s, translate .1s;
+}
+.bubble small{font-weight:700; opacity:.7; margin-left:.35em; font-size:.62em; vertical-align:middle; background:rgba(255,255,255,.7); border-radius:999px; padding:.1em .5em; border:1.5px solid var(--ink)}
+.bubble:hover{translate:-1px -1px; box-shadow:4px 4px 0 var(--ink)}
+.bubble.sel{outline:3px solid #2f6fc4; outline-offset:3px}
+.bubble .em{position:absolute; top:-14px; right:-6px; font-size:1.25rem; background:#fff; border:2px solid var(--ink); border-radius:50%; width:1.9rem; height:1.9rem; display:grid; place-items:center; font-weight:400}
+@keyframes pop{to{opacity:1; transform:scale(1) rotate(0)}}
+@media (prefers-reduced-motion:reduce){.bubble{animation:none; opacity:1; transform:none}}
+.react{margin:16px 0 4px; padding:14px; border:2px dashed var(--ink); border-radius:16px; background:#fffaf0; min-height:76px}
+.react .q{font-weight:800; margin-bottom:8px}
+.react .row{display:flex; gap:8px; flex-wrap:wrap}
+.react .btn.on{background:var(--ink); color:#fff}
+.nav{display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-top:20px; align-items:center}
+.counter{font-size:.9rem; color:var(--muted)}
+
+/* sort */
+.tray{min-height:84px; border:2px dashed var(--ink); border-radius:16px; background:#fffaf0; padding:12px; display:flex; flex-wrap:wrap; gap:8px; align-items:center; position:sticky; top:6px; z-index:5; box-shadow:0 6px 0 rgba(251,246,236,.95)}
+.tray .empty{color:var(--muted); font-weight:700}
+.fams{display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:14px; margin-top:16px}
+.fam{border:2px solid var(--ink); border-radius:18px; padding:10px 12px 12px; min-height:150px; box-shadow:3px 3px 0 var(--ink); transition:transform .1s, box-shadow .1s; cursor:pointer}
+.fam.over,.tray.over{transform:scale(1.02); box-shadow:0 0 0 4px #2f6fc4}
+.fam.canDrop{outline:3px dashed rgba(43,42,51,.45); outline-offset:2px}
+.fam h3{display:flex; align-items:center; gap:.4em; margin:0 0 2px; font-size:1.02rem}
+.fam .hint{font-size:.8rem; margin:0 0 8px; opacity:.85}
+.fam .zone{display:flex; flex-wrap:wrap; gap:7px; min-height:44px}
+.fam input.fname{font:inherit; font-weight:800; font-size:1rem; border:0; border-bottom:2px dashed var(--ink); background:transparent; width:100%; padding:2px 0; color:inherit}
+.chip{
+  border:2px solid var(--ink); background:#fff; border-radius:999px; padding:.3em .85em; font-weight:700; font-size:.95rem; cursor:grab; touch-action:none; user-select:none; -webkit-user-select:none;
+  box-shadow:2px 2px 0 var(--ink); line-height:1.25;
+}
+.chip small{opacity:.7; margin-left:.3em; font-size:.75em}
+.chip.sel{outline:3px solid #2f6fc4; outline-offset:2px; background:#fff3d6}
+.chip.dragging{opacity:.3}
+.chip.ghost{position:fixed; z-index:1000; pointer-events:none; transform:translate(-50%,-50%) rotate(-4deg) scale(1.08); box-shadow:5px 6px 0 rgba(43,42,51,.5); cursor:grabbing}
+body.is-dragging{cursor:grabbing}
+.tools{display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; align-items:center}
+
+/* bilan */
+.sentence{font-size:clamp(1.1rem,2.6vw,1.4rem); font-weight:700; margin:.4em 0 1em}
+.sentence mark{background:#ffd86b; padding:0 .25em; border-radius:6px}
+.bars{display:grid; gap:12px; margin:8px 0 6px}
+.barrow{display:grid; grid-template-columns:minmax(160px,230px) 1fr; gap:6px 14px; align-items:start}
+.barlabel{font-weight:800; display:flex; gap:.4em; align-items:center}
+.bartrack{background:#f1ede2; border:2px solid var(--ink); border-radius:999px; height:22px; overflow:hidden}
+.barfill{height:100%; border-right:2px solid var(--ink); width:0; transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.barchips{grid-column:2; display:flex; flex-wrap:wrap; gap:6px; margin-top:-2px}
+.barchips span{font-size:.85rem; font-weight:700; border:1.5px solid var(--ink); border-radius:999px; padding:.1em .7em}
+.first{display:inline-block; font-size:.78rem; background:var(--ink); color:#fff; border-radius:999px; padding:.05em .7em; margin-left:.4em}
+.react-sum{display:grid; gap:6px; margin:6px 0 0}
+.react-sum div{font-size:1rem}
+.react-sum b{margin-right:.3em}
+details.more{margin:10px 0; border:2px dashed var(--ink); border-radius:14px; padding:8px 12px; background:#fffaf0}
+details.more summary{cursor:pointer; font-weight:800}
+.pick-chips{display:flex; flex-wrap:wrap; gap:7px; margin-top:10px}
+.pick-chips .chip{cursor:pointer; touch-action:manipulation}
+.pick-chips .chip.on{background:#ffd86b}
+.mine{display:flex; flex-wrap:wrap; gap:7px; margin:8px 0}
+.mine .chip{background:#ffd86b; cursor:default}
+.q-block{margin:16px 0}
+.q-block label{display:block; font-weight:800; margin-bottom:6px}
+textarea{width:100%; min-height:84px; font:inherit; border:2px solid var(--ink); border-radius:14px; padding:10px 12px; background:#fffdf8; resize:vertical}
+.section{margin-top:26px; padding-top:18px; border-top:2px dashed #cfc5ae}
+.print-only{display:none}
+
+@media (max-width:640px){
+  .barrow{grid-template-columns:1fr}
+  .barchips{grid-column:1}
+  #stepper .who{margin-left:0; width:100%}
+}
+@media print{
+  @page{margin:14mm}
+  body{background:#fff; background-image:none; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+  .no-print, header.top, #stepper{display:none !important}
+  .print-only{display:block}
+  .card{box-shadow:none; border-width:1.5px; padding:0; border:0}
+  .section{break-inside:avoid}
+  textarea{border:1.5px solid #555; min-height:70px; resize:none}
+  .barfill{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Ce que mes camarades <span class="hl">voient en moi</span></h1>
+      <p class="sub">Chaque élève de la classe a écrit des qualités pour ses camarades. Découvre les tiennes, range-les par familles, et apprends à mieux te connaître.</p>
+    </div>
+  </header>
+  <nav id="stepper" aria-label="Étapes"></nav>
+  <main id="app"></main>
+</div>
+
+<script>
+const DATA = {"q":[["À l'écoute","coeur","Tu prends vraiment le temps d'entendre ce que les autres disent, sans les couper.","On se confie facilement à toi, tu évites des disputes et tu comprends mieux les gens : précieux en amitié comme au travail."],["Accessible","coeur","Les autres osent venir te parler : tu es facile d'accès.","Tu te fais des amis facilement, et on pense à toi quand on cherche de l'aide ou un conseil."],["Accueillant(e)","coeur","Tu fais sentir aux autres qu'ils sont les bienvenus.","Tu aides les nouveaux à s'intégrer et tu crées une ambiance où chacun a sa place."],["Adorable","coeur","Ta façon d'être donne envie de t'apprécier.","Les gens se sentent bien avec toi et te font confiance."],["Agréable","coeur","Ta compagnie est plaisante : on aime être avec toi.","Tu rends les moments à plusieurs plus agréables et tu te fais facilement des amis."],["Aidant(e)","coeur","Tu proposes ton aide sans attendre qu'on te la demande.","Tu es un pilier dans un groupe : on t'apprécie et on te rend la pareille."],["Aimable","coeur","Tu es agréable et poli(e) avec tout le monde.","Tu mets les gens à l'aise, ce qui facilite toutes les relations."],["Altruiste","coeur","Tu penses aux autres et pas seulement à toi.","Tu donnes du sens à ce que tu fais, ce qui compte beaucoup dans les métiers au service des autres."],["Attachant(e)","coeur","On s'attache vite à toi.","Tu construis des amitiés solides et durables."],["Attentionné(e)","coeur","Tu fais attention aux besoins et aux petits détails qui comptent pour les autres.","Tu rends les gens heureux et tu crées des liens forts."],["Attentif(ve)","coeur","Tu observes et tu écoutes avec concentration.","Tu repères ce que d'autres ne voient pas, tu apprends vite et tu fais moins d'erreurs."],["Avenant(e)","coeur"],["Bénéfique","coeur","Ta présence fait du bien autour de toi.","Tu aides ton groupe à aller mieux et à avancer."],["Bienveillant(e)","coeur","Tu regardes les autres sans les juger et tu leur veux du bien.","Tu apaises les conflits et tu donnes confiance aux autres : une force dans tous les groupes."],["Chaleureux(se)","coeur","Tu apportes de la chaleur humaine autour de toi.","On se sent bien avec toi : tu rassembles les gens."],["Compréhensif(ve)","coeur","Tu te mets à la place des autres et tu comprends leurs raisons.","Tu aides à régler les désaccords et tu fais grandir la confiance."],["Délicat(e)","coeur"],["Disponible","coeur","Tu es là quand on a besoin de toi.","Tu rends service, tu t'impliques et on compte sur toi."],["Doux(ce)","coeur","Tu es calme et délicat(e) avec les autres.","Tu apaises et tu inspires confiance, notamment aux plus fragiles."],["Empathique","coeur"],["Encourageant(e)","coeur","Tu donnes aux autres l'envie de continuer.","Tu remontes le moral et tu aides les autres à se dépasser : les bons coéquipiers et les bons chefs font ça."],["Généreux(se)","coeur","Tu partages ton temps, tes idées, tes affaires.","Tu crées des liens forts et tu reçois beaucoup en retour."],["Gentil(le)","coeur","Tu es attentionné(e) et agréable avec les autres.","Tu es apprécié(e) de tous et tu rends le groupe plus agréable à vivre."],["Humain(e)","coeur","Tu fais preuve de sensibilité et de compréhension envers les autres.","Tu rends les relations plus justes, un atout dans les métiers en lien avec les gens."],["Indulgent(e)","coeur"],["Réconfortant(e)","coeur","Tu sais consoler et apaiser les autres.","On se sent mieux auprès de toi : une qualité précieuse dans les métiers du soin et de l'aide."],["Sensible","coeur","Tu ressens fortement les émotions, les tiennes et celles des autres.","Tu comprends les gens et tu perçois les détails : une force dans les métiers humains et artistiques."],["Serviable","coeur","Tu aimes rendre service.","On te remercie, on t'apprécie et tu te sens utile."],["Sympa","coeur","Tu es agréable avec les autres.","Tu te fais facilement des amis et tu fais du bien au groupe."],["Sympathique","coeur","Les autres t'apprécient dès qu'ils te rencontrent.","Tu te fais facilement des amis et des contacts."],["Tendre","coeur","Tu montres de l'affection et de la douceur.","Tu crées des liens de confiance."],["Apaisant(e)","coeur"],["Amusant(e)","coeur","Tu sais faire sourire et détendre l'ambiance.","Tu rends les moments difficiles plus légers, pour les autres comme pour toi."],["Cool","coeur","Tu restes détendu(e) et de bonne humeur.","Tu évites les tensions et tu rends les moments en groupe plus agréables."],["Drôle","coeur","Tu fais rire et tu détends l'atmosphère.","Tu soudes un groupe et tu aides à relativiser les difficultés."],["Enthousiaste","coeur","Tu montres ta joie et ton envie.","Ton énergie est contagieuse et motive les autres."],["Épanoui(e)","coeur","Tu sembles bien dans ta peau.","Tu rayonnes, tu es de bonne compagnie et tu avances avec confiance."],["Gai(e)","coeur","Tu es de bonne humeur.","Tu apportes de la lumière autour de toi."],["Joueur(se)","coeur","Tu aimes jouer et t'amuser, tu gardes ton âme d'enfant.","Tu apprends en t'amusant, tu détends le groupe, et la créativité naît souvent du jeu."],["Joyeux(se)","coeur","Tu rayonnes de joie.","Tu remontes le moral de ton entourage."],["Marrant(e)","coeur","Tu fais rire les autres.","Tu mets de l'ambiance et tu aides à relativiser."],["Optimiste","coeur","Tu vois le bon côté des choses.","Tu rebondis plus facilement et tu donnes de l'énergie aux autres."],["Pétillant(e)","coeur","Tu as plein de vie et d'entrain.","Tu apportes de la bonne humeur et de l'énergie à ton groupe."],["Positif(ve)","coeur","Tu regardes les situations du bon côté.","Tu aides ton groupe à garder le moral et à rebondir."],["Rigolo(te)","coeur","Tu fais rire et tu mets de l'ambiance.","Tu crées de la bonne humeur et des liens avec les autres."],["Souriant(e)","coeur","Tu souris et tu mets de bonne humeur.","Tu donnes une bonne image, tu fais du bien aux autres et à toi."],["Captivant(e)","coeur","Quand tu parles, on t'écoute.","Tu sais intéresser et convaincre un public, à l'oral comme dans un groupe."],["Charismatique","coeur","Tu as une présence qui attire l'attention et entraîne les autres.","Tu peux devenir un(e) leader, motiver une équipe et oser prendre la parole."],["Charmant(e)","coeur","Tu as une manière agréable et élégante d'aller vers les autres.","Tu fais bonne impression et tu ouvres des portes."],["Communicatif(ve)","coeur","Tu sais exprimer ce que tu penses et ressens.","Tu te fais comprendre et tu évites les malentendus : utile dans tous les métiers."],["Conciliant(e)","coeur"],["Convaincant(e)","coeur","Tu sais défendre une idée avec des arguments qui touchent.","Tu peux entraîner les autres : précieux à l'oral comme dans la vie professionnelle."],["Coopératif(ve)","coeur"],["Coquet(te)","coeur","Tu prends soin de ton apparence et de ton style.","Tu t'affirmes et tu soignes l'image que tu donnes, un atout dans les métiers du contact ou de la création."],["Craquant(e)","coeur","Ton côté sympathique plaît aux autres.","Il t'aide à créer facilement des liens, et tu peux le combiner avec toutes tes autres forces."],["Diplomate","coeur","Tu sais dire les choses sans blesser.","Tu aides à régler les désaccords, une grande force pour travailler avec les autres."],["Éloquent(e)","coeur"],["Élégant(e)","coeur","Tu as du style et de la classe.","Tu soignes ta présentation, un atout dans les métiers du contact."],["Esprit d'équipe","coeur","Tu sais faire passer le groupe avant toi.","Presque tous les métiers se font en équipe : c'est une force essentielle."],["Extraverti(e)","coeur","Tu aimes aller vers les autres et parler.","Tu te fais facilement des contacts et tu oses prendre la parole."],["Influent(e)","coeur"],["Persuasif(ve)","coeur","Tu sais donner envie aux autres de te suivre.","Tu peux défendre un projet et convaincre."],["Séduisant(e)","coeur","Tu as du charme et une présence agréable.","Tu mets les gens à l'aise, ce qui aide à communiquer."],["Sociable","coeur","Tu aimes être avec les autres et tu vas facilement vers eux.","Tu te fais des amis et des contacts facilement : très utile pour travailler en équipe et pour te faire un réseau."],["Calme","calme","Tu gardes ton sang-froid, même quand ça s'agite.","Tu rassures les autres et tu prends de meilleures décisions sous pression."],["Discret(ète)","calme","Tu n'as pas besoin de te mettre en avant et tu sais garder pour toi ce qui doit l'être.","On te fait confiance et tu observes beaucoup de choses : une force tranquille."],["Flexible","calme","Tu sais t'adapter quand les choses changent.","Tu vis bien l'imprévu, ce qui est très utile dans la vie professionnelle."],["Humble","calme","Tu reconnais tes limites et tu ne te vantes pas.","Tu continues d'apprendre et on aime travailler avec toi."],["Modeste","calme","Tu ne te vantes pas, même quand tu réussis.","On apprécie de travailler avec toi et tu continues à progresser."],["Naturel(le)","calme","Tu es toi-même, sans faire semblant.","Les gens te font confiance parce que tu es sincère."],["Paisible","calme","Tu apportes du calme autour de toi.","Tu apaises les tensions et on aime ta présence."],["Pondéré(e)","calme","Tu réfléchis avant d'agir et tu gardes la mesure.","Tu prends de bonnes décisions et tu apaises les tensions."],["Posé(e)","calme","Tu gardes ton calme et tu réfléchis avant d'agir.","Tu prends du recul et tu rassures ceux qui t'entourent."],["Réservé(e)","calme","Tu prends le temps d'observer avant de te lancer, et tu ne parles pas pour ne rien dire.","Tu réfléchis, tu écoutes beaucoup et tes mots ont du poids ; beaucoup de métiers ont besoin de personnes posées et attentives."],["Sage","calme","Tu fais preuve de bon sens et de recul.","Tu évites les conflits et tu donnes de bons conseils."],["Serein(e)","calme","Tu restes tranquille et confiant(e) face aux difficultés.","Tu prends du recul et tu gères mieux le stress."],["Simple","calme","Tu es naturel(le), sans prétention.","Tout le monde se sent à l'aise avec toi."],["Tranquille","calme","Tu gardes un rythme posé et sans stress.","Tu apaises les autres et tu gères mieux la pression."],["Zen","calme","Tu gardes la tête froide et tu relativises.","Tu gères mieux le stress et tu rassures les autres."],["Ambitieux(se)","energie","Tu as envie de te dépasser et de viser haut.","Tu te fixes des objectifs et tu avances pour les atteindre."],["Assertif(ve)","energie"],["Audacieux(se)","energie"],["Aventureux(se)","energie"],["Combatif(ve)","energie","Tu ne lâches pas facilement.","Tu surmontes les obstacles et tu réussis ce qui paraissait difficile."],["Confiant(e)","energie","Tu crois en toi et en tes capacités.","Tu oses essayer, te lancer et rebondir après un échec."],["Courageux(se)","energie","Tu fais face même quand tu as peur ou que c'est difficile.","Tu oses défendre une idée, te lancer et relever des défis."],["Décidé(e)","energie","Tu sais ce que tu veux et tu passes à l'action.","Tu avances sans te perdre dans les hésitations."],["Déterminé(e)","energie","Tu poursuis ton objectif malgré les difficultés.","Tu vas au bout de tes projets : c'est ce qui fait réussir."],["Dynamique","energie","Tu as de l'énergie et tu passes à l'action.","Tu motives les autres et tu fais avancer les projets."],["Endurant(e)","energie","Tu tiens dans la durée, même quand c'est long.","Tu vas au bout des efforts, en sport comme dans le travail."],["Énergique","energie","Tu as beaucoup de punch.","Tu entraînes le groupe et tu ne te décourages pas."],["Engagé(e)","energie","Tu t'investis pour une cause ou pour ton groupe.","Tu donnes du sens à tes actions et tu peux faire changer les choses."],["Entreprenant(e)","energie"],["Ferme","energie","Tu sais tenir une position avec calme.","Tu te fais respecter sans agressivité, utile pour diriger ou protéger."],["Fort(e)","energie","Tu as de la force, physique ou de caractère.","Tu peux soutenir et protéger, et tu supportes mieux les efforts."],["Fort(e) au bad","energie","Tu es doué(e) au badminton.","Le sport développe la concentration, la rapidité et le goût de l'effort."],["Fort(e) au foot","energie","Tu es doué(e) au foot.","Le sport collectif développe l'esprit d'équipe, l'endurance et le goût de l'effort."],["Fort(e) au hand","energie","Tu es doué(e) au hand.","Le sport collectif développe l'esprit d'équipe, la rapidité et le goût de l'effort."],["Fort(e) au skateboard","energie","Tu maîtrises ton skate : équilibre, audace et persévérance.","Tu sais retomber et recommencer, une qualité utile pour réussir en tout."],["Hardi(e)","energie"],["Impliqué(e)","energie","Tu t'investis vraiment dans ce que tu fais.","Tu progresses plus vite et tu fais avancer le groupe."],["Spontané(e)","energie","Tu agis avec naturel, sans calculer, et tu dis ce que tu ressens.","Tu apportes de la fraîcheur et de la réactivité : tu oses te lancer et tu sais saisir les occasions."],["Infatigable","energie","Tu gardes de l'énergie, même quand les autres s'essoufflent.","Tu tiens la distance dans les projets longs."],["Investi(e)","energie","Tu donnes vraiment de toi dans ce que tu fais.","Tu progresses et tu fais avancer ton groupe."],["Motivé(e)","energie","Tu as envie de réussir ce que tu entreprends.","Tu avances plus vite et tu entraînes les autres."],["Opiniâtre","energie","Tu t'accroches à ton objectif et tu ne te laisses pas décourager.","Tu vas au bout de projets difficiles : la persévérance fait souvent la différence pour réussir."],["Pugnace","energie","Tu t'accroches et tu ne baisses pas les bras.","Tu vas au bout des défis, en sport comme dans les études."],["Sportif(ve)","energie","Tu aimes bouger et te dépasser physiquement.","Tu gardes la forme, tu apprends la discipline et l'esprit d'équipe."],["Sûr(e) de soi","energie","Tu as confiance en toi et en tes décisions.","Tu oses prendre la parole et agir."],["Vaillant(e)","energie","Tu as du courage face à l'effort.","Tu fais face aux difficultés sans te plaindre."],["Volontaire","energie","Tu t'engages de toi-même et tu prends des initiatives.","Tu avances plus vite et on pense à toi pour les missions."],["Appliqué(e)","travail","Tu fais les choses avec soin et attention.","Ton travail est bien fait et on peut compter sur toi pour aller jusqu'au bout."],["Autonome","travail","Tu sais te débrouiller sans qu'on te surveille.","Tu gagnes en liberté et tu te prépares bien au lycée, puis à la vie professionnelle."],["Concentré(e)","travail","Tu sais te focaliser sur une tâche sans te laisser distraire.","Tu travailles plus vite et mieux : c'est la clé pour apprendre et réussir."],["Consciencieux(se)","travail"],["Discipliné(e)","travail","Tu respectes les règles et tu t'organises.","Tu progresses régulièrement, en classe, en sport et plus tard au travail."],["Efficace","travail","Tu fais ce qu'il faut pour obtenir un bon résultat sans perdre de temps.","Tu gagnes du temps et on aime travailler avec toi."],["Exemplaire","travail","Tu donnes le bon exemple par ta conduite.","Les autres te prennent pour modèle et on te fait confiance."],["Indépendant(e)","travail","Tu sais penser et agir par toi-même.","Tu as confiance en tes choix et tu n'as pas peur de sortir du lot."],["Parfait(e)","travail","Tu fais les choses de manière irréprochable aux yeux des autres.","Ton exigence te fait viser la qualité ; l'important est de t'autoriser aussi à te tromper."],["Planificateur(trice)","travail","Tu sais organiser les choses à l'avance.","Tu évites les mauvaises surprises et tu gères bien ton temps."],["Responsable","travail","Tu assumes tes actes et tes engagements.","On te confie des tâches importantes et tu gagnes en liberté."],["Sérieux(se)","travail","Tu prends tes responsabilités au sérieux.","On peut compter sur toi et tu avances dans tes projets."],["Soigneux(se)","travail","Tu fais attention aux détails et au matériel.","Ton travail est propre et fiable, utile dans beaucoup de métiers."],["Studieux(se)","travail","Tu travailles sérieusement et tu aimes apprendre.","Tu progresses régulièrement, ce qui te donne plus de choix pour ton avenir."],["Travailleur(se)","travail","Tu fournis des efforts pour réussir.","Tu progresses, tu réussis et on peut compter sur toi."],["Adroit(e)","esprit","Tu sais t'y prendre avec précision et finesse.","Tu réussis les gestes précis (sport, bricolage, arts, manipulations) et tu gagnes du temps."],["Astucieux(se)","esprit"],["Brillant(e)","esprit","Tu comprends vite et tu as de bonnes idées.","Tu progresses facilement et tu peux aider les autres à comprendre."],["Créatif(ve)","esprit","Tu inventes des idées et des solutions nouvelles.","Tu trouves une solution quand il n'y en a pas de toute faite : très recherché dans de nombreux métiers."],["Cultivé(e)","esprit","Tu t'intéresses à plein de sujets et tu apprends sans cesse.","Tu comprends mieux le monde et tu as de quoi nourrir toutes les conversations."],["Curieux(se)","esprit","Tu as envie de comprendre et de découvrir.","Tu apprends tout au long de ta vie et tu repères plus facilement ce qui te passionne."],["Débrouillard(e)","esprit","Tu trouves des solutions même sans mode d'emploi.","Tu t'adaptes vite et tu ne restes pas bloqué(e) : utile dans toutes les situations."],["Fin(e)","esprit"],["Habile","esprit","Tu réussis avec adresse ce que tu entreprends.","Tu fais gagner du temps et tu trouves la bonne méthode."],["Imaginatif(ve)","esprit","Tu inventes des idées, des histoires, des mondes.","Tu trouves des solutions originales et tu sais créer."],["Ingénieux(se)","esprit","Tu trouves des idées astucieuses pour résoudre un problème.","Tu inventes des solutions malines, très recherchées dans les métiers techniques."],["Innovateur(trice)","esprit"],["Inspiré(e)","esprit"],["Intelligent(e)","esprit","Tu comprends vite, tu réfléchis et tu relies les idées.","Tu apprends plus facilement et tu peux aider les autres à comprendre."],["Intuitif(ve)","esprit"],["Inventif(ve)","esprit"],["Malin(e)","esprit","Tu comprends vite les situations et trouves la bonne astuce.","Tu sais te débrouiller et trouver des solutions rapides."],["Original(e)","esprit","Tu as ta façon bien à toi de voir et de faire.","Tu proposes des idées que personne n'a eues, très précieux dans les métiers de création."],["Philosophe","esprit","Tu te poses de grandes questions et tu prends du recul.","Tu réfléchis avant d'agir et tu aides les autres à voir plus loin."],["Rusé(e)","esprit","Tu sais trouver des astuces pour t'en sortir.","Tu te débrouilles dans les situations compliquées."],["Courtois(e)","valeurs","Tu es poli(e) et respectueux(se) dans ta façon de parler aux autres.","Tu inspires le respect et tu rends les échanges agréables, à l'école comme au travail."],["Digne de confiance","valeurs","On peut te confier un secret ou une mission.","On te donne des responsabilités, et la confiance ouvre beaucoup de portes."],["Direct(e)","valeurs","Tu dis les choses clairement, sans détour.","Tu fais gagner du temps et on sait à quoi s'en tenir avec toi."],["Droit(e)","valeurs","Tu es honnête et tu respectes tes principes.","Tu gagnes le respect des autres et tu sais t'opposer à l'injustice."],["Écolo","valeurs","Tu te soucies de la planète et de l'avenir.","Tu agis pour un monde meilleur, ce qui compte de plus en plus dans les métiers de demain."],["Équitable","valeurs"],["Fidèle","valeurs","Tu restes loyal(e) envers tes amis et tes engagements.","Tes relations sont solides et durables."],["Franc(he)","valeurs","Tu dis ce que tu penses avec honnêteté.","Les gens savent que tu es sincère, et tu aides les autres à progresser."],["Honnête","valeurs","Tu dis la vérité et tu agis correctement.","On te fait confiance : c'est la base de toutes les relations."],["Intègre","valeurs","Tu restes honnête, même quand personne ne regarde.","Tu gagnes un respect durable et des responsabilités."],["Loyal(e)","valeurs","Tu tiens ta parole et tu ne trahis pas.","Tu as des amitiés solides et on peut compter sur toi."],["Poli(e)","valeurs","Tu respectes les règles de politesse.","Tu fais bonne impression et tu rends les échanges agréables."],["Respectueux(se)","valeurs","Tu considères chacun avec égard.","Tu gagnes le respect en retour et tu fais régner un bon climat."],["Vrai(e)","valeurs","Tu es authentique, tu ne triches pas.","Les autres savent que ce que tu montres est sincère."]],"e":{"52e811df1f12bd0b5058":{"s":"1ZJBA/HWTIcQlMY4PHNH+Q==","i":"6gySKql7ehn0XNQk","c":"ciDDKXO6L1pcMpNHnFQgQWXAnLHyfLmWTJ0Fxjr+S6rFqI4ieLyP5Af/b7wC2Li4Xcf2PncQj4DRRfj2NG6H/JnyL2G3Byo3dDdqZ5pK+RXGIjqx6BQK1fkQL0AIFuz5PY09EwlWPK1ynITBzlwG+dIY9BXuf5bhTRj1a+wIMFbdJ6FBlxmEKA9CRYYT0gaO2fJQqr9qZxA94lzlIQ=="},"2d7adb8879db5aa08d84":{"s":"voBAjzbZ1Z/zrQjWLudDGA==","i":"d0CLuowHSpS5YP7C","c":"4uNEk4Yal7mcVGkfs79twhYm6AEl95m2biiH8A/mLAf7y2xHQw1VneYfqL/vSFZF/VrCOSZuTp8JnygDYXO53o4tytjiSEOemLN8bOTpreQkAQT2/0s9zKK5plEGuqGQOTJ5fvy5cOxZpNeCnw8T6h0rxLd/4Ojb2xEonQcKiItqrugr0xmyriir0juHEiz4ufu2JSRhz9lOZjDXVev2725RlP+hSTJJxwKttG+O0JzObw=="},"4c483c53eeb684bcf723":{"s":"KM6PauriQiL0iHO5XsLg8A==","i":"eyHSiDzfObK+kspI","c":"/+oCP+98V1htb1flg0Fs2BrTa6XHDzGdh5iSy5MxPL8azbKCCiMxGM2dC//n7DoYLjei7bK7oWPsKWmom7lcxWeIOqVLt63XqEx8T8RNMSnJrb2jm9FwsSlKND+Elws2zq2CeeLBwb+PZ0LJucFttNCva94ybJGb1hCguVsfgIcpVQ+QlYmCK8WILYfZxiMXFTwNk6aDKjdYGVNW0PN0mZcrvlZRsx2qhSDK+snryJ6wjUWd6Z3//Cs="},"8ed4082433e4f56a2ea4":{"s":"EexjAxk8nFdP6eqDqJ7Sgg==","i":"TGSeWTft4ulEgUSx","c":"fK7GNVTwyoa/+nqCBrr06/CxgrpSibHpIru0l/EK9qwq3sqXVeAhwXGLTuq9b3p+/s2MuzkpXfMJq6TxCi0xhe1cxD+TPeGkMd1fooGQakW615xytYNyzTdUaSE1tTK3VCsLK+ApjUvnxggFN4U7pKCSztfLywCC92ttNZlt1XCbyVqH/gwC1O7ub+lG6fq7NxzPgRVrTkTKU03DdefgQK4k5ji5VglYXO4z"},"5bb639bce27e48922641":{"s":"3Zg7HxGSjQ79mk0wc/zx5w==","i":"1GIm/WzFddQV6TaT","c":"as/5FbGNiZs/KqubZrQrivE0JIkfjTBaQKEGxG8cq76JIaRFwBk/UJZoi8UUNf3AVSMYwWmzLvZrWJIa+nOFkJUvK7SnkaE1tE0x0mFKKFWxbuJtb4qLHnEyBVuA6M6vGUBKsAXBvyMLeasqspm5FbZdDBCIIfVpnWEa9+WUtFpDQfmm4lDQZELemGT9jAJoaaS4OJXBuvhZLjIdoA+Ogro/2QerRoArNSB9mv/SGm2Wag=="},"629714333e8c8f4cdaa1":{"s":"Bmt8bv0orbc/8iLVGz3tcw==","i":"GUqdK0S0ePh30oIJ","c":"cZuWEQvz8gTLDRuLW1/bxd94LpIRlKIkXRCilNUOT+UfNG8IB9Sh1ZFOYC4o3BjUqIi+YuTsXTWaYdNe83nHtfSX0K3b0iT3uHbleXCfIBB4oGTEen018QYOfAfYFIR+SoYZpQRiInQvnv6qGogLblJIlZ9ZOqeWulpgHYb3zi4CDNcEOQ=="},"9780459258a2fac9ab21":{"s":"cfmd+CepLZphwrCKcS2YrQ==","i":"SxRnj/Z5rtPlcxvt","c":"+qrGi7LCSEoEeueAkJ2V01an33KtBpXw4XSXXovnw6JW193rsULqErR3P0xL+51aY5CHeEZtKLbNZQtntfMEA9lWhhTZO8nH1NbZQiS5b/tBYQCE9aFkh8uOnTsXnSZIZaF3vvocEgQMNOv7h3UwrhlOxa1RGqDqO6WE8deeVzqY2LkrBCE55NBEC4X4ZxwW0UrzgewYL/7NbqpQt6rUbu3p4+2wO+c0GhoqqTfk2af69cOfjVy7byShGKgrKw=="},"064bc3de7b987d45b2bd":{"s":"B7lJrsMvfTFNq4ZAwyScjg==","i":"1yYyAUYUZblr/7Ju","c":"KjrTvPQsiOLdPAhgmYBl7CTEkEirGCf3NLTfnsvKe4LThNZupmCzT/UzLG2mntNIVXVQHx4OGJ0mPXUGe41E4lxTdbGksGOs5LmMDDCoW1nvoKQUGXgRMEAWMklUYtVyihjQ1owtndSvROFb//6NWlXoQj3YUUi80CggwV6qOSpseo80tsks96QpvwAYretYP3ckJ6hT0Q=="},"79890bfb042d6faad997":{"s":"GXTgJuqcveuUHjAib+kEqA==","i":"tTTMSKexOov7Hj46","c":"HicgPabbcqGL4hn6M0v5mv4fweOl/pTtSSG3TCMoMQl17yyhzUsB7p9x/wY7kVDF/u8SVDSbO8FmrYHSlPjWVf+3zqH+A4QrPyXrLC77Hsr6LWMAzjNT+ASZbnCe+MauXx9pj2rOjZr/2OZpeHgAiw=="},"39abac91fa69164c1225":{"s":"0+D31Mxwb1epRllm3L/gGQ==","i":"NgP6/MimMJASK3Qm","c":"neISwqS4d6P6Qi6wrSLF8vPsFGxsXM0pCCja1qgMkfeazj6odDLw2hk0pBwtJb10SJYKy1to9GOtb7q5cWyWCOfaMjZTfl+AmqrjwDcbvCgGlrW17+8IQlpZJxfOIJStDH2ci74T3eINZteSDirahhvpe1r7Wzr2Ip/HGBFlqNX6DD0XFLnXcDKdxdnjPl0yKJN6tRoWgrSSA4S4mHPop9iMb3lkxFxjgJh+"},"a7aa440cebd3805bdc8d":{"s":"tjRHqHo2oSvnri0MkI4S9w==","i":"00YKGJs1+hTgbDWn","c":"2rfUgLhZw8z008Lb0sVOCkcpdPYO0ISBklQGHcebqECRAI3GMkbV4YA+o2bpyzbR7rORuxxX+izPU3oTcov+fMyLIsMyL91KFmUQtWzdiLBNAYsoNbhBDWCadiyA5Vho2YIWNkeOZqW+amD+3Cdb+Vfj2dsnM8TaPD3zr4w3iMRZ0QjvvVpENmyw1ffT/cjDEm/Qe1j+6Gq4YtEuko0="},"4c53b316b1b88f09e86b":{"s":"RqPzdJcwDMpbR1M7bvwOLQ==","i":"cvTc9xXL299n35An","c":"M46cqHBNXoQPxpFWEIptZViiMicttntYucm9j7lnnd+TVAHQvK2bItvBPG+Pad5Dm/yzHSqurRpVzVfyHFAjvOViFBYQhnIf4y14xYH1EeK4To8dn7qQE2n9cA4HJwPd+nLHNjW5+w18cw1V3n9wQQzwZKM6/ycxoi/cNLLlmEfSLWzxhrgjz/BHcXvzDYsI"},"bbbce9c1aa85e6648897":{"s":"WLDzbQ9kZApyojhTWzaE6Q==","i":"gCyDZhkx4til0hsP","c":"/nIBILvF70S+mVPKhV6RkBeurLvbnww+9wyosyktPsbmFaMgRH1Knj44aTHMLZNe6IsuWgdBUyB1LFs7wnjjX7IMSOkOe8isSdfE7dG+G+Z+MmbQVx6oR09inOU11mVeZs6KwynHoJGZmVauFLvIlsMN7pyIDD+6ndOlspOLwgslEX+udDxfxwtBTq3riiJfDoutR6c="},"687581bcd5e2b8757bd8":{"s":"gCKLCTagjW6FX2YU13WiXg==","i":"RU7yXxuRNIG4mSh6","c":"D6nNN1h1ATN6Rdg9mxruKd36nG9/mXxkzfcwtBs3oak7ngdLQWC6w1kJs6tm0Cb/lq9tXIVx49lpRn6RrRSlFvkt/gUl08mCMt8tVxGB4+Rg+GKOoxn7qf0AQdmrLQDHVxVLnZBPdWx9Kpqqp2swcWknqw16T68Pix7tzhPV0+Q1vmqFyKJPgVu9g/t/W/a1ueyDawLgu15enB65X8vZpReH/eTCyEP62P1v2IfuMhpCr8V8CyE7hhiFnBVjMM0="},"d10281204152ad221969":{"s":"H87auC5G+0T7MJzZmW+Mvg==","i":"Icsdco23VtgyWiUu","c":"+m9QuS6YIYstGpxRuT2QdbKGxxEQS0T6ahfU//8LVdr089cTGWV/GBUChDsYCy1gasEjCCCRVFgoEqryxpx1p0q8XtGevOBBEhkczAI+tgZFws+LeQlmlDlifhKMXNg2sWCDN1TOgK3G5GChe35ayeCs4QybUCh/kO3FSx8KHwpOozOygghkfrREqt6i2fGjzGNhIsleDLFdMOGO6wRR6E3K"},"b2b24eb7070b7608ce37":{"s":"ITOsMJE/MvOkJNOElv568A==","i":"iC048QQm3b4QNNks","c":"dcXdKqQDgL3RXpLnRTK47BRAbd/VoP2U3MJlEzu5dn600SFVA69ARbohq5tikTQRulPXTubWM5QKiQXp6SvOYuuDFVSGgcsVMR4cT7Ns5fKhHB0IZ3750XgVVpnpTXkoMT9ZqT8fhZIYHJvzK1a5Z7mgwfg0BO1CLNdC1FQyV6yqTgfYz/6sqY+MaZje4cO8bWCSd6r16sB1m2YK/Vb0yN4sR7EPSLJP7RnJw6k6tDvSoBM="},"a49f3d980541faa1586d":{"s":"6f67R5GWg4/xp8bHJbCV4g==","i":"KWrQXBsM9xvoVRyW","c":"6r9IMF4hciYJRaWvJepnf8wXSwtfyLGna6qkEeSXfsc52FG1h2Gdrj6p+3lInjYLFVoBn1AAt0gF+Z7wUaa1ZQc8uashT+C1iAiUhbIGfSIzbzSSyb/KPHtQymYpVu3LQ2hQHRuGAEfXFmvUS+HijW3S3vvgtUIkB6voGLVjG3O268/9UymDjNsGK6VEgxt02Et9N+TzXYfGJqHly1xE+w=="},"994e72107a7d870bb89f":{"s":"ZPITvXu4omntN7fVVVUiZg==","i":"NVcwPkbzvXDByPO4","c":"bE1o4uTAQktqsKWu1Ip67fqWQS9olpS84s+/lP0SnAGB1RZuAf660jKZfRAIJ5DK7vDYAwOSHfrK46/cD52NuoyoeAFdJFDZL/M10YN3KYAvSSLnja5jEohNwEZcB5wEu1MbnmZ0ZA0NFqgaaTQCgiTeRtMwEnF1PQ3YKDTlorvhynPMgeh2nATEamRIKzHDeHG3Py1vfrQFRgL4M8GE7Q=="},"92148443276f6f1e06fa":{"s":"IQ90H5tYRf1dc5pbZWpsdA==","i":"LugK8ggilpvRRZ56","c":"Ja87fcRQintOdXu+IIvbF6Crd+/UhDk6dI+xgAlRxNmI6YimdHdGjrq0ljRJLyUC9wUZTng1l3zTvrc11TeI+yuO43eEtlwhq9NMT2oq4bscXBft/rWloFSfaBP+T7l4dOEIJ3vW3dvqJB7Eek3CNPnompMMOYCPh55z1Wyd7ApkEYnCh8PXyA=="},"accebdb1e923a08ff60c":{"s":"6AAUXe6kRtybRrEF0uJUfg==","i":"4AroxTenwBpj33gx","c":"j/m15trKb4EeO+QZTvvsTHg2SJFtQMfmBQtc9P3VGZPrBZtpRxrVMbzEK+PJDGQ/aWHGKdHHFPtjkCfHyPWIdrd3vGLjkpO6/hRPSpt0dXwuHwJDQ7j38qwLSn3umW6RJW4Rqguf6W012Co3juUK936jd3BcPj8GSu+aWWT8Yg=="},"44e2a106a6ac0a5bfaa9":{"s":"kPEyTqBYzjP4ShmO5tZMvQ==","i":"Mg+EvMDJci/WBcAC","c":"VbqJr6KHwBunvXuooBujmU0a1k4FKbb8l3L4dDskpNDaZPKlaAVDahAQutL7Hjytuc/FEjBeKV4POPwh+SgQurzNOnAVyYonor91Im1qGnoSKo2QFRSHnR8LF3q0Sq/rgRDyYJZpyLESj9FbnB2pfNZM+AJXBr7e39xkxOOzdYxN9RD8HLzFXpTz9w5sFwNeWjfFu/3upB/V3+UDmIfbROtRy8v1Kcp+5lumSQCPe7uQMQ=="},"a87dfddb2edaf66f0bf6":{"s":"gF49G4ZLyr4X2GrHa2PoBQ==","i":"juUi1G6KABSUXJR8","c":"Ud3v+LtnaJhsdUug2LUOcqEUZBWewjXbLmshALJB7IXRIWq05Pm6H7aq/GgrFCgQHUDXRCB7i1SpqCJYxWWoJoS1J6aAo50cqhNwyWP4gamIl4w/vkmWipH5rp9tbPKNV+Z/WgKlVfNeovMU1t6tC/zNnEPqW0U9viRIs3OczmLmOjw/XxygsUqMOtVQtVkR6pyUS2xcS2YBqyRN00Nl2RkIrgm+"},"9a4435506c9a2356f249":{"s":"Wz+GVwifFu2KyZa7tO6r/A==","i":"mwfJaKG6dS532+oD","c":"CqCliqdCX3XO5KZ6sJGGrElq1EXU8f4gZv5cjYQIUBn41nkhyh6BsQabeGqszZNIwEQbQCgqE1GbEis0oj3p2JHfM4tnmzTDBC7miQIYXrzudsGIUjDep6rEZvtRm7MuFmvgdW6EPekrCFBu9rSGbr8Ftt50QhRdsKOv+A1T0cLzBW2H2IAO3/1rCqVa7+k58wQv/+u6NvzKQvGrkUnMNiPnhQdmfLEIZo4a+5F8ifv/xht2aL5i3lT4aZfeYsohPtrXdQ=="},"a334cb9135385e21f78f":{"s":"sjF0/uBdyiA7LEXBVcm/Lg==","i":"PWmp+BUsDwjke/n7","c":"sVXZ9PLFeKFtNJEW+FYS3zJupTCDsU93qZs3rE3s/7FTrf6IF3V0Fv+iXM3X8aT8CM4x2w/Xwyw/f9D6BksRRhEdtMo1y2lKTZPK/dECfHrYvFwIZ8FKuiCvv2iLsBcpmGAPghiddDh6AT+EkbiFzFFwLxJjTlz+CgK6SSvmLG9yRs8nWV9ZGJAoC5IEqMxSeWLPr9jk5FGxtl5RxzNM1Q=="},"f67db04213cffaa7116f":{"s":"Dd3rdNQPdzZZjm7vRrab7A==","i":"4Zpg3cAZ1VYxyduH","c":"DzIym/dKmEXVd5JtmOVvHUPPBaNWzCV9X8KlJBZE/KMZ6dNhiV8qiT0SkJM8h8Zfo+FmxSWrKCkq9BFYZ6yxz1iVwE3MbPs10zdJS8VrOI9dzXMvdfInIao4ds7JGqJ9BQZumypV3TEsBOw/yzpP+FtAr3rSxi3nDKYQE/juhQb9LfJXML06p+/RQgSVfb12EUzdGPUcBM+JY2qMN0w1"},"577c2065c367897bbee0":{"s":"S57CYMqfXmyDci0ayM0oNQ==","i":"fMES7H2YNehDH0y5","c":"7F8r6PkMvtHT+9sesuXiwVvvUinzNyaENlO9iTHNYMYcZSw8iSveJYOUAnnAMs7837jIimZKInKrejp3Ybtdpkdx2DqNvJIrNM/Cwccd6d6w2Nxbxd8Uj5HM2Fg2JmGHBcsNmeM="},"7e3090c1b65a00815bd4":{"s":"C6KVA5e72o6mZFebzP4lnQ==","i":"fWwB1DEv0XcX2i6r","c":"Ttcmic4Y9HdNNcHZVgeB8HZ0C5+7ZIBKKKEsvWAdYaCoiv3ezPBSJptQGgIxnon7Pq5xK18+WkvQKfWMtFUXNWbXlURWVfLOhxo6ct+lkG4/W7hgB3PYKz+u/1SBbtWwg5uXlOUe6RXofqBFMl2wGQeWr1MBpp5Cv8H52qyJhXZ9ELucWnMXpX5Yl1ovWlfq1gGJOuI="},"0e8e9fe602d775b57b86":{"s":"3O5I/nqs7eB8Ha1EStb/6A==","i":"0dx75iSkwbFxhtzO","c":"v32XBCshDqDIOdHGFFk2e3jOVcTON8XUzlyl+UnRmJ5eYU8QpW4L58/Cx9GqnnobGAnSIEI9MSPpjyuWDGTYIB1zbPkY0TIhesCjjd602wMPou2/xdxmKSuH3PM5v3PZXyJroPRvwEX7A9pUqX9+J2YhKK6m6Rxkw14YFbmB2/SewtoqaQKkkdE5CAj9zEbkhaU9pRZPwRiL/671A0BAC8TSpqOKY9kHQ7IcA45BJ7YL2wbGVJr7hvv39J5s6tzSmTrr29Vzfx1K3MIZssR3xILAK3a+wn01kfM2rShd"}},"k":150000};
+</script>
+<script>
+(function(){
+'use strict';
+const KEY='qcm1:';
+const Q=DATA.q; let ME=null;
+
+const FAMS=[
+ {id:'coeur',  name:'Cœur & relations', emoji:'❤️', c:'#F0627A', t:'#7E1A30', bg:'#FDE6EA', hint:'la gentillesse, la bonne humeur, la facilité avec les autres'},
+ {id:'calme',  name:'Calme & discrétion',        emoji:'🌿', c:'#3DB383', t:'#0F4F38', bg:'#DAF1E6', hint:'la douceur, la réserve, la tranquillité'},
+ {id:'energie',name:'Énergie & caractère',       emoji:'⚡', c:'#F57C45', t:'#7A2B0B', bg:'#FFE2D2', hint:'la force, le courage, la détermination'},
+ {id:'travail',name:'Sérieux & travail',         emoji:'📚', c:'#5290E0', t:'#17407F', bg:'#DBE8F8', hint:'la façon de travailler'},
+ {id:'esprit', name:'Intelligence & créativité', emoji:'💡', c:'#25B7CE', t:'#07505E', bg:'#D5F0F4', hint:'la tête, l’imagination, la curiosité'},
+ {id:'valeurs',name:'Honnêteté & valeurs',       emoji:'🧭', c:'#C79A45', t:'#5E430C', bg:'#F3EAD0', hint:'ce sur quoi on peut compter'}
+];
+const PERSO={id:'perso', name:'Ma famille à moi', emoji:'🌈', c:'#8791A1', t:'#333B47', bg:'#E9ECF1', hint:'Invente ta propre catégorie et donne-lui un nom !'};
+const ALLF=FAMS.concat([PERSO]);
+const famById=Object.fromEntries(ALLF.map(f=>[f.id,f]));
+const BUB=[['#FFE9D6','#F6B98B'],['#FCE3EC','#F2A4C0'],['#E6F0FF','#A9C6F3'],['#E8F6E3','#A9D99B'],['#FFF4CC','#F0D26A'],['#EDE6FA','#C3AEEB']];
+const REACTS=[['me','😍','Je me reconnais'],['surprise','😮','Ça me surprend'],['doubt','🤔','Je ne suis pas sûr(e)']];
+
+const app=document.getElementById('app'), stepper=document.getElementById('stepper');
+let st=null, selBubble=null, selChip=null, drag=null, resetArmed=false;
+
+/* ---------- utilitaires ---------- */
+function h(tag,props,...kids){
+  const e=document.createElement(tag);
+  for(const k in (props||{})){
+    const v=props[k];
+    if(v===false||v==null) continue;
+    if(k==='class') e.className=v;
+    else if(k==='style') e.style.cssText=v;
+    else if(k==='dataset') Object.assign(e.dataset,v);
+    else if(k.startsWith('on')) e.addEventListener(k.slice(2),v);
+    else e.setAttribute(k, v===true?'':v);
+  }
+  for(const c of kids.flat(Infinity)){ if(c==null||c===false) continue; e.append(c.nodeType?c:document.createTextNode(c)); }
+  return e;
+}
+function load(name){ try{ const r=localStorage.getItem(KEY+name); if(r) return JSON.parse(r); }catch(e){} return null; }
+function save(){ if(!st) return; try{ localStorage.setItem(KEY+st.name, JSON.stringify(st)); }catch(e){} }
+function fresh(name){ return {name, step:1, react:{}, place:{}, perso:'', notes:['','',''], extra:[], helped:false}; }
+function famName(id){ return id==='perso' ? ((st&&st.perso.trim())||PERSO.name) : famById[id].name; }
+function plural(n,w){ return n+' '+w+(n>1?'s':''); }
+function list(){ return ME?ME.list:[]; }
+function allPlaced(){ return list().every(([id])=>st.place[id]); }
+function scrollTop(){ try{ window.scrollTo({top:0,behavior:'smooth'}); }catch(e){} }
+
+function go(step){
+  if(step===3 && !allPlaced()) step=2;
+  st.step=step; save(); selBubble=null; selChip=null; resetArmed=false; render(); scrollTop();
+}
+
+/* ---------- rendu général ---------- */
+function render(){
+  renderStepper();
+  app.replaceChildren();
+  if(!st) app.append(viewPick());
+  else if(st.step===1) app.append(viewReveal());
+  else if(st.step===2) app.append(viewSort());
+  else app.append(viewBilan());
+}
+function renderStepper(){
+  stepper.replaceChildren();
+  if(!st) return;
+  const steps=[[1,'Découvrir'],[2,'Ranger'],[3,'Mon portrait']];
+  steps.forEach(([n,label])=>{
+    const dis = n===3 && !allPlaced();
+    stepper.append(h('button',{class:'step'+(st.step===n?' on':'')+(st.step>n?' done':''), type:'button', disabled:dis, 'aria-current':st.step===n?'step':false, onclick:()=>go(n)}, h('b',null,st.step>n?'✓':n), label));
+  });
+  stepper.append(h('div',{class:'who'}, '👤 '+st.name, h('button',{class:'btn small',type:'button',onclick:()=>{st=null;ME=null;render();scrollTop();}},'Quitter')));
+}
+
+/* ---------- écran 0 : saisie du code personnel ---------- */
+const enc=new TextEncoder(), dec=new TextDecoder();
+const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const hex=u=>Array.from(new Uint8Array(u)).map(b=>b.toString(16).padStart(2,'0')).join('');
+function normCode(s){ return s.toUpperCase().replace(/[^A-Z0-9]/g,''); }
+async function openWithCode(raw){
+  const code=normCode(raw);
+  if(code.length!==6) return null;
+  try{
+    const idx=hex(await crypto.subtle.digest('SHA-256',enc.encode('idx|'+code))).slice(0,20);
+    const rec=DATA.e[idx]; if(!rec) return null;
+    const km=await crypto.subtle.importKey('raw',enc.encode(code),'PBKDF2',false,['deriveKey']);
+    const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:unb64(rec.s),iterations:DATA.k,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
+    const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(rec.i)},key,unb64(rec.c));
+    return JSON.parse(dec.decode(pt));
+  }catch(e){ return null; }
+}
+function viewPick(){
+  const input=h('input',{class:'codein',type:'text',maxlength:'9',autocomplete:'off',autocapitalize:'characters',spellcheck:'false',placeholder:'ABC-123','aria-label':'Ton code personnel'});
+  const msg=h('p',{class:'err',role:'alert'});
+  const btn=h('button',{class:'btn primary',type:'submit'},'Découvrir mes qualités →');
+  const form=h('form',{class:'codeform',onsubmit:async e=>{
+    e.preventDefault(); msg.textContent=''; btn.disabled=true; btn.textContent='Ouverture…';
+    const r=await openWithCode(input.value);
+    btn.disabled=false; btn.textContent='Découvrir mes qualités →';
+    if(!r){ msg.textContent=window.crypto&&crypto.subtle? 'Ce code ne fonctionne pas. Vérifie-le (6 caractères) et réessaie.' : 'Ce navigateur ne peut pas ouvrir la page : essaie avec Chrome, Safari ou Firefox à jour.'; input.select(); return; }
+    ME=r; st=load(r.name)||fresh(r.name); render(); scrollTop();
+  }}, input, btn);
+  input.addEventListener('input',()=>{ const c=normCode(input.value).slice(0,6); input.value=c.length>3? c.slice(0,3)+'-'+c.slice(3):c; });
+  return h('section',{class:'card'},
+    h('h2',null,'Entre ton code personnel'),
+    h('p',{class:'lead'},'Ton professeur t’a donné un code de 6 caractères. Il ouvre uniquement ta page : tes camarades ne peuvent pas voir tes qualités.'),
+    form, msg,
+    h('p',{class:'note'},'Un doute entre 0 et O, ou entre 1 et I ? Ces caractères ne sont jamais utilisés dans les codes.')
+  );
+}
+
+/* ---------- écran 1 : découvrir ---------- */
+function viewReveal(){
+  const L=list(); const n=L.length, tot=L.reduce((s,[,c])=>s+c,0);
+  const cloud=h('div',{class:'cloud',role:'list'});
+  L.forEach(([id,c],i)=>{
+    const col=BUB[i%BUB.length];
+    const fs=(1+Math.min(c-1,6)*0.14).toFixed(2);
+    const b=h('button',{class:'bubble',type:'button',role:'listitem',dataset:{id},
+      style:`background:${col[0]};font-size:${fs}rem;animation-delay:${Math.min(i*70,1800)}ms`,
+      'aria-label':Q[id][0]+(c>1?', citée '+c+' fois':''),
+      onclick:()=>{ selBubble=(selBubble===id?null:id); refreshReveal(); }},
+      Q[id][0], c>1?h('small',null,'×'+c):null);
+    cloud.append(b);
+  });
+  const reactBox=h('div',{class:'react',id:'react','aria-live':'polite'});
+  const counter=h('span',{class:'counter',id:'rcount'});
+  const box=h('section',{class:'card'},
+    h('h2',null,'Salut '+st.name+' !'),
+    h('p',{class:'lead'},'Tes camarades ont trouvé ',h('b',null,plural(n,'qualité')),' pour toi, citées ',h('b',null,tot+' fois'),' en tout. Plus une qualité est grosse, plus elle a été citée ! Chacune est une vraie force : touche-les pour découvrir pourquoi.'),
+    cloud, reactBox,
+    h('div',{class:'nav'}, counter, h('button',{class:'btn primary',type:'button',onclick:()=>go(2)},'Ranger mes qualités par familles →'))
+  );
+  setTimeout(refreshReveal,0);
+  return box;
+}
+function refreshReveal(){
+  const L=list();
+  document.querySelectorAll('.bubble').forEach(b=>{
+    const id=b.dataset.id;
+    b.classList.toggle('sel', id===String(selBubble));
+    const old=b.querySelector('.em'); if(old) old.remove();
+    const r=st.react[id]; if(r){ const em=REACTS.find(x=>x[0]===r)[1]; b.append(h('span',{class:'em'},em)); }
+  });
+  const box=document.getElementById('react'); if(!box) return;
+  box.replaceChildren();
+  if(selBubble==null){
+    box.append(h('div',{class:'q'},'👆 Touche une qualité pour comprendre en quoi c’est une force, et dire ce que tu en penses.'));
+  } else {
+    const id=selBubble, c=L.find(x=>String(x[0])===String(id))[1];
+    box.append(h('div',{class:'q'},'« '+Q[id][0]+' » — citée '+(c>1?c+' fois':'1 fois')+'. Qu’en penses-tu ?'));
+    if(Q[id][2]) box.append(h('div',{class:'why'},
+      h('div',{style:'background:#EAF7EE'},h('b',null,'💪 En quoi c’est une qualité'),Q[id][2]),
+      h('div',{style:'background:#FFF4D6'},h('b',null,'🌟 Ce que ça t’apporte dans la vie'),Q[id][3])));
+    box.append(h('div',{class:'row'}, REACTS.map(([k,em,lab])=>h('button',{class:'btn small'+(st.react[id]===k?' on':''),type:'button',onclick:()=>{ if(st.react[id]===k) delete st.react[id]; else st.react[id]=k; save(); refreshReveal(); }}, em+' '+lab))));
+  }
+  const done=Object.keys(st.react).length;
+  const cnt=document.getElementById('rcount'); if(cnt) cnt.textContent=done? (done+' / '+L.length+' qualités commentées') : '';
+}
+
+/* ---------- écran 2 : ranger ---------- */
+function makeChip(id,c,famId){
+  const f=famId?famById[famId]:null;
+  const b=h('button',{class:'chip'+(String(selChip)===String(id)?' sel':''),type:'button',dataset:{id},
+    style:f?`background:${f.bg};border-color:var(--ink)`:false,
+    'aria-pressed':String(selChip)===String(id)}, Q[id][0], c>1?h('small',null,'×'+c):null);
+  b.addEventListener('pointerdown',e=>onDown(e,b,id));
+  b.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); selChip=(String(selChip)===String(id)?null:id); renderKeep(); } });
+  return b;
+}
+function renderKeep(){ const y=window.scrollY; app.replaceChildren(viewSort()); window.scrollTo(0,y); }
+function place(id,zone){
+  if(zone==='tray') delete st.place[id]; else st.place[id]=zone;
+  selChip=null; save(); renderStepper(); renderKeep();
+}
+function viewSort(){
+  const L=list();
+  const un=L.filter(([id])=>!st.place[id]);
+  const tray=h('div',{class:'tray',dataset:{zone:'tray'},onclick:e=>{ if(e.target.closest('.chip')) return; if(selChip!=null) place(selChip,'tray'); }},
+    un.length? un.map(([id,c])=>makeChip(id,c,null)) : h('span',{class:'empty'},'🎉 Tout est rangé ! Tu peux voir ton portrait.'));
+  const fams=h('div',{class:'fams'}, ALLF.map(f=>{
+    const mine=L.filter(([id])=>st.place[id]===f.id);
+    const head = f.id==='perso'
+      ? h('h3',null,f.emoji,h('input',{class:'fname',type:'text',maxlength:'32',value:st.perso,placeholder:PERSO.name,'aria-label':'Nom de ta famille',
+          onclick:e=>e.stopPropagation(), onkeydown:e=>e.stopPropagation(),
+          oninput:e=>{ st.perso=e.target.value; save(); }}))
+      : h('h3',null,f.emoji+' '+f.name);
+    const z=h('div',{class:'fam',tabindex:'0',dataset:{zone:f.id},style:`background:${f.bg};color:${f.t}`,
+      'aria-label':'Famille '+famName(f.id),
+      onclick:e=>{ if(e.target.closest('.chip')||e.target.tagName==='INPUT') return; if(selChip!=null) place(selChip,f.id); },
+      onkeydown:e=>{ if((e.key==='Enter'||e.key===' ')&&e.target===z&&selChip!=null){ e.preventDefault(); place(selChip,f.id);} }},
+      head, h('p',{class:'hint'},f.hint),
+      h('div',{class:'zone'}, mine.map(([id,c])=>makeChip(id,c,f.id))));
+    if(selChip!=null) z.classList.add('canDrop');
+    return z;
+  }));
+  const next=h('button',{class:'btn primary',type:'button',disabled:un.length>0,onclick:()=>go(3)},'Voir mon portrait →');
+  return h('section',{class:'card'},
+    h('h2',null,'Range tes qualités par familles'),
+    h('p',{class:'lead'},'Glisse chaque qualité dans la famille qui lui correspond, ou touche la qualité puis la famille. ',h('b',null,'Il n’y a pas de bonne ou de mauvaise réponse'),' : c’est ta façon de les regrouper. Tu peux même inventer ta propre famille 🌈'),
+    tray,
+    h('div',{class:'tools'},
+      h('span',{class:'counter'}, un.length? ('Il reste '+plural(un.length,'qualité')+' à ranger') : 'Tout est rangé ✓'),
+      h('button',{class:'btn small ghost',type:'button',onclick:()=>{ un.forEach(([id])=>{ st.place[id]=Q[id][1]; }); st.helped=true; selChip=null; save(); renderStepper(); renderKeep(); }},'🪄 Besoin d’un coup de pouce ?'),
+      h('button',{class:'btn small ghost',type:'button',disabled:un.length===L.length,onclick:()=>{ st.place={}; selChip=null; save(); renderStepper(); renderKeep(); }},'↺ Tout remettre en vrac')),
+    fams,
+    h('div',{class:'nav'}, h('button',{class:'btn',type:'button',onclick:()=>go(1)},'← Revoir mes qualités'), next)
+  );
+}
+
+/* glisser-déposer (souris + tactile) */
+function zoneAt(x,y){ const el=document.elementFromPoint(x,y); return el?el.closest('[data-zone]'):null; }
+function onDown(e,el,id){
+  if(e.button!==undefined && e.button!==0) return;
+  drag={id,el,x0:e.clientX,y0:e.clientY,moved:false,ghost:null,pid:e.pointerId};
+  try{ el.setPointerCapture(e.pointerId); }catch(_){}
+  el.addEventListener('pointermove',onMove);
+  el.addEventListener('pointerup',onUp);
+  el.addEventListener('pointercancel',onCancel);
+}
+function onMove(e){
+  if(!drag) return;
+  if(!drag.moved && Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0)>6){
+    drag.moved=true;
+    const g=drag.el.cloneNode(true); g.classList.add('ghost'); g.classList.remove('sel'); document.body.append(g); drag.ghost=g;
+    drag.el.classList.add('dragging'); document.body.classList.add('is-dragging');
+  }
+  if(drag.moved){
+    drag.ghost.style.left=e.clientX+'px'; drag.ghost.style.top=e.clientY+'px';
+    const z=zoneAt(e.clientX,e.clientY);
+    document.querySelectorAll('[data-zone]').forEach(n=>n.classList.toggle('over',n===z));
+  }
+}
+function endDrag(){
+  const d=drag; if(!d) return null;
+  d.el.removeEventListener('pointermove',onMove); d.el.removeEventListener('pointerup',onUp); d.el.removeEventListener('pointercancel',onCancel);
+  try{ d.el.releasePointerCapture(d.pid); }catch(_){}
+  if(d.ghost) d.ghost.remove();
+  document.body.classList.remove('is-dragging');
+  document.querySelectorAll('.over').forEach(n=>n.classList.remove('over'));
+  drag=null; return d;
+}
+function onUp(e){
+  const d=endDrag(); if(!d) return;
+  if(!d.moved){ selChip=(String(selChip)===String(d.id)?null:d.id); renderKeep(); return; }
+  const z=zoneAt(e.clientX,e.clientY);
+  if(z) place(d.id,z.dataset.zone); else renderKeep();
+}
+function onCancel(){ const d=endDrag(); if(d) renderKeep(); }
+
+/* ---------- écran 3 : portrait ---------- */
+function viewBilan(){
+  const L=list();
+  const by={};
+  L.forEach(([id,c])=>{ const f=st.place[id]||Q[id][1]; (by[f]=by[f]||{sum:0,items:[]}); by[f].sum+=c; by[f].items.push([id,c]); });
+  const rows=Object.entries(by).sort((a,b)=>b[1].sum-a[1].sum);
+  const max=rows.length?rows[0][1].sum:1;
+  const top=L.slice(0,3).map(([id])=>Q[id][0].toLowerCase());
+  const topTxt= top.length<=1? top.join('') : top.slice(0,-1).join(', ')+' et '+top[top.length-1];
+
+  const bars=h('div',{class:'bars'}, rows.map(([fid,v],i)=>{
+    const f=famById[fid];
+    const fill=h('div',{class:'barfill',style:`background:${f.c}`,dataset:{w:Math.round(v.sum/max*100)}});
+    return h('div',{class:'barrow'},
+      h('div',{class:'barlabel'}, f.emoji+' '+famName(fid), i===0?h('span',{class:'first'},'n°1'):null),
+      h('div',{class:'bartrack'},fill),
+      h('div',{class:'barchips'}, v.items.map(([id])=>h('span',{style:`background:${f.bg};color:${f.t}`},Q[id][0])), h('span',{style:'border:0;opacity:.7'},v.sum+' mention'+(v.sum>1?'s':''))));
+  }));
+  setTimeout(()=>document.querySelectorAll('.barfill').forEach(b=>b.style.width=b.dataset.w+'%'),60);
+
+  const groups=REACTS.map(([k,em,lab])=>[em,lab,L.filter(([id])=>st.react[id]===k).map(([id])=>Q[id][0])]).filter(g=>g[2].length);
+  const reactSum=groups.length? h('div',{class:'section'}, h('h3',null,'Ce que tu as ressenti'), h('div',{class:'react-sum'}, groups.map(([em,lab,l])=>h('div',null,h('b',null,em+' '+lab+' :'),l.join(', '))))) : null;
+
+  const cited=new Set(L.map(([id])=>String(id)));
+  const pool=Q.map((q,i)=>[i,q[0]]).filter(([i])=>!cited.has(String(i))).sort((a,b)=>a[1].localeCompare(b[1],'fr'));
+  const mine=h('div',{class:'mine',id:'mine'});
+  const picks=h('div',{class:'pick-chips'});
+  function drawExtra(){
+    mine.replaceChildren(...(st.extra.length? st.extra.map(i=>h('span',{class:'chip'},Q[i][0])) : [h('span',{class:'counter'},'Aucune pour l’instant')]));
+    picks.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',st.extra.includes(+c.dataset.i)));
+  }
+  pool.forEach(([i,lab])=>picks.append(h('button',{class:'chip',type:'button',dataset:{i},onclick:()=>{
+    const k=st.extra.indexOf(i); if(k>=0) st.extra.splice(k,1); else if(st.extra.length<3) st.extra.push(i); else return;
+    save(); drawExtra(); }},lab)));
+  setTimeout(drawExtra,0);
+
+  const prompts=[
+    'Quelle qualité me ressemble le plus ? Pourquoi ?',
+    'Quelle qualité m’a surpris(e) ? Pourquoi mes camarades la voient-ils en moi, à ton avis ?',
+    'Quelle qualité aimerais-je développer ? Comment pourrais-je m’y prendre ?'
+  ];
+  const today=new Date().toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
+
+  return h('section',{class:'card'},
+    h('div',{class:'print-only'}, h('h2',null,'Mon portrait — '+st.name), h('p',{class:'counter'},today)),
+    h('h2',{class:'no-print'},'Le portrait de '+st.name),
+    h('p',{class:'sentence'},'Mes camarades voient surtout en moi quelqu’un de ',h('mark',null,topTxt),'.'),
+    h('h3',null,'Mes familles de qualités'),
+    bars,
+    reactSum,
+    h('div',{class:'section'},
+      h('h3',null,'Et moi, qu’est-ce que j’ajoute ?'),
+      h('p',{class:'lead'},'Y a-t-il des qualités que tu te reconnais mais que personne n’a citées ? Choisis-en jusqu’à 3.'),
+      mine,
+      h('details',{class:'more no-print'}, h('summary',null,'Voir la liste des qualités'), picks)),
+    h('div',{class:'section'},
+      h('h3',null,'Je réfléchis'),
+      prompts.map((p,i)=>h('div',{class:'q-block'}, h('label',{for:'n'+i},p),
+        h('textarea',{id:'n'+i,placeholder:'Écris ici…',oninput:e=>{ st.notes[i]=e.target.value; save(); }}, st.notes[i])))),
+    h('div',{class:'nav no-print'},
+      h('button',{class:'btn',type:'button',onclick:()=>go(2)},'← Modifier mon rangement'),
+      h('div',{class:'tools',style:'margin:0'},
+        h('button',{class:'btn primary',type:'button',onclick:()=>window.print()},'🖨️ Imprimer / enregistrer en PDF'),
+        h('button',{class:'btn small ghost',type:'button',onclick:e=>{
+          if(!resetArmed){ resetArmed=true; e.target.textContent='Clique encore pour tout effacer'; setTimeout(()=>{resetArmed=false; if(e.target.isConnected) e.target.textContent='Recommencer à zéro';},3500); return; }
+          try{ localStorage.removeItem(KEY+st.name); }catch(_){}
+          st=fresh(st.name); resetArmed=false; render(); scrollTop();
+        }},'Recommencer à zéro')))
+  );
+}
+
+render();
+})();
+</script>
+</body>
+</html>
