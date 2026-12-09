@@ -24,11 +24,28 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 ol{margin:6px 0 0;padding-left:22px}
 li{margin:6px 0}
 .small{color:var(--muted);font-size:.9rem}
+
+.ex h2{margin:0 0 4px;font-size:1.1rem}
+.ex .tag{display:inline-block;background:var(--acc);color:#fff;border-radius:999px;font-size:.8rem;padding:2px 12px;font-weight:700;margin-right:8px}
+.slots{list-style:none;margin:12px 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.slot{display:flex;gap:10px;align-items:center;min-height:52px;border:2px dashed var(--line);border-radius:12px;padding:6px 10px}
+.slot .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.slot.full{border-style:solid;border-color:var(--acc);background:var(--acc2);cursor:pointer}
+.slot.ok{border-color:var(--acc)}
+.slot.ko{border-color:#c0392b;background:#fbeae8}
+@media (prefers-color-scheme:dark){.slot.ko{background:#3a1f1c}}
+.pool{display:flex;flex-direction:column;gap:8px}
+.pool button{border-radius:12px;text-align:left;padding:10px 14px;line-height:1.4}
+.msg{min-height:1.6em;margin:10px 0 0;font-weight:600}
+.msg.good{color:var(--acc)}.msg.bad{color:#c0392b}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.shake{animation:sh .3s}
 </style>
 </head>
 <body>
 <main>
-  <div class="head"><b class="code">323</b><h1>La division d'une vraie cellule<small>Studio Mitose · regarde avant de remettre le scénario dans l'ordre</small></h1></div>
+  <div class="head"><b class="code">323</b><h1>La division d'une vraie cellule<small>Studio Mitose · regarde, puis remets le scénario dans l&#39;ordre</small></h1></div>
 
   <div class="mission"><b>Ta mission :</b> observe bien cette cellule vivante qui se divise. Repère ce qui change dans le noyau, au centre, puis aux deux extrémités de la cellule.</div>
 
@@ -44,6 +61,24 @@ li{margin:6px 0}
       <button type="button" id="back">⟲ 5 s en arrière</button>
     </div>
     <p class="small">Astuce : mets en pause pour comparer avec les cartes A à F de ta fiche.</p>
+  </div>
+
+  <div class="card ex" id="ex1">
+    <h2><span class="tag">Exercice 1 · guidé</span>Remets le film dans l'ordre</h2>
+    <p class="small">Appuie sur les scènes dans l'ordre où elles se passent. Si tu te trompes, un indice t'aide.</p>
+    <ol class="slots" id="s1"></ol>
+    <div class="pool" id="p1"></div>
+    <p class="msg" id="m1" aria-live="polite"></p>
+    <div class="row"><button type="button" id="r1">↺ Recommencer</button></div>
+  </div>
+
+  <div class="card ex" id="ex2">
+    <h2><span class="tag">Exercice 2 · sans aide</span>Reconstitue le scénario</h2>
+    <p class="small">Même film, autres légendes. Place les 6 scènes, appuie sur une case pour la retirer, puis vérifie.</p>
+    <ol class="slots" id="s2"></ol>
+    <div class="pool" id="p2"></div>
+    <p class="msg" id="m2" aria-live="polite"></p>
+    <div class="row"><button type="button" id="c2">✔ Vérifier</button><button type="button" id="r2">↺ Recommencer</button></div>
   </div>
 
   <div class="card">
@@ -68,6 +103,74 @@ li{margin:6px 0}
   document.getElementById('back').addEventListener('click',function(){
     v.currentTime=Math.max(0,v.currentTime-5);
   });
+})();
+
+(function(){
+  var E1=[
+   {t:"Le noyau est visible. L'ADN copié est déroulé en pelote lâche.",h:"Au tout début, la cellule ne se divise pas encore : on voit son noyau."},
+   {t:"Le noyau a disparu. Des chromosomes doubles apparaissent.",h:"Les filaments d'ADN s'enroulent : les chromosomes deviennent visibles."},
+   {t:"Les chromosomes doubles sont alignés au centre de la cellule.",h:"Avant de se séparer, les chromosomes doubles se placent au milieu."},
+   {t:"Chaque chromosome double s'est séparé : des chromosomes simples partent vers les pôles.",h:"Les chromosomes doubles se coupent en deux et migrent."},
+   {t:"Un exemplaire de chaque chromosome est arrivé à chaque pôle. Une membrane se forme.",h:"Les chromosomes simples ont fini leur voyage."},
+   {t:"Deux cellules, chacune avec son propre noyau.",h:"C'est la fin du film : il reste à séparer les 2 cellules."}];
+  var E2=[
+   {t:"Cellule-mère : l'ADN est copié et déroulé dans le noyau"},
+   {t:"Le noyau disparaît, les chromosomes doubles apparaissent"},
+   {t:"Les chromosomes doubles se placent au centre"},
+   {t:"Les chromosomes doubles se coupent en deux"},
+   {t:"Les chromosomes simples sont aux pôles de la cellule"},
+   {t:"Deux cellules-filles identiques se forment"}];
+  function shuffle(a){var r;do{r=a.map(function(_,i){return i}).sort(function(){return Math.random()-.5});}while(r.every(function(v,i){return v===i}));return r;}
+  function make(items,ids,guided){
+    var sl=document.getElementById(ids[0]),pl=document.getElementById(ids[1]),ms=document.getElementById(ids[2]);
+    var seq,order,done;
+    function msg(t,c){ms.textContent=t;ms.className='msg '+(c||'');}
+    function draw(res){
+      sl.innerHTML='';
+      for(var i=0;i<items.length;i++){
+        var li=document.createElement('li');li.className='slot';
+        var n=document.createElement('span');n.className='n';n.textContent=i+1;li.appendChild(n);
+        if(i<seq.length){
+          li.classList.add('full');
+          if(res){li.classList.add(seq[i]===i?'ok':'ko');}
+          var t=document.createElement('span');t.textContent=items[seq[i]].t+(res?(seq[i]===i?'  ✔':'  ✘'):'');li.appendChild(t);
+          if(!guided&&!done){(function(k){li.addEventListener('click',function(){seq.splice(k,1);draw();msg('');});})(i);}
+        }
+        sl.appendChild(li);
+      }
+      pl.innerHTML='';
+      order.forEach(function(k){
+        if(seq.indexOf(k)>-1)return;
+        var b=document.createElement('button');b.type='button';b.textContent=items[k].t;
+        b.addEventListener('click',function(){pick(k,b);});
+        pl.appendChild(b);
+      });
+    }
+    function pick(k,b){
+      if(done)return;
+      if(guided){
+        if(k===seq.length){seq.push(k);draw();
+          if(seq.length===items.length){done=true;msg('Bravo ! Le scénario est dans l\'ordre. +6 XP pour ton équipe.','good');}
+          else msg('✔ Bien vu, scène suivante !','good');
+        }else{
+          b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');
+          msg('Pas encore. Indice : '+items[seq.length].h,'bad');
+        }
+      }else if(seq.length<items.length){seq.push(k);draw();msg('');}
+    }
+    function reset(){seq=[];order=shuffle(items);done=false;draw();msg('');}
+    reset();
+    return {reset:reset,check:function(){
+      if(seq.length<items.length){msg('Place d\'abord les 6 scènes.','bad');return;}
+      var ok=0;seq.forEach(function(v,i){if(v===i)ok++;});
+      draw(true);done=true;
+      msg(ok===items.length?'Parfait : 6 scènes sur 6 ! +6 XP.':ok+' scène(s) bien placée(s) sur 6. Revois la vidéo puis recommence.',ok===items.length?'good':'bad');
+    }};
+  }
+  var a=make(E1,['s1','p1','m1'],true),b=make(E2,['s2','p2','m2'],false);
+  document.getElementById('r1').addEventListener('click',a.reset);
+  document.getElementById('r2').addEventListener('click',b.reset);
+  document.getElementById('c2').addEventListener('click',b.check);
 })();
 </script>
 </body>
