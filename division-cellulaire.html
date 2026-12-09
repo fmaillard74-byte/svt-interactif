@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>323 · La division d'une vraie cellule</title>
+<style>
+:root{--bg:#f7f5ef;--ink:#1f2a44;--muted:#66708a;--card:#fff;--line:#e4dfd2;--acc:#17803d;--acc2:#e6f5ea;--gold:#f5c518}
+@media (prefers-color-scheme:dark){:root{--bg:#161a22;--ink:#e8ebf2;--muted:#9aa3b5;--card:#1f2430;--line:#2e3443;--acc:#68d391;--acc2:#1c3326}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:18px;line-height:1.65}
+main{max-width:760px;margin:0 auto;padding:22px 16px 56px;display:flex;flex-direction:column;gap:18px}
+.head{background:var(--acc);color:#fff;border-radius:14px;padding:14px 18px;display:flex;gap:14px;align-items:center}
+.head b.code{font-size:2rem;line-height:1}
+.head h1{margin:0;font-size:1.25rem;line-height:1.25}
+.head small{display:block;opacity:.9;font-size:.85rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.mission{background:var(--acc2);border-left:6px solid var(--acc);border-radius:10px;padding:12px 16px}
+video{width:100%;height:auto;border-radius:12px;background:#000;display:block;aspect-ratio:4/3}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button{font:inherit;font-size:.95rem;font-weight:600;border:2px solid var(--acc);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 16px;cursor:pointer}
+button[aria-pressed="true"]{background:var(--acc);color:#fff}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+ol{margin:6px 0 0;padding-left:22px}
+li{margin:6px 0}
+.small{color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+  <div class="head"><b class="code">323</b><h1>La division d'une vraie cellule<small>Studio Mitose · regarde avant de remettre le scénario dans l'ordre</small></h1></div>
+
+  <div class="mission"><b>Ta mission :</b> observe bien cette cellule vivante qui se divise. Repère ce qui change dans le noyau, au centre, puis aux deux extrémités de la cellule.</div>
+
+  <div class="card">
+    <video id="v" controls playsinline preload="metadata" aria-label="Film d'une cellule en train de se diviser">
+      <source src="video/division-cellulaire.mp4" type="video/mp4">
+      Ton navigateur ne peut pas lire cette vidéo.
+    </video>
+    <div class="ctrl" role="group" aria-label="Vitesse de lecture">
+      <button type="button" data-r="0.5">Lent ×0,5</button>
+      <button type="button" data-r="1" aria-pressed="true">Normal</button>
+      <button type="button" data-r="2">Rapide ×2</button>
+      <button type="button" id="back">⟲ 5 s en arrière</button>
+    </div>
+    <p class="small">Astuce : mets en pause pour comparer avec les cartes A à F de ta fiche.</p>
+  </div>
+
+  <div class="card">
+    <b>Pour bien observer</b>
+    <ol>
+      <li>Regarde une première fois sans rien noter.</li>
+      <li>Revois le film en mode lent et repère les 6 moments de la fiche.</li>
+      <li>Remets les cartes dans l'ordre, puis vérifie avec ton équipe.</li>
+    </ol>
+  </div>
+</main>
+<script>
+(function(){
+  var v=document.getElementById('v');
+  var bs=document.querySelectorAll('button[data-r]');
+  bs.forEach(function(b){
+    b.addEventListener('click',function(){
+      v.playbackRate=parseFloat(b.getAttribute('data-r'));
+      bs.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+    });
+  });
+  document.getElementById('back').addEventListener('click',function(){
+    v.currentTime=Math.max(0,v.currentTime-5);
+  });
+})();
+</script>
+</body>
+</html>
