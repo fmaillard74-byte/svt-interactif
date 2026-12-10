@@ -38,6 +38,9 @@ main{max-width:980px;margin:auto;padding:0 16px 40px}
 h2{margin:0 0 6px;font-size:1.15rem}
 .part{border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0;background:#fcfdff}
 .part h3{margin:0 0 8px;font-size:1rem}
+.stepno{background:#eaf0ff;color:var(--acc);border-radius:8px;padding:1px 8px;font-size:.85rem;margin-right:6px}
+.part.done{background:#f4fbf6;border-color:#b9e2c8}
+.part.done .stepbox .okmsg{margin-bottom:6px}
 .copie{margin-bottom:8px}
 .row{display:flex;gap:8px;margin:5px 0;align-items:baseline}
 .lab{flex:0 0 5.6em;font-weight:700;font-size:.9rem}
@@ -87,7 +90,7 @@ input.blank.bad{background:var(--bad);border-color:#d66}
 
 <header>
   <h1>Angles en 5ème : réviser et surtout bien rédiger</h1>
-  <p>Chaque exercice se fait deux fois : d'abord guidé pas à pas, puis sans aide (avec d'autres valeurs).</p>
+  <p>Chaque exercice se fait deux fois : guidé pas à pas, puis sans aide (avec d'autres valeurs). À chaque étape : Je sais que ➜ Or ➜ Donc.</p>
   <div class="bar"><i id="pbar"></i></div><div id="ptxt"></div>
 </header>
 <nav id="nav"></nav>
@@ -348,22 +351,27 @@ function runGuided(part,host,done){
 /* ---------- version sans aide ---------- */
 function runFree(part,host,done){
  const w=el('div','free');
- const mk=(c,l,ph)=>{w.append(el('label','lbl '+c,l));const t=el('textarea',c);t.placeholder=ph;w.append(t);return t};
+ const grp=[];const mk=(c,l,ph)=>{const g=el('div','grp');g.append(el('label','lbl '+c,l));const t=el('textarea',c);t.placeholder=ph;g.append(t);w.append(g);grp.push(g);return t};
  const t1=mk('jsq','Je sais que…','Les données de l\'énoncé et de la figure');
  const t2=mk('or','Or…','La propriété du cours que tu utilises');
  const t3=mk('donc','Donc…','Le calcul puis la conclusion (avec l\'unité °)');
  const tb=el('div','symbars');let lastT=t3;[t1,t2,t3].forEach(t=>t.addEventListener('focus',()=>lastT=t));
  ['°','//','−','+','=','×','^','∠','(',')'].forEach(sy=>{const b=el('button','sym',sy);b.type='button';b.onmousedown=e=>e.preventDefault();b.onclick=()=>{const t=lastT,s=t.selectionStart??t.value.length,e2=t.selectionEnd??s;t.value=t.value.slice(0,s)+sy+t.value.slice(e2);t.focus();t.selectionStart=t.selectionEnd=s+sy.length};tb.append(b)});
  w.prepend(tb);
- host.append(w);
+ const last=el('div');last.style.display='none';
+ grp[1].style.display='none';grp[2].style.display='none';
+ const nxt=(g,txt,show)=>{const b=el('button','btn',txt);b.onclick=()=>{b.remove();show.style.display='';show.querySelector('textarea')?.focus()};g.append(b)};
+ nxt(grp[0],'Suite : Or ➜',grp[1]);nxt(grp[1],'Suite : Donc ➜',grp[2]);
+ const b3=el('button','btn','Suite : ma réponse ➜');b3.onclick=()=>{b3.remove();last.style.display=''};grp[2].append(b3);
+ host.append(w,last);
  const f=part.final;let getAns=()=>null;
  if(f){const fr=el('div','final');
   if(f.kind==='num'){fr.append(el('span','',fmt('Résultat : '+f.label+' =')));const inp=el('input');inp.type='text';inp.inputMode='decimal';fr.append(inp,el('span','','°'));getAns=()=>inp.value}
   else{f.options.forEach((o,k)=>{const l=el('label','',`<input type="radio" name="r${Math.random()}" value="${k}"> ${fmt(o)} `);fr.append(l)});
    const rs=[...fr.querySelectorAll('input')];rs.forEach(r=>r.name='rg'+f.options.length+host.id);getAns=()=>{const c=rs.find(r=>r.checked);return c?c.value:''}}
-  host.append(fr)}
+  last.append(fr)}
  const out=el('div'),bt=el('button','btn','Vérifier ma réponse'),bm=el('button','btn sec','Voir la rédaction modèle');
- host.append(bt,bm,out);
+ last.append(bt,bm,out);
  let isDone=false;const fin=()=>{if(!isDone){isDone=true;done()}};
  bm.onclick=()=>{out.querySelector('.model')?.remove();out.append(el('div','model','<b>Rédaction modèle :</b>'+modelHTML(part)))};
  bt.onclick=()=>{
@@ -400,15 +408,18 @@ function exercise(ex){
  card.append(el('h2','',`Exercice ${ex.num} — ${ex.title}`));
  const head=el('div','exhead');head.append(el('div','',fmt(d.statement)+(ui.mode==='f'?'<p class="small"><b>Version sans aide :</b> même type d\'exercice, mais avec de nouvelles valeurs.</p>':'')),el('div','',d.fig));card.append(head);
  const tabs=el('div','tabs');[['g','① Version guidée'],['f','② Version sans aide']].forEach(([k,l])=>{const b=el('button',ui.mode===k?'on':'',l+(prog[ex.id+':'+k]?' ✔':''));b.onclick=()=>{ui.mode=k;render()};tabs.append(b)});card.append(tabs);
- let n=0;const parts=el('div');
- d.parts.forEach((p,pi)=>{const pe=el('div','part');pe.id='p'+pi;pe.append(el('h3','',fmt(p.q)));
-  const fn=ui.mode==='g'?runGuided:runFree;
-  fn(p,pe,()=>{n++;if(n===d.parts.length){prog[ex.id+':'+ui.mode]=1;save();updateProgress();
-   const bn=el('div','banner',ui.mode==='g'?'🎉 Exercice guidé terminé ! Passe maintenant à la version sans aide.':'🏆 Version sans aide réussie !');
-   if(ui.mode==='g'){const b=el('button','btn','Version sans aide ➜');b.onclick=()=>{ui.mode='f';render()};bn.append(document.createElement('br'),b)}
-   else{const nx=EXS.filter(e=>e.ch===ex.ch);const k=nx.findIndex(e=>e.id===ex.id);if(nx[k+1]){const b=el('button','btn','Exercice suivant ➜');b.onclick=()=>{ui.ex=nx[k+1].id;ui.mode='g';render()};bn.append(document.createElement('br'),b)}}
-   parts.append(bn)}});
-  parts.append(pe)});
+ let n=0;const parts=el('div'),N=d.parts.length;
+ const fn=ui.mode==='g'?runGuided:runFree;
+ function showPart(pi){const p=d.parts[pi];const pe=el('div','part');pe.id='p'+pi;
+  pe.append(el('h3','',`<span class="stepno">Étape ${pi+1}/${N}</span> ${fmt(p.q)}`));parts.append(pe);
+  fn(p,pe,()=>{pe.classList.add('done');n++;
+   if(n<N){const b=el('button','btn','Étape suivante ➜');b.onclick=()=>{b.remove();showPart(pi+1);parts.lastChild.scrollIntoView({behavior:'smooth',block:'start'})};pe.append(b)}
+   else{prog[ex.id+':'+ui.mode]=1;save();updateProgress();
+    const bn=el('div','banner',ui.mode==='g'?'🎉 Exercice guidé terminé ! Passe maintenant à la version sans aide.':'🏆 Version sans aide réussie !');
+    if(ui.mode==='g'){const b=el('button','btn','Version sans aide ➜');b.onclick=()=>{ui.mode='f';render()};bn.append(document.createElement('br'),b)}
+    else{const nx=EXS.filter(e=>e.ch===ex.ch);const k=nx.findIndex(e=>e.id===ex.id);if(nx[k+1]){const b=el('button','btn','Exercice suivant ➜');b.onclick=()=>{ui.ex=nx[k+1].id;ui.mode='g';render()};bn.append(document.createElement('br'),b)}}
+    parts.append(bn)}})}
+ showPart(0);
  card.append(parts);app.append(card)}
 function rappels(){
  const c=el('div','card rappel',`
