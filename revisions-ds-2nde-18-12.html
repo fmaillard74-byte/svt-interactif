@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DS du 18/12 – Programme de révision interactif (2nde SVT)</title>
+<style>
+:root{
+  --bg:#f4f6f8;--card:#fff;--ink:#1d2430;--mut:#5d6877;--line:#d5dbe3;
+  --acc:#1f7a5a;--acc-ink:#fff;--acc2:#e6f3ed;
+  --ok:#1b8a4b;--okbg:#e1f5e8;--ko:#c0392b;--kobg:#fbe5e2;--sel:#fff1bf;
+  --A:#e0566f;--T:#3f7fd6;--G:#2fa36b;--C:#e0a030;
+  --cell:#eaf5e0;--nuc:#e8dcf6;--chr:#7d5fb0;--phos:#f2c14e;--sugar:#9ab6d9;--vac:#d8eefa;--chl:#4caf50;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#12161b;--card:#1b222a;--ink:#e8edf2;--mut:#9aa7b5;--line:#364352;
+  --acc:#4cc59a;--acc-ink:#0d1a15;--acc2:#1d3a31;--ok:#52d081;--okbg:#17372a;--ko:#ff7a6b;--kobg:#431f1b;--sel:#54460f;
+  --cell:#26361f;--nuc:#3a3050;--chr:#b79de0;--phos:#d9a93a;--sugar:#6e8db3;--vac:#1f3a4c;--chl:#3f9d44;}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:40px}
+header{padding:16px 16px 6px}
+header h1{margin:0;font-size:1.25rem}
+header p{margin:2px 0 0;color:var(--mut);font-size:.88rem}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:8px 12px;border-bottom:1px solid var(--line);scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:.9rem;cursor:pointer}
+nav button.on{background:var(--acc);color:var(--acc-ink);border-color:var(--acc);font-weight:600}
+main{max-width:640px;margin:0 auto;padding:12px}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
+.card h2{margin:0 0 4px;font-size:1.05rem}
+.step{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:var(--acc);color:var(--acc-ink);border-radius:6px;padding:2px 8px;margin-bottom:6px}
+.step.free{background:#c0572b;color:#fff}
+.hint{color:var(--mut);font-size:.88rem;margin:0 0 10px}
+svg{display:block;width:100%;height:auto}
+.bank{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px;padding:8px;background:var(--acc2);border-radius:10px;min-height:44px}
+.chip{border:1px solid var(--acc);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 12px;font:inherit;font-size:.92rem;cursor:pointer}
+.chip.sel{background:var(--sel);border-color:#c9a400;font-weight:600;transform:scale(1.04)}
+.chip.used{opacity:.3}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{border:1px solid var(--acc);background:var(--acc);color:var(--acc-ink);border-radius:10px;padding:10px 14px;font:inherit;font-weight:600;cursor:pointer}
+.btn.alt{background:transparent;color:var(--acc)}
+.msg{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--acc2);font-size:.95rem;display:none}
+.msg.show{display:block}.msg.good{background:var(--okbg)}.msg.bad{background:var(--kobg)}
+.rows{display:grid;grid-template-columns:1fr;gap:6px}
+.row{display:flex;align-items:center;gap:8px}
+.num{flex:0 0 26px;height:26px;border-radius:50%;border:2px solid var(--acc);display:grid;place-items:center;font-weight:700;font-size:.85rem}
+.slot{flex:1;min-height:38px;border:2px dashed var(--line);border-radius:9px;padding:6px 8px;font-size:.92rem;display:flex;align-items:center;cursor:pointer;background:var(--card)}
+.slot.target{border-color:var(--acc);background:var(--acc2)}
+.slot.filled{border-style:solid;border-color:var(--acc);font-weight:600}
+.slot.ok{border-color:var(--ok);background:var(--okbg)}
+.slot.ko{border-color:var(--ko);background:var(--kobg)}
+.blank{display:inline-flex;min-width:92px;min-height:30px;padding:1px 8px;margin:0 2px;border:2px dashed var(--line);border-radius:8px;vertical-align:middle;align-items:center;justify-content:center;cursor:pointer;font-weight:600;color:var(--acc)}
+.blank.target{border-color:var(--acc);background:var(--acc2)}
+.blank.filled{border-style:solid;border-color:var(--acc)}
+.blank.ok{border-color:var(--ok);background:var(--okbg)}
+.blank.ko{border-color:var(--ko);background:var(--kobg)}
+.inp{font:inherit;font-weight:600;color:var(--acc);background:var(--card);border:2px solid var(--line);border-radius:8px;padding:2px 8px;margin:0 2px;min-width:80px;max-width:100%}
+.inp:focus{outline:none;border-color:var(--acc)}
+.inp.ok{border-color:var(--ok);background:var(--okbg)}.inp.ko{border-color:var(--ko);background:var(--kobg)}
+.row .inp{flex:1;min-width:0;padding:7px 8px}
+.txt p{line-height:2.15;margin:0 0 12px}
+.mk{cursor:pointer}
+.mk circle.c{fill:var(--card);stroke:var(--ink);stroke-width:1.6}
+.mk text{font-size:12px;font-weight:700;fill:var(--ink);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.mk.target circle.c{stroke:var(--acc);stroke-width:2.6}
+.mk.filled circle.c{fill:var(--acc2);stroke:var(--acc)}
+.mk.ok circle.c{fill:var(--okbg);stroke:var(--ok);stroke-width:2.6}
+.mk.ko circle.c{fill:var(--kobg);stroke:var(--ko);stroke-width:2.6}
+.lead{stroke:var(--ink);stroke-width:1.2;opacity:.75}
+.zoom{stroke:var(--mut);stroke-width:1.2;stroke-dasharray:4 4;fill:none}
+/* demo */
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cellbox{border:2px solid var(--line);border-radius:14px;padding:8px;background:var(--cell)}
+.cellbox h3{margin:0 0 6px;font-size:.92rem;text-align:center}
+.nucleus{background:var(--nuc);border-radius:30px;padding:8px;display:flex;flex-direction:column;gap:6px;align-items:center}
+.gene{width:100%;border:2px solid var(--chr);background:var(--card);color:var(--ink);border-radius:10px;padding:8px;font:inherit;font-size:.88rem;cursor:pointer}
+.gene.on{background:var(--chr);color:#fff;font-weight:700}
+.mol{display:inline-block;background:var(--card);border:1px solid var(--chr);border-radius:999px;padding:2px 9px;margin:2px 3px 2px 0;font-size:.85rem}
+.chrom{display:flex;align-items:center;justify-content:center;gap:8px;margin:8px 0;padding:6px;border-radius:10px;background:var(--acc2);font-weight:600;font-size:.9rem}
+/* pathway */
+.path{display:flex;flex-direction:column;align-items:stretch;gap:0}
+.molb{border:2px solid var(--ink);border-radius:12px;padding:8px 10px;text-align:center;font-weight:600;background:var(--card)}
+.molb.absent{border-style:dashed;opacity:.45}
+.molb.acc{border-color:#c9a400;background:var(--sel)}
+.molb small{display:block;font-weight:400;color:var(--mut);font-size:.75rem}
+.react{display:flex;align-items:center;justify-content:center;gap:10px;padding:6px 0}
+.react .ar{font-size:1.4rem;color:var(--mut)}
+.enz{border:2px solid var(--acc);background:var(--acc2);color:var(--ink);border-radius:10px;padding:7px 12px;font:inherit;font-size:.88rem;cursor:pointer}
+.enz.bad{border-color:var(--ko);background:var(--kobg);text-decoration:line-through}
+.seg{display:flex;gap:6px;margin-bottom:10px}
+.seg button{flex:1;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px;font:inherit;font-size:.9rem;cursor:pointer}
+.seg button.on{border-color:var(--acc);background:var(--acc2);font-weight:700}
+/* sort */
+.srt{border:1px solid var(--line);border-radius:10px;padding:8px;margin-bottom:8px}
+.srt p{margin:0 0 6px;font-size:.93rem}
+.srt .o{display:flex;gap:6px;flex-wrap:wrap}
+.srt .o button{flex:1;min-width:90px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:7px 6px;font:inherit;font-size:.82rem;cursor:pointer}
+.srt .o button.ok{border-color:var(--ok);background:var(--okbg)}
+.srt .o button.ko{border-color:var(--ko);background:var(--kobg)}
+.srt .fb{font-size:.85rem;color:var(--mut);margin-top:4px}
+/* quiz */
+.opt{display:block;width:100%;text-align:left;margin:6px 0;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:11px 12px;font:inherit;cursor:pointer}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.ko{border-color:var(--ko);background:var(--kobg)}
+.prog{height:6px;border-radius:3px;background:var(--line);margin-bottom:10px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+.lbl{font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);margin:8px 0 4px;font-weight:700}
+.key{font-size:.92rem}.key li{margin:4px 0}
+
+.day{border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:10px}
+.day.today{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc2)}
+.day h3{margin:0;font-size:.98rem}.day .sub{color:var(--mut);font-size:.82rem;margin:2px 0 6px}
+label.chk{display:flex;gap:8px;align-items:flex-start;padding:5px 0;font-size:.92rem;cursor:pointer}
+label.chk input{width:20px;height:20px;margin-top:1px;accent-color:var(--acc)}
+.lexb{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 11px;margin-bottom:6px;font:inherit;cursor:pointer}
+.lexb b{color:var(--acc)}.lexb .d{display:none;margin-top:4px;font-size:.9rem}.lexb.open .d{display:block}
+.tubes{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}
+.tubebox{text-align:center;font-size:.76rem}
+.tubebox select{width:100%;font:inherit;font-size:.68rem;margin-top:4px;padding:4px 2px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.tubebox select.ok{border-color:var(--ok);background:var(--okbg)}.tubebox select.ko{border-color:var(--ko);background:var(--kobg)}
+.tubebox .nm{font-weight:700;margin-bottom:2px;min-height:2.2em}
+.tubebox .res{font-size:.72rem;color:var(--mut);margin-top:3px;min-height:3.2em}
+.cond{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.cond select{width:100%;font:inherit;padding:8px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.ordl{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.ordl button{text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 11px;font:inherit;font-size:.92rem;cursor:pointer}
+.ordl.ans button{border-color:var(--acc);background:var(--acc2)}
+.ordl.ans button.ok{border-color:var(--ok);background:var(--okbg)}.ordl.ans button.ko{border-color:var(--ko);background:var(--kobg)}
+.ordl.ans:empty::before{content:"Touche les phrases dans l'ordre…";color:var(--mut);font-size:.88rem;padding:8px}
+.aln{display:flex;gap:2px;overflow-x:auto;padding:6px 0;font:700 1rem ui-monospace,Menlo,monospace}
+.aln button{flex:0 0 auto;width:26px;border:2px solid transparent;background:var(--card);color:var(--ink);border-radius:6px;padding:3px 0;font:inherit;cursor:pointer;line-height:1.5}
+.aln button.ok{border-color:var(--ok);background:var(--okbg)}.aln button.ko{border-color:var(--ko);background:var(--kobg)}
+.aln .rl{flex:0 0 auto;width:64px;font-size:.72rem;font-weight:600;color:var(--mut);align-self:center;font-family:system-ui}
+.gt{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px;align-items:center;margin:6px 0;font-size:.9rem}
+.gt select{font:inherit;padding:7px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);width:100%}
+.gt select.ok{border-color:var(--ok);background:var(--okbg)}.gt select.ko{border-color:var(--ko);background:var(--kobg)}
+.ta{width:100%;min-height:200px;font:inherit;padding:10px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);resize:vertical}
+.crit{display:flex;gap:8px;padding:6px 8px;border-radius:8px;margin-top:5px;font-size:.88rem}
+.crit.ok{background:var(--okbg)}.crit.ko{background:var(--kobg)}
+.vf{border:1px solid var(--line);border-radius:10px;padding:8px;margin-bottom:8px}
+.vf p{margin:0 0 6px;font-size:.93rem}.vf .o{display:flex;gap:6px}
+.vf .o button{flex:1;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:8px;font:inherit;font-weight:700;cursor:pointer}
+.vf .o button.ok{border-color:var(--ok);background:var(--okbg)}.vf .o button.ko{border-color:var(--ko);background:var(--kobg)}
+.vf .fb{font-size:.85rem;color:var(--mut);margin-top:4px}
+.pal{display:flex;gap:8px;margin:8px 0}
+.pal button{flex:1;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:6px;cursor:pointer;color:var(--ink);font:inherit}
+.pal button.sel{border-color:#c9a400;background:var(--sel)}
+.pal svg{width:100%;max-width:70px;margin:auto}
+details.mod{margin-top:10px;border:1px dashed var(--line);border-radius:10px;padding:8px 10px;font-size:.9rem}
+details.mod summary{cursor:pointer;font-weight:600;color:var(--acc)}
+</style>
+</head>
+<body>
+<header>
+  <h1>DS du vendredi 18/12 · SVT 2nde</h1>
+  <p>Thème 1A · TP3, TP4 (mélanine) et Cours 2 · programme + exercices autocorrigés</p>
+</header>
+<nav id="tabs">
+  <button data-t="t0" class="on">Programme</button>
+  <button data-t="t1">1 · ADN</button>
+  <button data-t="t2">2 · Expression des gènes</button>
+  <button data-t="t3">3 · Enzymes, voies</button>
+  <button data-t="tp">4 · TP mélanine</button>
+  <button data-t="t4">5 · Respiration</button>
+  <button data-t="t5">6 · Entraînement DS</button>
+</nav>
+<main>
+
+<section class="panel on" id="t0">
+  <div class="card">
+    <h2>Programme de révision</h2>
+    <p class="hint" id="countdown"></p>
+    <div class="prog"><i id="pbar"></i></div>
+    <div id="plan"></div>
+  </div>
+  <div class="card"><h2>Ce que je dois savoir faire</h2><p class="hint">Coche quand tu y arrives sans aide.</p><div id="skills"></div></div>
+  <div class="card"><h2>Lexique express</h2><p class="hint">Touche un mot, dis la définition à voix haute, puis touche encore pour vérifier.</p><div id="lex"></div></div>
+</section>
+
+<section class="panel" id="t1">
+  <div id="lab1"></div>
+  <div class="card">
+    <span class="step">Étape 1 · guidé</span>
+    <h2>Construis le brin complémentaire</h2>
+    <p class="hint">Choisis une base dans la palette, puis touche une case vide. Les formes s'emboîtent !</p>
+    <div class="pal" id="palB"></div>
+    <svg id="svgB" viewBox="0 0 300 292" role="img" aria-label="Fragment de molécule d'ADN à compléter"></svg>
+    <div class="btns"><button class="btn" id="chkB">Vérifier</button><button class="btn alt" id="revB">Solution</button><button class="btn alt" id="newB">Nouveau fragment</button></div>
+    <div class="msg" id="msgB"></div>
+  </div>
+  <div class="card">
+    <span class="step free">Étape 2 · sans aide</span>
+    <h2>Écris le brin complémentaire</h2>
+    <p class="hint">Écris les lettres du brin complémentaire, dans le même ordre (A, T, C, G).</p>
+    <div class="lbl">Brin 1</div><div id="seqT" style="font:700 1.3rem ui-monospace,Menlo,monospace;letter-spacing:.35em"></div>
+    <div class="lbl">Brin 2 (à écrire)</div><input class="inp" id="inpT" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" style="width:100%;font:700 1.3rem ui-monospace,Menlo,monospace;letter-spacing:.35em;text-transform:uppercase">
+    <div class="btns"><button class="btn" id="chkT">Vérifier</button><button class="btn alt" id="newT">Nouvelle séquence</button></div>
+    <div class="msg" id="msgT"></div>
+  </div>
+  <div id="cz1"></div>
+  <div class="card"><h2>À retenir</h2><ul class="key">
+    <li>Chaque chromosome contient <b>une seule molécule d'ADN</b>.</li>
+    <li>L'ADN = <b>2 brins complémentaires</b> de nucléotides, en double hélice.</li>
+    <li>Un <b>gène</b> = un fragment (une séquence) de la molécule d'ADN ; l'information est codée par l'enchaînement des nucléotides.</li>
+    <li>Le modèle moléculaire de l'ADN est à savoir <b>réaliser, compléter ou légender</b>.</li></ul></div>
+</section>
+
+<section class="panel" id="t2">
+  <div class="card">
+    <h2>Observer : même caryotype, expression différente</h2>
+    <p class="hint">Deux cellules d'un même organisme. Touche les gènes pour les exprimer ou non.</p>
+    <div class="pair" id="demo2"></div>
+    <div class="chrom">Même caryotype · mêmes gènes présents dans les deux cellules</div>
+    <div class="msg show" id="demoMsg"></div>
+  </div>
+  <div id="cz2"></div>
+  <div class="card"><h2>À retenir</h2><ul class="key">
+    <li>Toutes les cellules d'un organisme viennent d'une <b>cellule-œuf</b> : même patrimoine génétique.</li>
+    <li>Spécialisation = <b>expression différenciée</b> des gènes : chaque cellule n'exprime qu'une <b>partie</b> de son ADN.</li>
+    <li>Un gène exprimé conduit le plus souvent à la production d'une <b>molécule</b> particulière.</li></ul></div>
+</section>
+
+<section class="panel" id="t3">
+  <div class="card">
+    <h2>Simuler une voie métabolique</h2>
+    <p class="hint">Touche une enzyme pour la rendre défectueuse (barrée) et observe ce qui est produit… ou non.</p>
+    <div class="seg" id="seg3"></div>
+    <div class="path" id="path3"></div>
+    <div class="msg show" id="pathMsg"></div>
+  </div>
+  <div id="cz3"></div>
+  <div class="card"><h2>À retenir</h2><ul class="key">
+    <li><b>Enzyme</b> : molécule qui favorise ou accélère une réaction ; elle n'est pas transformée.</li>
+    <li><b>Voie métabolique</b> : succession de réactions (A → B → C → D). Bilan : A → D.</li>
+    <li>Voies <b>interconnectées</b> : une molécule en commun (substrat, intermédiaire ou produit final).</li>
+    <li><b>Métabolisme</b> = ensemble des voies métaboliques d'une cellule.</li>
+    <li>Albinisme : tyrosinase défectueuse → pas de mélanine.</li></ul></div>
+</section>
+
+<section class="panel" id="t4">
+  <div id="lab4"></div>
+  <div class="card">
+    <span class="step free">Tri rapide</span>
+    <h2>Autotrophe ou hétérotrophe ?</h2>
+    <p class="hint">Touche la bonne catégorie pour chaque proposition (cellule végétale éclairée comme exemple).</p>
+    <div id="sort4"></div>
+  </div>
+  <div id="cz4"></div>
+  <div class="card"><h2>À retenir</h2><ul class="key">
+    <li><b>Respiration</b> : glucose + O₂ → CO₂ + H₂O + énergie ; dans les <b>mitochondries</b>.</li>
+    <li><b>Photosynthèse</b> : CO₂ + H₂O + énergie lumineuse → glucides + O₂ ; dans les <b>chloroplastes</b>, seulement si éclairé.</li>
+    <li><b>Hétérotrophe</b> : respire de la matière organique prélevée. <b>Autotrophe</b> : fabrique sa matière organique par photosynthèse.</li></ul></div>
+</section>
+
+<section class="panel" id="tp">
+  <div class="card"><h2>TP4 · La synthèse de mélanine</h2>
+    <p class="hint"><b>Problème :</b> montrer que l'albinisme est dû à une anomalie génétique qui conduit à la synthèse d'une enzyme défectueuse, ne permettant pas la production de mélanine dans les cellules de peau.</p>
+    <div class="msg show">Chaîne à retenir : <b>gène (allèle) → enzyme (tyrosinase) → réaction tyrosine → … → mélanine → couleur de la peau</b>.</div></div>
+  <div class="lbl" style="margin:14px 4px 6px">Activité 1 · la voie métabolique de la mélanine</div>
+  <div id="czTP"></div>
+  <div id="ordTP1"></div>
+  <div class="lbl" style="margin:14px 4px 6px">Activité 2 · une enzyme défectueuse, une réaction impossible</div>
+  <div id="expG"></div>
+  <div id="expF"></div>
+  <div id="qcmTP"></div>
+  <div class="lbl" style="margin:14px 4px 6px">Activité 3 · l'albinisme, une maladie génétique ?</div>
+  <div id="act3"></div>
+  <div class="card"><h2>À retenir</h2><ul class="key">
+    <li>Mélanine = pigment de la peau, fabriqué dans le <b>mélanosome</b> des <b>mélanocytes</b> par une voie métabolique : tyrosine → A (rouge-orangé) → B → C → D → mélanine.</li>
+    <li>La <b>tyrosinase</b> transforme la tyrosine en A. Albinisme : tyrosinase défectueuse → pas de A, donc pas de mélanine.</li>
+    <li>Un <b>témoin</b> sert à vérifier qu'il n'y a pas de réaction sans enzyme ou sans substrat.</li>
+    <li><b>Mutation</b> = modification de la séquence de nucléotides → enzyme non fonctionnelle. Allèles Tyr+ / Tyr−.</li></ul></div>
+</section>
+
+<section class="panel" id="t5">
+  <div class="card"><h2>Vrai ou faux ?</h2><p class="hint">Réponds, puis lis la correction. Les pièges sont volontaires.</p><div id="vf"></div><div class="btns"><button class="btn alt" id="vfRst">Recommencer</button></div></div>
+  <div class="card" id="quiz"></div>
+  <div class="lbl" style="margin:14px 4px 6px">Rédaction</div>
+  <div id="ordR"></div>
+  <div id="wr1"></div>
+  <div id="wr2"></div>
+</section>
+
+</main>
+<script>
+"use strict";
+const $=(s,r=document)=>r.querySelector(s);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/œ/g,"oe").replace(/[^a-z0-9]/g,"").replace(/s$/,"");
+const okAny=(w,v)=>v.some(x=>norm(x)===norm(w));
+function showMsg(el,t,c){el.textContent=t;el.className="msg show "+(c||"")}
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x===b));
+  document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on",p.id===b.dataset.t));
+  window.scrollTo({top:0});
+});
+
+/* ---------- Placer (étiquette puis case) ---------- */
+function Placer(o){
+  const bank=o.bank,words=o.words,slots=o.slots;
+  const st={sel:null,vals:slots.map(()=>null)};
+  const get=i=>st.vals[i];
+  function clearCheck(){slots.forEach(s=>s.els.forEach(e=>e.classList.remove("ok","ko")))}
+  function render(){
+    bank.innerHTML="";
+    words.forEach(w=>{
+      const b=document.createElement("button");
+      b.className="chip"+(st.sel===w?" sel":"")+(st.vals.includes(w)?" used":"");
+      b.textContent=w;
+      b.onclick=()=>{clearCheck();
+        if(st.vals.includes(w)){st.vals[st.vals.indexOf(w)]=null;st.sel=null}
+        else st.sel=(st.sel===w?null:w);render()};
+      bank.appendChild(b);
+    });
+    slots.forEach((s,i)=>{const v=st.vals[i];
+      s.els.forEach(e=>{e.classList.toggle("filled",!!v);e.classList.toggle("target",!!st.sel&&!v)});
+      if(s.txt)s.txt.textContent=v||"";});
+  }
+  slots.forEach((s,i)=>s.els.forEach(e=>e.addEventListener("click",()=>{
+    clearCheck();
+    if(st.sel){st.vals[i]=st.sel;st.sel=null}else if(st.vals[i])st.vals[i]=null;
+    render();})));
+  render();
+  return{
+    check(){let n=0;slots.forEach((s,i)=>{const ok=!!st.vals[i]&&s.valid(st.vals[i],get);if(ok)n++;
+      s.els.forEach(e=>{e.classList.remove("ok","ko");e.classList.add(ok?"ok":"ko")})});return{n,total:slots.length}},
+    reveal(){clearCheck();st.sel=null;slots.forEach((s,i)=>st.vals[i]=s.answer);render()},
+    reset(){clearCheck();st.sel=null;st.vals=slots.map(()=>null);render()}
+  };
+}
+function btnRow(card,defs){
+  const d=document.createElement("div");d.className="btns";
+  defs.forEach(([t,alt,fn])=>{const b=document.createElement("button");b.className="btn"+(alt?" alt":"");b.textContent=t;b.onclick=fn;d.appendChild(b)});
+  card.appendChild(d);
+}
+
+/* ---------- Textes à trous : guidé puis sans aide ---------- */
+let uid=0;
+function parseCloze(text){
+  const parts=[],blanks=[];let last=0;
+  text.replace(/\[\[([^\]]+)\]\]/g,(m,g,i)=>{parts.push(text.slice(last,i));const b={v:g.split("|")};blanks.push(b);parts.push(b);last=i+m.length;return m});
+  parts.push(text.slice(last));return{parts,blanks};
+}
+function makeCloze(root,title,paras,distractors){
+  const P=paras.map(parseCloze),all=P.flatMap(p=>p.blanks);
+  const id=++uid;
+  // étape 1
+  const c1=document.createElement("div");c1.className="card";
+  c1.innerHTML=`<span class="step">Étape 1 · guidé</span><h2>${title}</h2><p class="hint">Touche un mot de la banque, puis un trou. Attention aux intrus.</p><div class="bank"></div><div class="txt"></div><div class="msg"></div>`;
+  const t1=$(".txt",c1);
+  P.forEach(p=>{const el=document.createElement("p");
+    p.parts.forEach(x=>{if(typeof x==="string")el.appendChild(document.createTextNode(x));
+      else{const s=document.createElement("span");s.className="blank";x.el=s;el.appendChild(s)}});t1.appendChild(el)});
+  const pl=Placer({bank:$(".bank",c1),words:shuffle(all.map(b=>b.v[0]).concat(distractors)),
+    slots:all.map(b=>({els:[b.el],txt:b.el,answer:b.v[0],valid:w=>okAny(w,b.v)}))});
+  btnRow(c1,[["Vérifier",0,()=>{const r=pl.check();showMsg($(".msg",c1),`${r.n} / ${r.total} corrects.`+(r.n===r.total?" Bravo !":""),r.n===r.total?"good":"bad")}],
+             ["Voir les réponses",1,()=>{pl.reveal();showMsg($(".msg",c1),"Correction affichée.","")}],
+             ["Recommencer",1,()=>{pl.reset();$(".msg",c1).className="msg"}]]);
+  // étape 2
+  const c2=document.createElement("div");c2.className="card";
+  c2.innerHTML=`<span class="step free">Étape 2 · sans aide</span><h2>${title}</h2><p class="hint">Écris les mots toi-même (accents et pluriels tolérés).</p><div class="txt"></div><div class="msg"></div>`;
+  const t2=$(".txt",c2),inputs=[];
+  P.forEach(p=>{const el=document.createElement("p");
+    p.parts.forEach(x=>{if(typeof x==="string")el.appendChild(document.createTextNode(x));
+      else{const i=document.createElement("input");i.className="inp";i.type="text";i.autocapitalize="off";i.autocomplete="off";i.spellcheck=false;
+        i.size=Math.max(6,x.v[0].length+2);i.oninput=()=>i.classList.remove("ok","ko");x.inp=i;inputs.push([i,x]);el.appendChild(i)}});t2.appendChild(el)});
+  btnRow(c2,[["Vérifier",0,()=>{let n=0;inputs.forEach(([i,b])=>{const ok=okAny(i.value,b.v);if(ok)n++;i.classList.remove("ok","ko");i.classList.add(ok?"ok":"ko")});
+               showMsg($(".msg",c2),`${n} / ${inputs.length} corrects.`+(n===inputs.length?" Parfait, sans aide !":" Corrige les cases rouges."),n===inputs.length?"good":"bad")}],
+             ["Un indice",1,()=>{inputs.forEach(([i,b])=>{if(!i.value)i.placeholder=b.v[0][0]+"…"})}],
+             ["Solution",1,()=>{inputs.forEach(([i,b])=>{i.value=b.v[0];i.classList.remove("ko");i.classList.add("ok")});showMsg($(".msg",c2),"Voici la solution.","")}],
+             ["Effacer",1,()=>{inputs.forEach(([i])=>{i.value="";i.placeholder="";i.classList.remove("ok","ko")});$(".msg",c2).className="msg"}]]);
+  root.appendChild(c1);root.appendChild(c2);
+}
+
+/* ---------- Schémas à légender : guidé puis sans aide ---------- */
+function mkMarker(p,n,x,y,tx,ty){
+  return{lead:`<line class="lead" x1="${x}" y1="${y}" x2="${tx}" y2="${ty}"/><circle cx="${tx}" cy="${ty}" r="2.5" fill="var(--ink)"/>`,
+    mk:`<g class="mk" id="${p}mk${n}"><circle cx="${x}" cy="${y}" r="17" fill="transparent"/><circle class="c" cx="${x}" cy="${y}" r="11"/><text x="${x}" y="${y}">${n}</text></g>`};
+}
+function svgOf(spec,p){
+  let leads="",mks="";spec.marks.forEach(m=>{const r=mkMarker(p,...m);leads+=r.lead;mks+=r.mk});
+  return`<svg viewBox="${spec.vb}" role="img" aria-label="${spec.alt}">${spec.art}${leads}${mks}</svg>`;
+}
+function makeLabeler(root,spec){
+  const N=spec.answers.length,id=++uid;
+  const c1=document.createElement("div");c1.className="card";
+  c1.innerHTML=`<span class="step">Étape 1 · guidé</span><h2>${spec.title}</h2><p class="hint">Touche une étiquette, puis un numéro (sur le schéma ou dans la liste).</p>${svgOf(spec,"g")}<div class="bank"></div><div class="rows"></div><div class="msg"></div>`;
+  const rows1=$(".rows",c1);
+  for(let i=1;i<=N;i++)rows1.insertAdjacentHTML("beforeend",`<div class="row"><span class="num">${i}</span><span class="slot" id="gs${id}_${i}"></span></div>`);
+  const pl=Placer({bank:$(".bank",c1),words:shuffle(spec.answers.map(a=>a.v[0]).concat(spec.distractors||[])),
+    slots:spec.answers.map((a,i)=>({els:[$("#gs"+id+"_"+(i+1),c1),$("#gmk"+(i+1),c1)],txt:$("#gs"+id+"_"+(i+1),c1),answer:a.v[0],valid:w=>okAny(w,a.v)}))});
+  btnRow(c1,[["Vérifier",0,()=>{const r=pl.check();showMsg($(".msg",c1),`${r.n} / ${r.total} corrects.`+(r.n===r.total?" Parfait !":""),r.n===r.total?"good":"bad")}],
+             ["Voir les réponses",1,()=>{pl.reveal();showMsg($(".msg",c1),"Correction affichée.","")}],
+             ["Recommencer",1,()=>{pl.reset();$(".msg",c1).className="msg"}]]);
+  const c2=document.createElement("div");c2.className="card";
+  c2.innerHTML=`<span class="step free">Étape 2 · sans aide</span><h2>${spec.title}</h2><p class="hint">Même schéma, sans banque de mots : écris chaque légende.</p>${svgOf(spec,"f")}<div class="rows"></div><div class="msg"></div>`;
+  const rows2=$(".rows",c2),inp=[];
+  for(let i=1;i<=N;i++){const r=document.createElement("div");r.className="row";r.innerHTML=`<span class="num">${i}</span>`;
+    const e=document.createElement("input");e.className="inp";e.type="text";e.autocomplete="off";e.autocapitalize="off";e.spellcheck=false;
+    e.oninput=()=>{e.classList.remove("ok","ko");$("#fmk"+i,c2).classList.remove("ok","ko")};r.appendChild(e);rows2.appendChild(r);inp.push(e);
+    $("#fmk"+i,c2).addEventListener("click",()=>e.focus());}
+  btnRow(c2,[["Vérifier",0,()=>{let n=0;inp.forEach((e,i)=>{const ok=okAny(e.value,spec.answers[i].v);if(ok)n++;
+        e.classList.remove("ok","ko");e.classList.add(ok?"ok":"ko");const m=$("#fmk"+(i+1),c2);m.classList.remove("ok","ko");m.classList.add(ok?"ok":"ko")});
+      showMsg($(".msg",c2),`${n} / ${N} corrects.`+(n===N?" Sans aide, bravo !":""),n===N?"good":"bad")}],
+             ["Solution",1,()=>{inp.forEach((e,i)=>{e.value=spec.answers[i].v[0]});showMsg($(".msg",c2),"Voici la solution.","")}],
+             ["Effacer",1,()=>{inp.forEach((e,i)=>{e.value="";e.classList.remove("ok","ko");$("#fmk"+(i+1),c2).classList.remove("ok","ko")});$(".msg",c2).className="msg"}]]);
+  root.appendChild(c1);root.appendChild(c2);
+}
+
+/* ===== formes ADN ===== */
+const BCOL={A:"var(--A)",T:"var(--T)",G:"var(--G)",C:"var(--C)"};
+const SHAPE={A:"M0,0 H28 L44,14 L28,28 H0 Z",T:"M0,0 H44 L30,14 L44,28 H0 Z",G:"M0,0 H30 A14,14 0 0 1 30,28 H0 Z",C:"M0,0 H44 A14,14 0 0 0 44,28 H0 Z"};
+function baseSVG(l,x,y,mir){
+  const t=mir?`translate(${x+44} ${y}) scale(-1 1)`:`translate(${x} ${y})`;
+  return`<path transform="${t}" d="${SHAPE[l]}" style="fill:${BCOL[l]};stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round"/><text x="${x+(mir?26:18)}" y="${y+15}" text-anchor="middle" dominant-baseline="central" style="font:700 14px system-ui;fill:#fff">${l}</text>`;
+}
+function artDNA(){
+  let s="";
+  s+=`<rect x="22" y="20" width="34" height="150" rx="17" style="fill:var(--chr);opacity:.55;stroke:var(--ink);stroke-width:1.6"/>`;
+  s+=`<rect x="22" y="100" width="34" height="14" style="fill:#f0a030;stroke:#d9861a;stroke-width:1.6"/>`;
+  s+=`<path class="zoom" d="M56 100 L150 196 M56 114 L230 196"/>`;
+  const cy=222,amp=20,per=56,x0=16,x1=324;let d1="",d2="",rung="";
+  for(let x=x0;x<=x1;x+=2){const y=amp*Math.sin((x-x0)/per*2*Math.PI);d1+=(x===x0?"M":"L")+x+" "+(cy+y).toFixed(1);d2+=(x===x0?"M":"L")+x+" "+(cy-y).toFixed(1)}
+  const seq=["A","C","T","G","G","A","C","T"],cp={A:"T",T:"A",G:"C",C:"G"};let k=0;
+  for(let x=x0+7;x<x1;x+=7){const y=amp*Math.sin((x-x0)/per*2*Math.PI),b=seq[k++%8];
+    rung+=`<line x1="${x}" y1="${cy+y}" x2="${x}" y2="${cy}" stroke="${BCOL[b]}" stroke-width="4"/><line x1="${x}" y1="${cy}" x2="${x}" y2="${cy-y}" stroke="${BCOL[cp[b]]}" stroke-width="4"/>`}
+  s+=rung+`<path d="${d1}" fill="none" stroke="var(--ink)" stroke-width="3"/><path d="${d2}" fill="none" stroke="var(--ink)" stroke-width="3" opacity=".6"/>`;
+  s+=`<rect x="150" y="${cy-amp-6}" width="80" height="${2*amp+12}" rx="8" style="fill:#f0a030;fill-opacity:.2;stroke:#d9861a;stroke-width:2;stroke-dasharray:6 4"/>`;
+  s+=`<path d="M170 250 L170 292" stroke="var(--mut)" stroke-width="2" fill="none" stroke-dasharray="5 4"/><path d="M164 286 L170 296 L176 286" fill="none" stroke="var(--mut)" stroke-width="2"/>`;
+  s+=`<rect x="8" y="300" width="324" height="268" rx="12" style="fill:none;stroke:var(--line);stroke-width:2"/>`;
+  const ys=[352,422,492],pr=[["T","A"],["G","C"],["A","T"]];let bb="",sh="";
+  ys.forEach((y,i)=>{
+    bb+=`<path d="M76 ${y-30} L118 ${y} L76 ${y+40}" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linejoin="round"/><path d="M298 ${y-30} L258 ${y} L298 ${y+40}" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linejoin="round"/>`;
+    [76,298].forEach(x=>sh+=`<circle cx="${x}" cy="${y-30}" r="11" style="fill:var(--phos);stroke:var(--ink);stroke-width:1.4"/><text x="${x}" y="${y-30}" text-anchor="middle" dominant-baseline="central" style="font:700 11px system-ui;fill:#000">P</text>`);
+    [118,258].forEach(x=>sh+=`<rect x="${x-17}" y="${y-17}" width="34" height="34" rx="4" style="fill:var(--sugar);stroke:var(--ink);stroke-width:1.4"/><text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" style="font:700 13px system-ui;fill:#000">D</text>`);
+    sh+=baseSVG(pr[i][0],144,y-14,false)+baseSVG(pr[i][1],192,y-14,true);
+  });
+  s+=`<rect x="56" y="375" width="140" height="76" rx="10" style="fill:none;stroke:var(--ink);stroke-width:1.6;stroke-dasharray:6 4"/>`;
+  return s+bb+sh;
+}
+makeLabeler($("#lab1"),{
+  title:"Du chromosome au nucléotide",alt:"Chromosome, gène, molécule d'ADN et modèle moléculaire",vb:"0 0 340 580",art:artDNA(),
+  marks:[[1,100,30,56,35],[2,100,70,56,106],[3,60,270,46,226],[7,24,322,65,322],[8,24,362,101,356],[9,214,322,214,339],[6,24,412,56,412],[4,24,520,91,516],[5,316,520,281,514]],
+  answers:[{v:["chromosome"]},{v:["gène","gene"]},{v:["molécule d'ADN","ADN","molécule d'acide désoxyribonucléique"]},{v:["brin 1"]},{v:["brin 2"]},{v:["nucléotide"]},{v:["groupement phosphate","phosphate","P"]},{v:["désoxyribose","D","sucre"]},{v:["base azotée","base"]}],
+  distractors:["noyau","protéine"]
+});
+makeCloze($("#cz1"),"Compléter le cours : le support de l'information génétique",[
+ "L'information génétique d'une cellule est portée par les [[chromosomes]]. Chaque chromosome est constitué d'une seule [[molécule]] d'ADN.",
+ "L'ADN (acide désoxyribonucléique) est formé de deux chaînes de nucléotides, les brins 1 et 2, [[complémentaires]] l'une de l'autre, qui s'enroulent en [[double hélice]].",
+ "Un [[gène]] est une portion du chromosome : il contient un [[fragment]] de la molécule d'ADN. L'information génétique correspondante est codée par l'enchaînement des [[nucléotides]] de ce fragment."
+],["protéine","identiques","cellule"]);
+
+/* ===== TAB 2 : démo ===== */
+const D2=[{n:"Cellule A",g:[true,false]},{n:"Cellule B",g:[false,true]}];
+function drawDemo(){
+  $("#demo2").innerHTML=D2.map((c,ci)=>`<div class="cellbox"><h3>${c.n}</h3><div class="nucleus">${c.g.map((on,gi)=>`<button class="gene${on?" on":""}" data-c="${ci}" data-g="${gi}">Gène ${gi+1}<br><small>${on?"exprimé":"non exprimé"}</small></button>`).join("")}</div>
+   <div class="lbl">Molécules produites</div>${c.g.map((on,gi)=>on?`<span class="mol">molécule ${gi+1}</span>`:"").join("")||'<span class="mol" style="opacity:.5">aucune</span>'}</div>`).join("");
+  $("#demo2").querySelectorAll(".gene").forEach(b=>b.onclick=()=>{D2[b.dataset.c].g[b.dataset.g]=!D2[b.dataset.c].g[b.dataset.g];drawDemo()});
+  const same=D2[0].g.join()===D2[1].g.join();
+  showMsg($("#demoMsg"),same?"Les deux cellules expriment les mêmes gènes : elles ne seraient pas spécialisées différemment.":"Expression génétique différente → molécules différentes → spécialisation différente, alors que l'ADN est identique.",same?"bad":"good");
+}
+drawDemo();
+makeCloze($("#cz2"),"Compléter le cours : la spécialisation des cellules",[
+ "Toutes les cellules d'un organisme pluricellulaire sont issues des divisions successives d'une cellule unique résultant de la fécondation. Elles possèdent donc le [[même]] patrimoine génétique (mêmes chromosomes, mêmes gènes, même ADN).",
+ "L'information génétique contenue dans un [[gène]] permet à la cellule d'exprimer une [[caractéristique]]. Il s'agit le plus souvent de la production d'une [[molécule]] particulière.",
+ "Les cellules d'un organisme pluricellulaire sont spécialisées dans une [[fonction]] donnée parce qu'elles possèdent des molécules et des organites que les autres n'ont pas. Si une cellule possède une molécule que les autres n'ont pas, c'est parce que le gène qui code pour cette molécule ne s'[[exprime]] que dans cette cellule, bien qu'il soit [[présent]] dans toutes les cellules de l'organisme.",
+ "Les cellules spécialisées n'expriment qu'une [[partie]] de leur ADN, c'est-à-dire certains [[gènes|gène]] et pas d'autres."
+],["identique","protéine"]);
+
+/* ===== TAB 3 : voies métaboliques ===== */
+const PW={
+ gen:{name:"Voie A → D",mols:["Molécule A (substrat)","Molécule B","Molécule C","Molécule D (produit final)"],enz:["enzyme a","enzyme b","enzyme c"],
+  msg:(f)=>f.some(Boolean)?"Une seule enzyme défectueuse bloque la voie : les molécules suivantes ne sont plus fabriquées, et la molécule avant le blocage s'accumule. Le bilan A → D n'est plus réalisé.":"Toutes les enzymes fonctionnent : A est transformée en B, puis C, puis D (bilan A → D)."},
+ mel:{name:"Mélanine (TP4)",mols:["Phénylalanine","Tyrosine","Mélanine"],enz:["phénylalanine hydroxylase","tyrosinase"],
+  msg:(f)=>f[1]?"Tyrosinase défectueuse : la tyrosine ne peut plus être transformée en mélanine → pas de pigment dans les cellules de peau : c'est l'albinisme. L'enzyme est une protéine, donc l'anomalie vient d'un gène.":f[0]?"Phénylalanine hydroxylase défectueuse : la tyrosine n'est plus fabriquée par cette voie, donc la mélanine non plus.":"Les deux enzymes fonctionnent : phénylalanine → tyrosine → mélanine."}
+};
+let pwKey="mel",pwBad=[];
+function drawPath(){
+  const P=PW[pwKey];if(pwBad.length!==P.enz.length)pwBad=P.enz.map(()=>false);
+  $("#seg3").innerHTML=Object.keys(PW).map(k=>`<button class="${k===pwKey?"on":""}" data-k="${k}">${PW[k].name}</button>`).join("");
+  $("#seg3").querySelectorAll("button").forEach(b=>b.onclick=()=>{pwKey=b.dataset.k;pwBad=[];drawPath()});
+  const present=[true];P.enz.forEach((e,i)=>present.push(present[i]&&!pwBad[i]));
+  let h="";
+  P.mols.forEach((m,i)=>{
+    const acc=present[i]&&pwBad[i];
+    h+=`<div class="molb${present[i]?"":" absent"}${acc?" acc":""}">${m}<small>${present[i]?(acc?"s'accumule : réaction bloquée":"présente"):"non produite"}</small></div>`;
+    if(i<P.enz.length)h+=`<div class="react"><span class="ar">↓</span><button class="enz${pwBad[i]?" bad":""}" data-i="${i}">${P.enz[i]}${pwBad[i]?" (défectueuse)":""}</button></div>`;
+  });
+  $("#path3").innerHTML=h;
+  $("#path3").querySelectorAll(".enz").forEach(b=>b.onclick=()=>{pwBad[b.dataset.i]=!pwBad[b.dataset.i];drawPath()});
+  showMsg($("#pathMsg"),P.msg(pwBad),pwBad.some(Boolean)?"bad":"good");
+}
+drawPath();
+makeCloze($("#cz3"),"Compléter le cours : enzymes, voies métaboliques, métabolisme",[
+ "Une enzyme est une molécule qui [[favorise]] ou [[accélère]] une réaction biochimique dans la cellule : sans elle, la réaction se déroule très lentement, voire pas du tout. Elle n'est pas transformée lors de la réaction.",
+ "Il existe un très grand nombre d'enzymes différentes dans une cellule, assurant autant de [[réactions]] biochimiques différentes.",
+ "Une fonction donnée est souvent réalisée grâce à une voie métabolique, c'est-à-dire une succession de transformations : la molécule A est transformée en B, puis B en C, puis C en D. Le [[bilan]] de cette série de réactions s'écrit A → D.",
+ "Souvent, une cellule réalise [[plusieurs]] voies métaboliques, généralement [[interconnectées]] : elles mettent en jeu une même molécule, qui peut être le [[substrat]], une molécule [[intermédiaire]] ou le [[produit]] final de ces voies.",
+ "Le [[métabolisme]] d'une cellule est l'ensemble de toutes les voies métaboliques qui s'y déroulent. Il permet la réalisation des fonctions cellulaires : il est donc différent d'une cellule spécialisée à une autre."
+],["gène","protéine","chromosome"]);
+
+/* ===== TAB 4 : cellule végétale ===== */
+function artCell(){
+  let s="";
+  s+=`<rect x="30" y="40" width="280" height="210" rx="40" style="fill:var(--cell);stroke:#8a6d3b;stroke-width:8"/>`;
+  s+=`<rect x="37" y="47" width="266" height="196" rx="34" style="fill:none;stroke:var(--ink);stroke-width:1.4"/>`;
+  s+=`<ellipse cx="215" cy="148" rx="68" ry="54" style="fill:var(--vac);stroke:var(--ink);stroke-width:1.2"/>`;
+  s+=`<circle cx="110" cy="130" r="33" style="fill:none;stroke:var(--ink);stroke-width:1.6"/><circle cx="110" cy="130" r="29" style="fill:var(--nuc);stroke:var(--ink);stroke-width:1.2"/><circle cx="116" cy="126" r="8" style="fill:var(--chr)"/>`;
+  [[75,72,-20],[155,64,10],[282,115,80],[255,222,-15],[130,216,15],[62,185,70]].forEach(([x,y,r])=>
+    s+=`<g transform="translate(${x} ${y}) rotate(${r})"><ellipse rx="17" ry="9" style="fill:var(--chl);stroke:var(--ink);stroke-width:1.2"/><path d="M-9,-3 H9 M-9,0 H9 M-9,3 H9" stroke="#1e6b25" stroke-width="1.4"/></g>`);
+  [[160,188,0],[96,222,-25]].forEach(([x,y,r])=>
+    s+=`<g transform="translate(${x} ${y}) rotate(${r})"><ellipse rx="16" ry="8" style="fill:#e9a89b;stroke:var(--ink);stroke-width:1.2"/><path d="M-9,-6 Q-6,0 -9,6 M-3,-7 Q0,0 -3,7 M3,-7 Q6,0 3,7 M9,-6 Q12,0 9,6" fill="none" stroke="#a5483a" stroke-width="1.1"/></g>`);
+  return s;
+}
+makeLabeler($("#lab4"),{
+  title:"Légender une cellule de feuille de végétal",alt:"Cellule végétale schématique",vb:"0 0 340 300",art:artCell(),
+  marks:[[1,328,230,270,222],[2,14,215,52,222],[3,14,150,79,140],[4,14,100,37,108],[5,172,285,162,192],[6,110,15,110,106],[7,328,60,310,85],[8,328,150,262,150]],
+  answers:[{v:["chloroplaste"]},{v:["cytoplasme"]},{v:["enveloppe nucléaire"]},{v:["membrane cellulaire","membrane plasmique"]},{v:["mitochondrie"]},{v:["noyau"]},{v:["paroi cellulaire","paroi"]},{v:["vacuole"]}],
+  distractors:["ribosome","chromosome"]
+});
+const SORT=[
+ ["Chloroplaste","a","Les chloroplastes réalisent la photosynthèse : propre aux cellules autotrophes."],
+ ["Aliments : uniquement CO₂, H₂O et sels minéraux","a","Substances minérales seulement : la cellule fabrique elle-même sa matière organique."],
+ ["Aliments : glucides, lipides, protides prélevés dans l'environnement","h","Matière organique prélevée : cellule hétérotrophe."],
+ ["Utilise l'énergie lumineuse","a","La photosynthèse utilise la lumière."],
+ ["Mitochondrie","b","La respiration a lieu dans les mitochondries, dans les deux types de cellules."],
+ ["Rejette du CO₂ par la respiration","b","Toute cellule qui respire rejette du CO₂."],
+ ["Fabrique du glucose à partir de CO₂ et d'eau","a","C'est la photosynthèse."]
+];
+$("#sort4").innerHTML=SORT.map((s,i)=>`<div class="srt" data-i="${i}"><p>${s[0]}</p><div class="o"><button data-v="a">Autotrophe</button><button data-v="h">Hétérotrophe</button><button data-v="b">Les deux</button></div><div class="fb"></div></div>`).join("");
+$("#sort4").querySelectorAll(".srt").forEach(d=>d.querySelectorAll("button").forEach(b=>b.onclick=()=>{
+  const s=SORT[d.dataset.i],ok=b.dataset.v===s[1];
+  d.querySelectorAll("button").forEach(x=>x.classList.remove("ok","ko"));b.classList.add(ok?"ok":"ko");
+  $(".fb",d).textContent=(ok?"Exact. ":"Pas tout à fait. ")+s[2];}));
+makeCloze($("#cz4"),"Compléter le cours : deux voies métaboliques fréquentes",[
+ "Certaines voies métaboliques impliquent des [[échanges]] de matière (CO₂, O₂, glucose…) et d'énergie (lumineuse…) entre la cellule et son [[environnement]].",
+ "La voie métabolique de la [[respiration]] existe dans presque toutes les cellules des organismes pluricellulaires : C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O + énergie. Elle se déroule dans un organite spécifique, la [[mitochondrie]], qui contient les enzymes de cette voie.",
+ "La voie métabolique de la [[photosynthèse]] existe dans de nombreuses cellules des végétaux. Elle n'a lieu que si la cellule est éclairée, dans un organite appelé [[chloroplaste]].",
+ "Toute cellule qui réalise la respiration à partir de [[matière]] [[organique]] (glucose) prélevée dans son environnement est dite hétérotrophe. Celle qui respire à partir de matière organique qu'elle a elle-même produite grâce à la [[photosynthèse|photosynthese]] est dite autotrophe."
+],["ribosome","noyau","fermentation"]);
+
+/* ===== TAB 5 : quiz ===== */
+const QS=[
+ ["Par quoi l'information génétique d'une cellule est-elle portée ?",["les chromosomes","les mitochondries","la paroi","la vacuole"],0,"Les chromosomes, constitués chacun d'une seule molécule d'ADN."],
+ ["Un gène correspond à…",["un fragment (une séquence) de la molécule d'ADN","une cellule entière","un organite","un brin entier d'ADN"],0,"Un gène est une portion de chromosome, donc un fragment d'ADN."],
+ ["Pourquoi toutes les cellules d'un organisme ont-elles le même patrimoine génétique ?",["elles descendent par divisions d'une cellule unique (la cellule-œuf)","elles se fabriquent chacune leur ADN","elles échangent leurs gènes","elles n'ont pas d'ADN"],0,"Divisions successives à l'identique d'une cellule unique issue de la fécondation."],
+ ["Deux cellules de même ADN sont spécialisées différemment car…",["elles n'expriment pas les mêmes gènes","elles n'ont pas les mêmes chromosomes","leur ADN a muté","elles n'ont pas de noyau"],0,"Expression différenciée des gènes : chaque cellule n'exprime qu'une partie de son ADN."],
+ ["Une enzyme est…",["une molécule qui favorise ou accélère une réaction, sans être transformée","un produit final de réaction","un organite","un brin d'ADN"],0,"Les enzymes sont des catalyseurs biologiques."],
+ ["Une voie métabolique est…",["une succession de réactions biochimiques (A → B → C → D)","une seule réaction","un chemin entre deux cellules","un type d'organite"],0,"Chaque étape est assurée par une enzyme."],
+ ["Deux voies métaboliques sont interconnectées quand…",["elles ont une molécule en commun","elles ont lieu dans des cellules différentes","elles utilisent la même enzyme uniquement","elles n'ont aucun lien"],0,"Ex. : B est intermédiaire de la voie 1 et substrat de la voie 2."],
+ ["Le métabolisme d'une cellule est…",["l'ensemble de ses voies métaboliques","sa seule voie principale","son noyau","la quantité d'ADN"],0,"Il diffère d'une cellule spécialisée à l'autre."],
+ ["Dans l'albinisme étudié (TP4), quelle enzyme est défectueuse ?",["la tyrosinase","la phénylalanine","la mélanine","l'ADN polymérase"],0,"Sans tyrosinase fonctionnelle, la tyrosine n'est pas transformée en mélanine."],
+ ["La respiration cellulaire se déroule dans…",["les mitochondries","les chloroplastes","la vacuole","le noyau"],0,"Elle absorbe du O₂ et rejette du CO₂."],
+ ["La photosynthèse…",["n'a lieu que si la cellule est éclairée, dans les chloroplastes","a lieu dans toutes les cellules","se fait dans les mitochondries","rejette du CO₂ et absorbe du O₂"],0,"Elle absorbe du CO₂ et rejette du O₂."],
+ ["Une cellule autotrophe…",["fabrique sa matière organique à partir de matière minérale par photosynthèse","se nourrit uniquement de glucides prélevés","ne respire pas","n'a pas de noyau"],0,"L'hétérotrophe respire une matière organique prélevée dans son environnement."]
+,
+ ["Dans l'expérience, que révèle la couleur rouge-orangé ?",["la molécule A, produite par la tyrosinase","la mélanine finale","l'amidon","la tyrosine seule"],0,"A est la première molécule de la voie, formée à partir de la tyrosine."],
+ ["Un individu hétérozygote Tyr+//Tyr- possède…",["deux allèles différents du gène de la tyrosinase","deux allèles identiques","aucun allèle","un seul chromosome"],0,"Homozygote : deux allèles identiques ; hétérozygote : deux allèles différents."],
+ ["Pourquoi les enfants albinos sont-ils homozygotes Tyr-//Tyr- ?",["ils portent deux allèles défectueux, l'allèle Tyr- étant récessif","ils n'ont pas de gène de la tyrosinase","ils ont deux allèles fonctionnels","leur ADN change selon les cellules"],0,"Tyr- ne s'exprime que présent en deux exemplaires."],
+ ["Une mutation est…",["une modification de la séquence de nucléotides d'un gène","la disparition d'une cellule","la transformation d'une enzyme en substrat","un changement de caryotype"],0,"Elle peut rendre l'enzyme non fonctionnelle."],
+ ["Où la mélanine est-elle fabriquée dans la cellule de peau ?",["dans le mélanosome des mélanocytes","dans la mitochondrie","dans le chloroplaste","dans la vacuole"],0,"Organite où se déroule la production de mélanine."],
+ ["Pourquoi dit-on que les enzymes « résultent de l'expression des gènes » ?",["elles sont fabriquées à partir de l'information génétique d'un gène","elles sont des fragments d'ADN","elles sont des organites","elles sont des substrats"],0,"Gène → protéine (enzyme) → réaction catalysée."]
+];
+let qz;
+function startQuiz(){qz={order:shuffle(QS.map((_,i)=>i)).slice(0,15),i:0,score:0};showQ()}
+function showQ(){
+  const box=$("#quiz");
+  if(qz.i>=qz.order.length){const p=qz.score/qz.order.length;
+    box.innerHTML=`<h2>Résultat : ${qz.score} / ${qz.order.length}</h2><div class="prog"><i style="width:${p*100}%"></i></div><p>${p===1?"Sans faute !":p>=.7?"Très bien, revois les erreurs.":"Reprends les onglets 1 à 4 puis réessaie."}</p><div class="btns"><button class="btn" id="again">Recommencer</button></div>`;
+    $("#again").onclick=startQuiz;return}
+  const q=QS[qz.order[qz.i]],opts=shuffle(q[1].map((t,k)=>({t,ok:k===q[2]})));
+  box.innerHTML=`<div class="prog"><i style="width:${qz.i/qz.order.length*100}%"></i></div><div class="lbl">Question ${qz.i+1} / ${qz.order.length}</div><h2>${q[0]}</h2><div id="opts"></div><div class="msg" id="qm"></div><div class="btns"><button class="btn" id="nx" style="display:none">Suivante</button></div>`;
+  let done=false;
+  opts.forEach(o=>{const b=document.createElement("button");b.className="opt";b.textContent=o.t;
+    b.onclick=()=>{if(done)return;done=true;
+      if(o.ok){qz.score++;b.classList.add("ok")}else{b.classList.add("ko");[...$("#opts").children].forEach((c,k)=>{if(opts[k].ok)c.classList.add("ok")})}
+      showMsg($("#qm"),(o.ok?"Exact. ":"Pas tout à fait. ")+q[3],o.ok?"good":"bad");
+      $("#nx").style.display="";$("#nx").textContent=qz.i===qz.order.length-1?"Voir le score":"Suivante"};
+    $("#opts").appendChild(b)});
+  $("#nx").onclick=()=>{qz.i++;showQ()};
+}
+startQuiz();
+</script>
+<script>
+"use strict";
+/* ============ utilitaires ============ */
+function goTab(id){document.querySelector('#tabs button[data-t="'+id+'"]').click()}
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const plain=t=>t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[’']/g," ");
+function mk(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+
+/* ============ PROGRAMME ============ */
+const PLAN=[
+ {d:"2026-12-13",lab:"Dimanche 13/12 · J-5",t:"ADN : du chromosome au nucléotide",tabs:[["t1","Ouvrir l'onglet ADN"]],min:45,tasks:["Légender le schéma, guidé puis sans aide","Construire le brin complémentaire (A–T, C–G), guidé puis sans aide","Texte à trous « support de l'information génétique », guidé puis sans aide"]},
+ {d:"2026-12-14",lab:"Lundi 14/12 · J-4",t:"Expression différenciée des gènes",tabs:[["t2","Ouvrir l'onglet Gènes"]],min:40,tasks:["Démo : mêmes gènes, expression différente","Texte à trous « spécialisation des cellules », guidé puis sans aide","Vrai/Faux (onglet Entraînement) : viser 80 %"]},
+ {d:"2026-12-15",lab:"Mardi 15/12 · J-3",t:"Enzymes, voies métaboliques, métabolisme",tabs:[["t3","Ouvrir l'onglet Enzymes"]],min:40,tasks:["Simulateur : bloquer une enzyme, prédire avant de regarder","Texte à trous enzymes / voies / métabolisme, guidé puis sans aide","Lexique express : 10 mots récités sans regarder"]},
+ {d:"2026-12-16",lab:"Mercredi 16/12 · J-2",t:"TP4 : mélanine et tyrosinase",tabs:[["tp","Ouvrir l'onglet TP mélanine"]],min:60,tasks:["Activité 1 : bilan du Genially (guidé puis sans aide)","Activité 2 : concevoir l'expérience, justifier les témoins, interpréter","Activité 3 : trouver la mutation, écrire les génotypes"]},
+ {d:"2026-12-17",lab:"Jeudi 17/12 · J-1",t:"Respiration, photosynthèse, puis entraînement DS",tabs:[["t4","Respiration"],["t5","Entraînement DS"]],min:70,tasks:["Légender la cellule de feuille, tri autotrophe / hétérotrophe","Quiz complet puis Vrai/Faux (refaire les erreurs)","Rédaction sans aide : conclusion du TP4 (au moins 10 lignes)"]},
+ {d:"2026-12-18",lab:"Vendredi 18/12 · jour du DS",t:"10 minutes de relecture, pas plus",tabs:[],min:10,tasks:["Relire les « À retenir » de chaque onglet","Réciter le lexique express"]}
+];
+const SKILLS=["Légender de mémoire le schéma chromosome → gène → ADN → nucléotide","Compléter le brin complémentaire d'un fragment d'ADN (A–T, C–G)","Expliquer l'expression différenciée des gènes dans deux cellules spécialisées","Définir enzyme, substrat, produit, voie métabolique, métabolisme","Concevoir et justifier un protocole avec témoins (TP4)","Interpréter les tubes : présence de A, activité de la tyrosinase","Écrire les génotypes Tyr+ / Tyr- (homozygote, hétérozygote)","Relier gène, enzyme, réaction et caractère (albinisme)","Distinguer respiration et photosynthèse (lieu, équation, échanges)","Distinguer autotrophe et hétérotrophe","Rédiger une conclusion de 10 lignes qui reprend tous les éléments du TP"];
+const LEX=[["Chromosome","Structure du noyau constituée d'une seule molécule d'ADN très enroulée."],["Caryotype","Ensemble des chromosomes d'une cellule."],["ADN","Acide désoxyribonucléique : deux brins complémentaires de nucléotides en double hélice."],["Nucléotide","Groupement phosphate + désoxyribose + une base azotée (A, T, C ou G)."],["Gène","Fragment (séquence) de la molécule d'ADN dont l'information permet de fabriquer une molécule."],["Expression d'un gène","Utilisation de l'information du gène : elle conduit à la synthèse d'une molécule (protéine, enzyme…)."],["Expression différenciée","Chaque cellule spécialisée n'exprime qu'une partie de ses gènes, pas les mêmes d'une cellule à l'autre."],["Enzyme","Protéine qui favorise ou accélère une réaction biochimique ; elle n'est pas transformée."],["Substrat / produit","Le substrat est la molécule transformée ; le produit est la molécule obtenue."],["Voie métabolique","Succession de réactions biochimiques, chacune catalysée par une enzyme (A → B → C → D)."],["Voies interconnectées","Voies qui ont une molécule en commun (substrat, intermédiaire ou produit final)."],["Métabolisme","Ensemble de toutes les voies métaboliques qui se déroulent dans une cellule."],["Mutation","Modification de la séquence de nucléotides d'un gène."],["Allèle","Version d'un gène. Tyr+ : tyrosinase fonctionnelle. Tyr- : tyrosinase défectueuse."],["Homozygote / hétérozygote","Homozygote : deux allèles identiques. Hétérozygote : deux allèles différents."],["Tyrosinase","Enzyme qui transforme la tyrosine en molécule A, première étape vers la mélanine."],["Mélanine","Pigment de la peau, fabriqué dans le mélanosome des mélanocytes."],["Respiration","Glucose + O₂ → CO₂ + H₂O + énergie ; dans les mitochondries."],["Photosynthèse","CO₂ + H₂O + énergie lumineuse → glucides + O₂ ; dans les chloroplastes, si la cellule est éclairée."],["Autotrophe / hétérotrophe","Autotrophe : fabrique sa matière organique à partir de matière minérale (photosynthèse). Hétérotrophe : respire une matière organique prélevée."]];
+(function(){
+  const done=store.get("ds_done",{}),sk=store.get("ds_skill",{});
+  const now=new Date(),iso=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");
+  const n=Math.round((Date.UTC(2026,11,18)-Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
+  $("#countdown").textContent=n>0?`DS dans ${n} jour${n>1?"s":""} (vendredi 18/12). ~45 min par jour suffisent, dans l'ordre.`:n===0?"C'est aujourd'hui : relis calmement, tu es prêt.":"Le DS est passé : bravo pour le travail !";
+  const total=PLAN.reduce((a,d)=>a+d.tasks.length,0);
+  function bar(){const c=Object.values(done).filter(Boolean).length;$("#pbar").style.width=(100*c/total)+"%"}
+  PLAN.forEach((d,di)=>{
+    const box=mk("div","day"+(d.d===iso?" today":""),`<h3>${d.lab}${d.d===iso?" · aujourd'hui":""}</h3><div class="sub">${d.t} · environ ${d.min} min</div>`);
+    d.tasks.forEach((t,ti)=>{const k="d"+di+"t"+ti;const l=mk("label","chk");const i=mk("input");i.type="checkbox";i.checked=!!done[k];
+      i.onchange=()=>{done[k]=i.checked;store.set("ds_done",done);bar()};l.appendChild(i);l.appendChild(mk("span",null,t));box.appendChild(l)});
+    if(d.tabs.length){const r=mk("div","btns");d.tabs.forEach(([id,lab])=>{const b=mk("button","btn alt",lab);b.onclick=()=>goTab(id);r.appendChild(b)});box.appendChild(r)}
+    $("#plan").appendChild(box);
+  });
+  bar();
+  SKILLS.forEach((t,i)=>{const l=mk("label","chk");const c=mk("input");c.type="checkbox";c.checked=!!sk[i];c.onchange=()=>{sk[i]=c.checked;store.set("ds_skill",sk)};l.appendChild(c);l.appendChild(mk("span",null,t));$("#skills").appendChild(l)});
+  LEX.forEach(([t,d])=>{const b=mk("button","lexb",`<b>${t}</b><div class="d">${d}</div>`);b.onclick=()=>b.classList.toggle("open");$("#lex").appendChild(b)});
+})();
+
+/* ============ brin complémentaire (guidé) ============ */
+const CPL={A:"T",T:"A",G:"C",C:"G"},LET={A:"adénine",T:"thymine",G:"guanine",C:"cytosine"};
+let leftB=["T","G","A"],rightB=[null,null,null],pickB=null,resB=null;
+const YB=[62,142,222];
+function drawB(){
+  let s="";
+  YB.forEach(y=>{
+    s+=`<path d="M44 ${y-34} L84 ${y} L44 ${y+46}" fill="none" stroke="var(--ink)" stroke-width="6" stroke-linejoin="round"/>`;
+    s+=`<path d="M270 ${y-34} L228 ${y} L270 ${y+46}" fill="none" stroke="var(--ink)" stroke-width="6" stroke-linejoin="round"/>`;
+  });
+  s+=`<rect x="22" y="${YB[2]-52}" width="142" height="92" rx="14" style="fill:none;stroke:var(--ink);stroke-width:1.6;stroke-dasharray:6 4"/>`;
+  YB.forEach((y,i)=>{
+    [44,270].forEach(x=>s+=`<circle cx="${x}" cy="${y-34}" r="12" style="fill:var(--phos);stroke:var(--ink);stroke-width:1.5"/><text x="${x}" y="${y-34}" text-anchor="middle" dominant-baseline="central" style="font:700 12px system-ui;fill:#000">P</text>`);
+    [84,228].forEach(x=>s+=`<rect x="${x-18}" y="${y-18}" width="36" height="36" rx="4" style="fill:var(--sugar);stroke:var(--ink);stroke-width:1.5"/><text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" style="font:700 14px system-ui;fill:#000">D</text>`);
+    s+=baseSVG(leftB[i],110,y-14,false);
+    const r=rightB[i];
+    if(r){s+=`<g data-slot="${i}" style="cursor:pointer">${baseSVG(r,158,y-14,true)}`+(resB?`<rect x="156" y="${y-16}" width="48" height="32" rx="5" fill="none" stroke="${resB[i]?"var(--ok)":"var(--ko)"}" stroke-width="3.5"/>`:"")+`<rect x="156" y="${y-16}" width="48" height="32" fill="transparent"/></g>`}
+    else s+=`<rect data-slot="${i}" x="158" y="${y-14}" width="44" height="28" rx="5" style="fill:${pickB?"var(--acc2)":"transparent"};stroke:${pickB?"var(--acc)":"var(--mut)"};stroke-width:2;stroke-dasharray:5 4;cursor:pointer"/>`;
+  });
+  s+=`<text x="132" y="284" text-anchor="middle" style="font:600 11px system-ui;fill:var(--mut)">brin d'origine ← → à compléter</text>`;
+  $("#svgB").innerHTML=s;
+  $("#svgB").querySelectorAll("[data-slot]").forEach(e=>e.addEventListener("click",()=>{
+    const i=+e.dataset.slot;resB=null;$("#msgB").className="msg";
+    if(pickB){rightB[i]=pickB;pickB=null}else rightB[i]=null;drawB();drawPalB();}));
+}
+function drawPalB(){
+  $("#palB").innerHTML="";
+  ["A","T","G","C"].forEach(l=>{const b=mk("button",pickB===l?"sel":"",`<svg viewBox="-4 -4 52 36" aria-label="${LET[l]}">${baseSVG(l,0,0,false)}</svg>`);
+    b.onclick=()=>{pickB=pickB===l?null:l;drawPalB();drawB()};$("#palB").appendChild(b)});
+}
+function newB(){leftB=Array.from({length:3},()=>"ATGC"[Math.floor(Math.random()*4)]);rightB=[null,null,null];pickB=null;resB=null;$("#msgB").className="msg";drawB();drawPalB()}
+$("#newB").onclick=newB;
+$("#chkB").onclick=()=>{
+  if(rightB.includes(null)){showMsg($("#msgB"),"Complète les 3 cases d'abord.","bad");return}
+  resB=rightB.map((r,i)=>r===CPL[leftB[i]]);drawB();const n=resB.filter(Boolean).length;
+  showMsg($("#msgB"),n===3?"Parfait : A–T et C–G, le brin est complémentaire.":`${n} / 3. Rappel : A s'associe à T, C s'associe à G.`,n===3?"good":"bad");};
+$("#revB").onclick=()=>{rightB=leftB.map(l=>CPL[l]);resB=null;drawB();showMsg($("#msgB"),"Solution : chaque base est remplacée par son complément.","")};
+drawB();drawPalB();
+/* sans aide */
+let seqT=[];
+function newT(){seqT=Array.from({length:8},()=>"ATGC"[Math.floor(Math.random()*4)]);$("#seqT").textContent=seqT.join("");$("#inpT").value="";$("#inpT").classList.remove("ok","ko");$("#msgT").className="msg"}
+$("#newT").onclick=newT;
+$("#chkT").onclick=()=>{
+  const v=$("#inpT").value.toUpperCase().replace(/[^ATGC]/g,""),exp=seqT.map(l=>CPL[l]).join("");
+  const ok=v===exp;$("#inpT").classList.remove("ok","ko");$("#inpT").classList.add(ok?"ok":"ko");
+  if(ok)showMsg($("#msgT"),"Parfait !","good");
+  else if(v.length!==8)showMsg($("#msgT"),`Il faut 8 lettres (tu en as ${v.length}).`,"bad");
+  else{const bad=[...v].map((c,i)=>c!==exp[i]?i+1:0).filter(Boolean);showMsg($("#msgT"),`Erreur en position ${bad.join(", ")}. Rappel : A↔T, C↔G.`,"bad")}};
+newT();
+
+/* ============ ordre ============ */
+function makeOrder(root,o){
+  const c=mk("div","card",`<span class="step${o.free?" free":""}">${o.step||"Remettre dans l'ordre"}</span><h2>${o.title}</h2><p class="hint">${o.hint}</p><div class="lbl">Ma réponse</div><div class="ordl ans"></div><div class="lbl">Propositions</div><div class="ordl pool"></div><div class="msg"></div>`);
+  const items=o.items,idx=items.map((_,i)=>i);let order=shuffle(idx),chosen=[];
+  const ans=$(".ans",c),pool=$(".pool",c);
+  function render(chk){
+    ans.innerHTML="";chosen.forEach((i,k)=>{const b=mk("button",chk?(i===k?"ok":"ko"):"",(k+1)+". "+items[i]);b.onclick=()=>{chosen.splice(k,1);render()};ans.appendChild(b)});
+    pool.innerHTML="";order.filter(i=>!chosen.includes(i)).forEach(i=>{const b=mk("button","",items[i]);b.onclick=()=>{chosen.push(i);$(".msg",c).className="msg";render()};pool.appendChild(b)});
+  }
+  render();root.appendChild(c);
+  btnRow(c,[["Vérifier",0,()=>{if(chosen.length<items.length){showMsg($(".msg",c),"Place toutes les phrases d'abord.","bad");return}
+      render(true);const n=chosen.filter((i,k)=>i===k).length;showMsg($(".msg",c),n===items.length?"Ordre parfait !":`${n} / ${items.length} bien placées.${o.why?" "+o.why:""}`,n===items.length?"good":"bad")}],
+    ["Solution",1,()=>{chosen=idx.slice();render(true);showMsg($(".msg",c),"Voici l'ordre attendu.","")}],
+    ["Recommencer",1,()=>{chosen=[];order=shuffle(idx);render();$(".msg",c).className="msg"}]]);
+}
+makeOrder($("#ordTP1"),{title:"La chaîne causale de l'albinisme",hint:"Du gène jusqu'à la couleur de la peau, touche les étapes dans l'ordre.",why:"Pense : gène → enzyme → réaction → molécule → caractère.",
+  items:["Mutation de la séquence de nucléotides du gène de la tyrosinase (allèle Tyr-)","Synthèse d'une tyrosinase défectueuse, non fonctionnelle","La tyrosine n'est plus transformée en molécule A","La voie métabolique est bloquée : pas de mélanine produite","Peau très peu pigmentée : albinisme"]});
+
+/* ============ mini QCM ============ */
+function miniQCM(root,title,items,step,hint){
+  const c=mk("div","card",(step?`<span class="step${step.free?" free":""}">${step.t}</span>`:"")+`<h2>${title}</h2>`+(hint?`<p class="hint">${hint}</p>`:"")+'<div class="L"></div><div class="msg"></div>');
+  let ok=0,done=0;
+  items.forEach(it=>{const d=mk("div","srt");const opts=shuffle(it[1].map((t,k)=>({t,ok:k===it[2]})));
+    d.innerHTML=`<p>${it[0]}</p><div class="o"></div><div class="fb"></div>`;let ans=false;
+    opts.forEach(o=>{const b=mk("button","",o.t);b.onclick=()=>{if(ans)return;ans=true;done++;if(o.ok)ok++;b.classList.add(o.ok?"ok":"ko");
+      if(!o.ok)[...$(".o",d).children].forEach((x,k)=>{if(opts[k].ok)x.classList.add("ok")});
+      $(".fb",d).textContent=(o.ok?"Exact. ":"Pas tout à fait. ")+it[3];
+      if(done===items.length)showMsg($(".msg",c),`Score : ${ok} / ${items.length}`,ok===items.length?"good":"bad")};$(".o",d).appendChild(b)});
+    $(".L",c).appendChild(d)});
+  root.appendChild(c);
+}
+
+/* ============ TP : activité 1 (bilan Genially) ============ */
+makeCloze($("#czTP"),"Bilan du Genially : voie métabolique et enzymes",[
+ "Une voie métabolique est une succession de [[réactions biochimiques|réactions]] qui s'enchaînent. Les [[enzymes]] sont des [[macromolécules]] qui accélèrent ces réactions biochimiques et permettent la transformation des [[substrats]] en [[produits]]. Les enzymes résultent de l'expression des [[gènes]].",
+ "Quand une enzyme n'est pas fonctionnelle, suite à la [[mutation]] (modification) de sa séquence de [[nucléotides]], alors la [[réaction]] qu'elle catalyse habituellement n'a pas lieu.",
+ "Certaines réactions biochimiques ne se déroulent que dans des organites spécifiques : les [[chloroplastes]] assurent la photosynthèse dans les cellules chlorophylliennes, tandis que les [[mitochondries]] sont responsables de la respiration cellulaire. Toutes les cellules n'ont pas les mêmes organites : elles n'ont pas toutes le même équipement [[enzymatique]]. Cet équipement permet de caractériser la [[spécialisation]] d'une cellule au niveau métabolique."
+],["protéines","chromosomes","allèles"]);
+
+/* ============ TP : activité 2 (expérience) ============ */
+const SUBS=["","tyrosine","amidon","mélanine","eau distillée"],ENZS=["","tyrosinase de la maman","tyrosinase d'un enfant","amylase de la maman","amylase d'un enfant","eau distillée"];
+const TC={peach:"#f6d9bd",red:"#e4756f",clear:"#eef3f7",brown:"#c8b4a2"};
+const tubeSVG=c=>`<svg viewBox="0 0 40 90" style="width:42px;margin:auto" aria-hidden="true"><path d="M8 4 V70 Q8 84 20 84 Q32 84 32 70 V4" fill="none" stroke="var(--ink)" stroke-width="2.2"/>${c?`<path d="M9 28 H31 V70 Q31 83 20 83 Q9 83 9 70 Z" fill="${c}"/>`:""}</svg>`;
+function tubeResult(sub,enz,act){
+  if(!sub||!enz)return{c:null,t:"vide"};
+  const S=sub==="eau distillée"?null:sub,E=enz==="eau distillée"?null:enz,solc=S==="tyrosine"?TC.peach:TC.clear;
+  if(!S&&!E)return{c:TC.clear,t:"eau seule : rien"};
+  if(S&&!E)return{c:solc,t:"pas d'enzyme : pas de réaction"};
+  if(!S&&E)return{c:TC.clear,t:"pas de substrat : pas de réaction"};
+  const ty=E.startsWith("tyrosinase"),am=E.startsWith("amylase");
+  if(S==="tyrosine"&&ty){
+    if(E.includes("maman")){
+      if(act==="ok")return{c:TC.red,t:"molécule A formée (rouge-orangé)",A:true};
+      return{c:solc,t:act==="short"?"trop court : A pas visible":act==="cold"?"trop froid : réaction très lente":"enzyme détruite par la chaleur"};
+    }
+    return{c:solc,t:"pas de molécule A : tyrosinase inactive"};
+  }
+  if(S==="amidon"&&am)return{c:TC.clear,t:"amidon digéré : sans lien avec la mélanine"};
+  if(S==="mélanine")return{c:TC.brown,t:"mélanine = produit final : rien à étudier"};
+  return{c:solc,t:"enzyme spécifique : elle n'agit pas sur ce substrat"};
+}
+function makeExp(root,guided){
+  const names=guided?["Témoin 1","Témoin 2","Maman","Enfant"]:["Tube 1","Tube 2","Tube 3","Tube 4"];
+  const opt=a=>a.map(v=>`<option value="${v}">${v||"—"}</option>`).join("");
+  const c=mk("div","card",`<span class="step${guided?"":" free"}">${guided?"Étape 1 · guidé":"Étape 2 · sans aide"}</span><h2>Concevoir l'expérience</h2>
+   <p class="hint">${guided?"Chaque tube contient 3 mL de substrat + 2 mL de solution complémentaire. Les deux témoins sont donnés : complète le contenu des 4 tubes.":"Aucun indice : choisis le contenu des 4 tubes pour montrer que l'albinisme est dû à une tyrosinase défectueuse (maman pigmentée, enfant albinos)."}</p>
+   <div class="tubes">${names.map((n,i)=>`<div class="tubebox"><div class="nm">${n}</div><div class="tv">${tubeSVG(null)}</div><select data-i="${i}" data-k="s">${opt(SUBS)}</select><select data-i="${i}" data-k="e">${opt(ENZS)}</select><div class="res"></div></div>`).join("")}</div>
+   <p class="hint" style="margin-bottom:2px">Haut : substrat (3 mL) · bas : solution complémentaire (2 mL)</p>
+   <div class="cond"><select data-k="T"><option value="">Température ?</option><option>0</option><option>20</option><option>37</option><option>70</option><option>100</option></select><select data-k="D"><option value="">Durée ?</option><option>5</option><option>20</option><option>60</option></select></div>
+   <div class="msg"></div>`);
+  root.appendChild(c);
+  const sel=k=>[...c.querySelectorAll(`select[data-k="${k}"]`)];
+  const get=()=>[0,1,2,3].map(i=>({s:$(`select[data-i="${i}"][data-k="s"]`,c).value,e:$(`select[data-i="${i}"][data-k="e"]`,c).value}));
+  const cond=()=>{const t=$('select[data-k="T"]',c).value,d=$('select[data-k="D"]',c).value;if(!t||!d)return null;
+    if(+t<37)return"cold";if(+t>37)return"hot";return +d>=20?"ok":"short"};
+  c.querySelectorAll("select").forEach(s=>s.addEventListener("change",()=>{s.classList.remove("ok","ko");
+    c.querySelectorAll(".tubebox").forEach((b,i)=>{const g=get()[i];$(".tv",b).innerHTML=tubeSVG(null);$(".res",b).textContent=""})}));
+  function check(){
+    const g=get(),m=$(".msg",c);
+    c.querySelectorAll(".tubebox select").forEach(s=>s.classList.remove("ok","ko"));
+    if(guided){
+      const exp=[["tyrosine","eau distillée"],["eau distillée","tyrosinase de la maman"],["tyrosine","tyrosinase de la maman"],["tyrosine","tyrosinase d'un enfant"]];
+      const match=(i,e)=>g[i].s===e[0]&&g[i].e===e[1];
+      let good=[false,false,match(2,exp[2]),match(3,exp[3])];
+      const a=match(0,exp[0])&&match(1,exp[1]),b=match(0,exp[1])&&match(1,exp[0]);
+      if(a||b){good[0]=good[1]=true}else{good[0]=match(0,exp[0])||match(0,exp[1]);good[1]=match(1,exp[1])||match(1,exp[0])}
+      g.forEach((_,i)=>{["s","e"].forEach(k=>$(`select[data-i="${i}"][data-k="${k}"]`,c).classList.add(good[i]?"ok":"ko"))});
+      const n=good.filter(Boolean).length;
+      showMsg(m,n===4?"Protocole correct : un témoin sans enzyme, un témoin sans substrat, puis maman et enfant avec la même tyrosine.":`${n} / 4 tubes corrects. Indice : un témoin n'a pas d'enzyme (eau à la place), l'autre n'a pas de substrat ; maman et enfant ont tyrosine + leur tyrosinase.`,n===4?"good":"bad");
+    }else{
+      const has=(s,f)=>g.some(t=>t.s===s&&t.e===f);
+      const crit=[["un tube « maman » : tyrosine + tyrosinase de la maman",has("tyrosine","tyrosinase de la maman")],["un tube « enfant » : tyrosine + tyrosinase d'un enfant",has("tyrosine","tyrosinase d'un enfant")],["un témoin sans enzyme : tyrosine + eau distillée",has("tyrosine","eau distillée")],["un témoin sans substrat : eau distillée + tyrosinase",has("eau distillée","tyrosinase de la maman")||has("eau distillée","tyrosinase d'un enfant")]];
+      const off=g.filter(t=>t.s&&t.e&&(t.s==="amidon"||t.s==="mélanine"||t.e.startsWith("amylase"))).length;
+      const miss=crit.filter(x=>!x[1]).map(x=>x[0]);
+      showMsg(m,(miss.length?"Il manque : "+miss.join(" ; ")+".":"Protocole complet et pertinent.")+(off?` ${off} tube(s) hors sujet (amylase, amidon ou mélanine ne servent pas ici).`:""),!miss.length&&!off?"good":"bad");
+    }
+  }
+  function run(){
+    const g=get(),act=cond(),m=$(".msg",c);
+    if(!act){showMsg(m,"Choisis d'abord la température et la durée.","bad");return}
+    c.querySelectorAll(".tubebox").forEach((b,i)=>{const r=tubeResult(g[i].s,g[i].e,act);$(".tv",b).innerHTML=tubeSVG(r.c);$(".res",b).textContent=r.t});
+    const base=act==="ok"?"Conditions optimales : 37 °C, au moins 20 minutes.":act==="short"?"À 37 °C mais trop court : il faut environ 20 minutes.":act==="cold"?"Trop froid : les enzymes humaines fonctionnent surtout à 37 °C.":"Trop chaud : l'enzyme est détruite et ne fonctionne plus.";
+    showMsg(m,base+(act==="ok"?" Compare maintenant les tubes : seul le tube « maman » devient rouge-orangé.":" Refais l'expérience dans de bonnes conditions."),act==="ok"?"good":"bad");
+  }
+  btnRow(c,[["Vérifier le protocole",0,check],["Lancer l'expérience",0,run],["Effacer",1,()=>{c.querySelectorAll("select").forEach(s=>{s.value="";s.classList.remove("ok","ko")});c.querySelectorAll(".tubebox").forEach(b=>{$(".tv",b).innerHTML=tubeSVG(null);$(".res",b).textContent=""});$(".msg",c).className="msg"}]]);
+}
+makeExp($("#expG"),true);makeExp($("#expF"),false);
+miniQCM($("#qcmTP"),"Interpréter les résultats",[
+ ["Tube MAMAN : y a-t-il de la molécule A ?",["Oui (+) : coloration rouge-orangé","Non (−)"],0,"Le rouge-orangé révèle la molécule A, première étape de la voie."],
+ ["Tube ENFANT : y a-t-il de la molécule A ?",["Oui (+)","Non (−) : pas de coloration"],1,"Même substrat, mêmes conditions, mais aucune molécule A."],
+ ["Activité de la tyrosinase dans le tube ENFANT",["+ (active)","− (inactive ou défectueuse)"],1,"Sans transformation de la tyrosine, la tyrosinase de l'enfant ne fonctionne pas."],
+ ["Témoin sans enzyme (tyrosine + eau) : pas de réaction car…",["il manquait l'enzyme","il manquait le substrat","la tyrosine est défectueuse","la substance A est défectueuse"],0,"Sans enzyme, la réaction ne se fait pas (ou beaucoup trop lentement)."],
+ ["Témoin sans substrat (eau + tyrosinase) : pas de réaction car…",["il manquait le substrat","il manquait l'enzyme","la tyrosinase est défectueuse","il manquait le produit"],0,"L'enzyme ne peut rien transformer sans substrat."],
+ ["Tube MAMAN : la réaction a eu lieu car…",["l'enzyme a permis la transformation du substrat en produit","la tyrosinase s'est transformée en substance A","la tyrosine est défectueuse","il manquait le produit"],0,"Une enzyme n'est pas transformée : elle transforme le substrat en produit."],
+ ["Tube ENFANT : la réaction n'a pas eu lieu car…",["la tyrosinase est défectueuse","il manquait le substrat","il manquait l'enzyme","la substance A est défectueuse"],0,"Substrat et enzyme sont présents : c'est donc l'enzyme qui ne fonctionne pas."],
+ ["À quoi servent les témoins ?",["à vérifier que la réaction exige bien l'enzyme et le substrat","à doubler les résultats","à chauffer les tubes","à colorer la tyrosine"],0,"Ils permettent d'attribuer le résultat à la seule tyrosinase de l'enfant."]
+],{t:"Étape 1 · guidé"},"Réponds d'abord pour chaque tube (avec la couleur observée), puis pour les témoins.");
+
+/* ============ TP : activité 3 ============ */
+(function(){
+  const r=$("#act3");
+  miniQCM(r,"Quelle stratégie ?",[
+   ["Pour savoir si l'albinisme des enfants est d'origine génétique, on…",["compare les séquences des allèles de la famille aux allèles de référence (fonctionnel et défectueux)","mesure la température de la peau","compte les chromosomes de la maman","goûte la tyrosine"],0,"Si les enfants portent l'allèle défectueux, l'origine est génétique."],
+   ["Le logiciel Geniegen2 sert à…",["aligner et comparer des séquences de nucléotides","dessiner des cellules","chauffer les tubes","mesurer la mélanine"],0,"On repère les différences entre les séquences."]
+  ],{t:"Étape 1 · guidé"});
+  // trouver la mutation
+  const N="CTGCCAACGATCCTATCTTC",A="CTGCCAACAATCCTATCTTC",D=[...N].findIndex((c,i)=>c!==A[i]);
+  const c=mk("div","card",`<span class="step free">Étape 2 · sans aide</span><h2>Trouve la mutation</h2><p class="hint">Extrait d'alignement (inspiré de ta capture Geniegen2) : touche la colonne où les deux séquences diffèrent.</p><div class="aln"></div><div class="msg"></div>`);
+  const aln=$(".aln",c);aln.appendChild(mk("div","rl","Tyr+ normal<br>Tyr- albinisme"));
+  [...N].forEach((ch,i)=>{const b=mk("button","",ch+"\n"+A[i]);b.style.whiteSpace="pre";b.onclick=()=>{
+    aln.querySelectorAll("button").forEach(x=>x.classList.remove("ko"));
+    if(i===D){b.classList.add("ok");showMsg($(".msg",c),`Oui : ${N[D]} → ${A[D]}. Une modification de la séquence de nucléotides s'appelle une mutation ; elle peut rendre l'enzyme non fonctionnelle.`,"good")}
+    else{b.classList.add("ko");showMsg($(".msg",c),"Cette colonne est identique dans les deux séquences : compare lettre à lettre.","bad")}};aln.appendChild(b)});
+  r.appendChild(c);
+  // génotypes
+  const who=["Maman","Enfant 1","Enfant 2"],exp=[["Tyr+ // Tyr-","hétérozygote"],["Tyr- // Tyr-","homozygote"],["Tyr- // Tyr-","homozygote"]];
+  const g=mk("div","card",`<span class="step free">Étape 2 · sans aide</span><h2>Écrire les génotypes</h2>
+   <p class="hint">Indices : les enfants sont albinos (tyrosinase défectueuse). La maman a une peau pigmentée et, dans l'expérience, sa tyrosinase fonctionne. Tyr- est récessif : il ne s'exprime que s'il est en deux exemplaires.</p>
+   ${who.map((w,i)=>`<div class="gt"><b>${w}</b><select data-i="${i}" data-k="g"><option value="">génotype ?</option><option>Tyr+ // Tyr+</option><option>Tyr+ // Tyr-</option><option>Tyr- // Tyr-</option></select><select data-i="${i}" data-k="z"><option value="">zygotie ?</option><option>homozygote</option><option>hétérozygote</option></select></div>`).join("")}<div class="msg"></div>`);
+  r.appendChild(g);
+  btnRow(g,[["Vérifier",0,()=>{let n=0;who.forEach((w,i)=>{const a=$(`select[data-i="${i}"][data-k="g"]`,g),z=$(`select[data-i="${i}"][data-k="z"]`,g);
+      const ga=a.value===exp[i][0],za=z.value===exp[i][1];a.className=ga?"ok":"ko";z.className=za?"ok":"ko";if(ga&&za)n++});
+    showMsg($(".msg",g),n===3?"Parfait : maman hétérozygote Tyr+//Tyr-, enfants homozygotes Tyr-//Tyr-. Elle porte l'allèle défectueux sans être albinos ; ses enfants en ont reçu deux exemplaires.":`${n} / 3 corrects. Réfléchis : qui n'a que des allèles défectueux ? Qui en a un seul des deux types ?`,n===3?"good":"bad")}],
+    ["Solution",1,()=>{who.forEach((w,i)=>{$(`select[data-i="${i}"][data-k="g"]`,g).value=exp[i][0];$(`select[data-i="${i}"][data-k="z"]`,g).value=exp[i][1]})}]]);
+  miniQCM(r,"Conclure",[
+   ["Comment appelle-t-on la modification de la séquence de nucléotides d'un gène ?",["une mutation","une division","un caryotype","une expression"],0,"Elle peut changer la protéine fabriquée."],
+   ["Quelle conséquence possible d'une mutation dans le gène de la tyrosinase ?",["l'enzyme fabriquée n'est plus fonctionnelle","le noyau disparaît","la cellule perd tous ses gènes","la tyrosine devient une enzyme"],0,"D'où l'absence de mélanine."]
+  ],{t:"Étape 2 · sans aide",free:1});
+})();
+
+/* ============ ENTRAÎNEMENT : vrai / faux ============ */
+const VF=[
+ ["Les cellules spécialisées d'un même organisme ont des ADN différents.",false,"Elles ont toutes le même patrimoine génétique : mêmes chromosomes, mêmes gènes, même ADN."],
+ ["Dans une cellule, tous les gènes sont exprimés en permanence.",false,"Certains gènes s'expriment, d'autres restent inactifs."],
+ ["Un gène est un fragment de la molécule d'ADN.",true,"C'est une séquence de nucléotides."],
+ ["Dans l'ADN, l'adénine s'associe à la cytosine.",false,"A s'associe à T, et C à G."],
+ ["Chaque chromosome est constitué d'une seule molécule d'ADN.",true,"Très enroulée sur elle-même."],
+ ["Une enzyme est transformée au cours de la réaction qu'elle catalyse.",false,"Elle n'est pas transformée : elle transforme le substrat en produit."],
+ ["Une enzyme est un organite.",false,"C'est une molécule (une protéine)."],
+ ["Sans enzyme, une réaction biochimique de la cellule se déroule très lentement, voire pas du tout.",true,"D'où le rôle de catalyseur biologique."],
+ ["Deux voies métaboliques interconnectées ont une molécule en commun.",true,"Par exemple B : intermédiaire de la voie 1 et substrat de la voie 2."],
+ ["Le métabolisme est identique dans toutes les cellules d'un organisme.",false,"Il diffère d'une cellule spécialisée à l'autre."],
+ ["Dans le tube ENFANT, la solution devient rouge-orangé.",false,"Il n'y a pas de molécule A : la tyrosinase de l'enfant est défectueuse."],
+ ["Un tube témoin sans enzyme montre que la réaction a lieu seule, sans enzyme.",false,"Au contraire : sans enzyme, pas de réaction."],
+ ["Une personne hétérozygote Tyr+ // Tyr- possède deux allèles identiques.",false,"Hétérozygote = deux allèles différents."],
+ ["Une mutation est une modification de la séquence de nucléotides d'un gène.",true,"Elle peut rendre une enzyme non fonctionnelle."],
+ ["La respiration cellulaire se déroule dans les chloroplastes.",false,"Elle a lieu dans les mitochondries."],
+ ["La photosynthèse n'a lieu que si la cellule est éclairée.",true,"Elle utilise l'énergie lumineuse."],
+ ["Une cellule autotrophe ne respire pas.",false,"Elle respire aussi, à partir de la matière organique qu'elle a produite."],
+ ["Une cellule hétérotrophe respire de la matière organique prélevée dans son environnement.",true,"Par exemple du glucose."]
+];
+function renderVF(){
+  const box=$("#vf");box.innerHTML="";let ok=0,done=0;
+  const sc=mk("div","msg");
+  shuffle(VF).forEach(([t,v,fb])=>{const d=mk("div","vf",`<p>${t}</p><div class="o"><button data-v="1">Vrai</button><button data-v="0">Faux</button></div><div class="fb"></div>`);let a=false;
+    d.querySelectorAll("button").forEach(b=>b.onclick=()=>{if(a)return;a=true;done++;const good=(b.dataset.v==="1")===v;if(good)ok++;b.classList.add(good?"ok":"ko");
+      $(".fb",d).textContent=(good?"Exact. ":"Faux. ")+fb;
+      if(done===VF.length)showMsg(sc,`Score : ${ok} / ${VF.length}`,ok>=VF.length*.8?"good":"bad")});box.appendChild(d)});
+  box.appendChild(sc);
+}
+$("#vfRst").onclick=renderVF;renderVF();
+
+/* ============ ENTRAÎNEMENT : rédaction ============ */
+const CONCL=[
+ "L'albinisme est dû à l'absence de mélanine, le pigment de la peau, fabriquée dans les mélanocytes par une voie métabolique qui transforme la tyrosine en mélanine.",
+ "Chaque étape de cette voie est assurée par une enzyme ; la première, la tyrosinase, transforme la tyrosine en une molécule A de couleur rouge-orangé.",
+ "Dans mon expérience, le tube MAMAN, qui contient la tyrosine et la tyrosinase de la maman, devient rouge-orangé : la molécule A est produite, donc sa tyrosinase fonctionne.",
+ "Dans le tube ENFANT, avec la même tyrosine et les mêmes conditions, aucune molécule A n'apparaît : la tyrosinase de l'enfant est défectueuse ; les tubes témoins confirment qu'il faut l'enzyme et le substrat pour que la réaction ait lieu.",
+ "Les enzymes sont des protéines fabriquées grâce à l'information génétique d'un gène : une modification de la séquence de nucléotides (mutation) peut rendre l'enzyme non fonctionnelle.",
+ "La comparaison des séquences avec les allèles de référence montre que les enfants sont homozygotes Tyr-//Tyr-, alors que la maman est hétérozygote Tyr+//Tyr-.",
+ "L'albinisme est donc bien dû à une anomalie génétique qui conduit à la synthèse d'une tyrosinase défectueuse : sans elle, la mélanine ne peut plus être produite dans les cellules de peau."
+];
+makeOrder($("#ordR"),{step:"Rédaction · guidé",title:"Construis la conclusion du TP4",hint:"Voici les 7 idées d'une bonne conclusion, mélangées. Remets-les dans un ordre logique : du caractère vers le gène, puis la preuve.",items:CONCL,why:"Plan attendu : voie métabolique → rôle de l'enzyme → expérience maman → expérience enfant et témoins → gène et mutation → génotypes → conclusion."});
+function makeWrite(root,o){
+  const c=mk("div","card",`<span class="step free">${o.step}</span><h2>${o.title}</h2><p class="hint">${o.prompt}</p>
+   ${o.hints?`<details class="mod"><summary>Un coup de pouce (amorces)</summary><ul class="key">${o.hints.map(h=>`<li>${h}</li>`).join("")}</ul></details>`:""}
+   <textarea class="ta" placeholder="Écris ta réponse ici…" style="${o.h?`min-height:${o.h}px`:""}"></textarea><div class="hint" style="margin:4px 0 0"><span class="wc">0</span> mots · objectif : au moins ${o.min}</div>
+   <div class="res"></div><details class="mod"><summary>Voir un modèle de réponse</summary><p>${o.model}</p></details>`);
+  const ta=$(".ta",c),wc=$(".wc",c);
+  ta.oninput=()=>{wc.textContent=(ta.value.trim().match(/\S+/g)||[]).length};
+  root.appendChild(c);
+  btnRow(c,[["Évaluer mon texte",0,()=>{
+      const p=plain(ta.value),w=(ta.value.trim().match(/\S+/g)||[]).length,res=$(".res",c);res.innerHTML="";
+      let n=0;o.crit.forEach(([t,f])=>{const ok=f(p);if(ok)n++;res.appendChild(mk("div","crit "+(ok?"ok":"ko"),`<span>${ok?"✔":"✘"}</span><span>${t}</span>`))});
+      const m=mk("div","msg show "+(n>=o.crit.length-1&&w>=o.min?"good":"bad"),`${n} / ${o.crit.length} idées trouvées · ${w} mots${w<o.min?" (trop court : développe et justifie)":""}.`);res.prepend(m)}],
+    ["Effacer",1,()=>{ta.value="";wc.textContent="0";$(".res",c).innerHTML=""}]]);
+}
+makeWrite($("#wr1"),{step:"Rédaction · sans aide",title:"Conclusion du TP4 (au moins 10 lignes)",min:110,h:260,
+ prompt:"Reprends tous les éléments du TP pour répondre au problème : « L'albinisme est dû à une anomalie génétique qui conduit à la synthèse d'une enzyme défectueuse, ne permettant pas la production de mélanine dans les cellules de peau. »",
+ hints:["Rappelle ce qu'est la mélanine et la voie qui la fabrique.","Explique le rôle de la tyrosinase.","Décris et interprète les tubes maman, enfant et les témoins.","Relie l'enzyme au gène : mutation, allèles Tyr+ / Tyr-, génotypes.","Termine par une phrase de conclusion qui répond au problème."],
+ crit:[["Mélanine, pigment de la peau, fabriquée par une voie métabolique (tyrosine → … → mélanine)",p=>/melanine/.test(p)&&/(voie metabolique|tyrosine|transformation|reaction)/.test(p)],
+  ["Rôle de l'enzyme : la tyrosinase catalyse la transformation de la tyrosine (en molécule A)",p=>/tyrosinase/.test(p)&&/(catalys|accelere|favorise|permet|transforme)/.test(p)],
+  ["Tube MAMAN : molécule A / coloration rouge-orangé, donc tyrosinase active",p=>/(maman|mere)/.test(p)&&/(rouge|orange|molecule a|substance a)/.test(p)],
+  ["Tube ENFANT : pas de molécule A, donc tyrosinase défectueuse",p=>/enfant/.test(p)&&/(defectueu|non fonctionnel|ne fonctionne pas|pas lieu|inactive)/.test(p)],
+  ["Rôle des tubes témoins (sans enzyme / sans substrat : pas de réaction)",p=>/temoin/.test(p)],
+  ["Origine génétique : gène ou allèle, mutation / séquence de nucléotides modifiée",p=>/(gene|allele)/.test(p)&&/(mutation|modification|sequence|nucleotide)/.test(p)],
+  ["Génotypes : enfants homozygotes Tyr-//Tyr-, maman hétérozygote",p=>/homozygote/.test(p)&&/heterozygote/.test(p)],
+  ["Conclusion explicite : albinisme → pas de mélanine produite",p=>/albinisme/.test(p)&&/(pas de|plus de|absence|ne peut pas|impossible|n est pas|ne permet pas).{0,40}melanine|melanine.{0,40}(pas|absen|impossible|manque)/.test(p)]],
+ model:CONCL.join(" ")});
+makeWrite($("#wr2"),{step:"Rédaction · sans aide",title:"Expliquer « expression différenciée des gènes »",min:40,h:150,
+ prompt:"En 3 ou 4 lignes, explique pourquoi une cellule de feuille et une cellule de racine d'une même plante, qui ont les mêmes gènes, sont pourtant différentes.",
+ hints:["Même patrimoine génétique dans toutes les cellules.","Gènes actifs et gènes inactifs.","Gènes exprimés différents selon la cellule.","Molécules différentes → organites et fonctions différents."],
+ crit:[["Toutes les cellules ont le même ADN / les mêmes gènes",p=>/(meme|memes|identique)/.test(p)&&/(adn|gene|patrimoine|caryotype)/.test(p)],
+  ["Certains gènes sont actifs (exprimés), d'autres inactifs",p=>/(actif|exprim)/.test(p)&&/(inactif|pas exprim|non exprim|d autres|certains)/.test(p)],
+  ["Ce ne sont pas les mêmes gènes qui s'expriment d'une cellule à l'autre",p=>/(pas les memes|different|selon la cellule|d une cellule a une autre|chaque type)/.test(p)],
+  ["Un gène exprimé fabrique une molécule : organites et fonction différents (spécialisation)",p=>/(molecule|proteine|enzyme)/.test(p)&&/(fonction|organite|specialis|chloroplaste|amyloplaste)/.test(p)]],
+ model:"Toutes les cellules d'une plante possèdent exactement le même patrimoine génétique, donc les mêmes gènes. Mais dans chaque cellule, certains gènes sont actifs, c'est-à-dire exprimés, et d'autres restent inactifs. Ce ne sont pas les mêmes gènes qui sont exprimés dans la cellule de feuille et dans la cellule de racine : elles fabriquent donc des molécules différentes, qui permettent de construire des organites différents (chloroplastes dans la feuille, amyloplastes dans la racine) et expliquent leurs fonctions différentes."});
+
+</script>
+</body>
+</html>
