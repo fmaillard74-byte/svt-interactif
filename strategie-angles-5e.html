@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Angles 5ème – Trouver la stratégie</title>
+<style>
+header{background:linear-gradient(135deg,#2f5bea,#6a3fd0);color:#fff;padding:18px 16px 14px}
+header h1{margin:0;font-size:1.35rem}
+header p{margin:4px 0 10px;opacity:.9;font-size:.95rem}
+.bar{height:10px;background:rgba(255,255,255,.3);border-radius:6px;overflow:hidden;max-width:520px}
+.bar i{display:block;height:100%;background:#ffd84d;width:0;transition:width .4s}
+#ptxt{font-size:.85rem;margin-top:4px}
+nav{display:flex;gap:8px;flex-wrap:wrap;padding:12px 16px;max-width:980px;margin:auto}
+nav button,.chip2{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font:inherit;cursor:pointer}
+nav button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+main{max-width:980px;margin:auto;padding:0 16px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chips button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:6px 12px;font:inherit;cursor:pointer}
+.chips button.on{border-color:var(--acc);background:#eaf0ff;font-weight:600}
+.chips button .d{color:var(--jsq);font-weight:700}
+.tabs{display:flex;gap:8px;margin:10px 0}
+.tabs button{flex:1;padding:10px;border-radius:10px;border:2px solid var(--line);background:#fff;font:inherit;font-weight:600;cursor:pointer}
+.tabs button.on{border-color:var(--acc);background:#eaf0ff;color:var(--acc)}
+.exhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:14px;align-items:start}
+@media(max-width:700px){.exhead{grid-template-columns:1fr}}
+.fig{width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:10px}
+h2{margin:0 0 6px;font-size:1.15rem}
+.part{border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0;background:#fcfdff}
+.part h3{margin:0 0 8px;font-size:1rem}
+.stepno{background:#eaf0ff;color:var(--acc);border-radius:8px;padding:1px 8px;font-size:.85rem;margin-right:6px}
+.part.done{background:#f4fbf6;border-color:#b9e2c8}
+.part.done .stepbox .okmsg{margin-bottom:6px}
+.copie{margin-bottom:8px}
+.row{display:flex;gap:8px;margin:5px 0;align-items:baseline}
+.lab{flex:0 0 5.6em;font-weight:700;font-size:.9rem}
+.row.jsq .lab,.chip.jsq,.lbl.jsq{color:var(--jsq)}
+.row.or .lab,.chip.or,.lbl.or{color:var(--or)}
+.row.donc .lab,.chip.donc,.lbl.donc{color:var(--donc)}
+.row .txt{flex:1;font-size:1.02rem}
+.chip{font-weight:700;border:1.5px solid currentColor;border-radius:8px;padding:1px 8px;font-size:.9rem;white-space:nowrap}
+.prompt{margin:8px 0}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--acc);background:#f2f6ff}
+.opt.good{background:var(--ok);border-color:#3aa86a}
+.opt.bad{background:var(--bad);border-color:#e08a8a;opacity:.8}
+.msg{margin:8px 0;font-size:.95rem;color:var(--mut)}
+.btn{border:0;background:var(--acc);color:#fff;border-radius:10px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer;margin:4px 6px 4px 0}
+.btn.sec{background:#e8ebf5;color:var(--ink)}
+.line{font-size:1.1rem;margin:8px 0;line-height:2.4}
+input.blank{font:inherit;text-align:center;border:1.5px solid #9aa6c8;border-radius:8px;padding:3px 4px;margin:0 3px;min-width:2.8em}
+input.blank.good{background:var(--ok);border-color:#3aa86a}
+input.blank.bad{background:var(--bad);border-color:#d66}
+.hin{position:relative;display:inline-block}
+.hin::before,.ang::before{content:"";position:absolute;left:10%;right:10%;top:-.3em;height:.3em;border-top:1.6px solid currentColor;border-radius:50% 50% 0 0/100% 100% 0 0}
+.ang{position:relative;display:inline-block;padding:0 1px;margin-top:.3em}
+.okmsg{color:var(--jsq);font-weight:700;margin-top:6px}
+.free label{display:block;font-weight:700;margin:10px 0 3px}
+.free textarea{width:100%;min-height:58px;font:inherit;border:1.5px solid var(--line);border-radius:10px;padding:8px;resize:vertical}
+.free textarea.jsq{border-left:5px solid var(--jsq)}.free textarea.or{border-left:5px solid var(--or)}.free textarea.donc{border-left:5px solid var(--donc)}
+.symbars{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.sym{border:1.5px solid var(--line);background:#fff;border-radius:8px;min-width:2.3em;padding:4px 8px;font:inherit;cursor:pointer}
+.free textarea{font-size:16px}
+.final{margin:10px 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.final input[type=text]{width:6em;font:inherit;padding:5px;border:1.5px solid var(--line);border-radius:8px}
+.check{list-style:none;padding:0;margin:8px 0}
+.check li{margin:3px 0}
+.check .y{color:var(--jsq)}.check .w{color:#b25c00}
+.model{background:#fffbea;border:1px dashed #d9b84a;border-radius:10px;padding:8px 10px;margin-top:8px}
+.banner{background:var(--ok);border:1px solid #3aa86a;border-radius:12px;padding:10px 14px;margin:10px 0}
+.rappel h3{margin:14px 0 4px;font-size:1.02rem}
+.rappel .prop{border-left:5px solid var(--or);background:#f3f7ff;padding:6px 10px;border-radius:8px;margin:6px 0}
+.rappel .prop.p2{border-color:var(--donc);background:#fff3fa}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.small{font-size:.9rem;color:var(--mut)}
+.tri3{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.tri3 span{padding:3px 10px;border-radius:8px;border:1.5px solid currentColor;font-weight:700}
+.stmt{font-size:1.02rem}
+.seg{border-radius:4px;transition:background .2s}
+.seg.hl{background:#ffe27a;box-shadow:0 0 0 2px #ffe27a}
+.phase{border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0;background:#fcfdff}
+.phase h3{margin:0 0 6px}
+.trow{border-top:1px solid var(--line);padding:8px 0}
+.trow .tt{font-size:1.05rem;margin-bottom:5px}
+.tb{display:flex;gap:6px;flex-wrap:wrap}
+.cb{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font:inherit;font-size:.9rem;cursor:pointer}
+.cb:hover:not(:disabled){border-color:var(--acc);background:#f2f6ff}
+.cb.good{background:var(--ok);border-color:#3aa86a}.cb.bad{background:var(--bad);border-color:#e08a8a;opacity:.75}
+.tmsg{font-size:.9rem;color:var(--mut);margin-top:3px}
+.opt ol{margin:0;padding-left:1.3em}
+.sbox{border-left:4px solid var(--acc);padding:6px 10px;margin:10px 0;background:#f6f8ff;border-radius:8px}
+.sbox.done{border-color:#3aa86a;background:#f4fbf6}
+.chips2{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip2{border:1.5px solid #9aa6c8;background:#fff;border-radius:10px;padding:7px 11px;font:inherit;cursor:pointer}
+.chip2.on{background:#fff2b8;border-color:#d9a400;font-weight:600}
+.chip2.unk{border-style:dashed;color:#666}
+.chip2.known{border-color:#3aa86a}
+.chip2:disabled{cursor:default;opacity:.85}
+.q{background:#f3f7ff;border-left:5px solid var(--or);padding:7px 11px;border-radius:8px;margin:7px 0}
+.warn{background:#fff6e5;border-left:5px solid #e0a000;padding:7px 11px;border-radius:8px;margin:9px 0}
+.msg ul{margin:4px 0 4px 1.1em;padding:0}
+</style>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#1d2433;--mut:#5d667a;--line:#dfe3ee;--acc:#2f5bea;--jsq:#12874a;--or:#1f5fbf;--donc:#c2188a;--ok:#e3f6ea;--bad:#fde8e8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Angles en 5ème : trouver la stratégie</h1>
+  <p>Avant d'écrire : que cherche-t-on, que sait-on, quel plan ? Puis le « Je sais que » devient facile.</p>
+  <div class="bar"><i id="pbar"></i></div><div id="ptxt"></div>
+</header>
+<nav id="nav"></nav>
+<main id="app"></main>
+<script>
+/* ---------- utilitaires ---------- */
+const NS='http://www.w3.org/2000/svg';
+const $=(s,r=document)=>r.querySelector(s);
+function el(t,c,h){const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function fmt(s){return String(s).replace(/@([A-Za-z]+)@/g,'<span class="ang">$1</span>').replace(/\/\//g,'∥')}
+const noacc=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+let prog={};try{prog=JSON.parse(localStorage.getItem('strat5e')||'{}')}catch(e){}
+function save(){try{localStorage.setItem('strat5e',JSON.stringify(prog))}catch(e){}}
+
+/* ---------- propriétés du cours ---------- */
+const PROPS={
+ SUM:{t:"dans un triangle, la somme des mesures des angles est égale à 180°",use:"À utiliser quand on connaît deux angles d'un triangle et qu'on cherche le troisième.",kw:[/somme/,/180/],lab:"la somme des angles d'un triangle vaut 180°"},
+ FLAT:{t:"deux angles qui forment un angle plat ont des mesures dont la somme est 180°",use:"À utiliser quand trois points sont alignés : deux angles côte à côte forment un angle plat.",kw:[/180|plat|suppl/],lab:"angle plat : somme 180°"},
+ RIGHT:{t:"un angle droit mesure 90°",use:"Un angle droit (petit carré sur la figure) mesure 90°.",kw:[/90|droit/],lab:"un angle droit mesure 90°"},
+ OPP:{t:"si deux angles sont opposés par le sommet, alors ils sont de même mesure",use:"À utiliser quand deux droites se croisent : les angles « face à face » ont la même mesure.",kw:[/oppos/],lab:"angles opposés par le sommet"},
+ ALT:{t:"si deux droites parallèles sont coupées par une sécante, alors les angles alternes-internes formés sont de même mesure",use:"À utiliser quand on SAIT que les droites sont parallèles et qu'on cherche un angle en « Z ».",kw:[/altern/,/parall[^]*altern/],lab:"droites parallèles ➜ angles alternes-internes égaux"},
+ CORR:{t:"si deux droites parallèles sont coupées par une sécante, alors les angles correspondants formés sont de même mesure",use:"À utiliser quand on SAIT que les droites sont parallèles et qu'on cherche un angle en « F ».",kw:[/correspond/,/parall[^]*correspond/],lab:"droites parallèles ➜ angles correspondants égaux"},
+ RALT:{t:"si deux angles alternes-internes sont de même mesure, alors ils déterminent des droites parallèles",use:"À utiliser quand on veut PROUVER que des droites sont parallèles, en comparant deux angles alternes-internes.",kw:[/altern/,/altern[^]*parall/],lab:"angles alternes-internes égaux ➜ droites parallèles"},
+ RCORR:{t:"si deux angles correspondants sont de même mesure, alors ils déterminent des droites parallèles",use:"À utiliser quand on veut PROUVER que des droites sont parallèles, en comparant deux angles correspondants.",kw:[/correspond/,/correspond[^]*parall/],lab:"angles correspondants égaux ➜ droites parallèles"},
+ ISO:{t:"dans un triangle isocèle, les angles à la base sont de même mesure",use:"À utiliser dans un triangle isocèle (deux côtés codés égaux).",kw:[/isoc|base/],lab:"angles à la base d'un triangle isocèle"},
+ SAME:{t:"deux angles dont les côtés sont portés par les mêmes droites sont un seul et même angle",use:"À utiliser quand les points sont alignés de façon à ce que les deux angles se confondent.",kw:[/m[eê]me|confondu|align/],lab:"c'est le même angle"}
+};
+
+/* ---------- figures ---------- */
+const svgWrap=(w,h,i)=>`<svg class="fig" viewBox="0 0 ${w} ${h}" xmlns="${NS}" role="img">${i}</svg>`;
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.size||15}" font-weight="${o.w||600}" fill="${o.fill||'#1d2433'}" text-anchor="${o.a||'middle'}">${s}</text>`;
+const LN=(a,b,c='#1d2433',w=2)=>`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+const unit=(q,p)=>{const d=[q[0]-p[0],q[1]-p[1]],L=Math.hypot(...d);return[d[0]/L,d[1]/L]};
+function sector(P,Q1,Q2,r,col,label,fill=false,lr){
+ const a1=Math.atan2(Q1[1]-P[1],Q1[0]-P[0]),a2=Math.atan2(Q2[1]-P[1],Q2[0]-P[0]);
+ let d=a2-a1;while(d>Math.PI)d-=2*Math.PI;while(d<=-Math.PI)d+=2*Math.PI;
+ const sw=d>0?1:0,p1=[P[0]+r*Math.cos(a1),P[1]+r*Math.sin(a1)],p2=[P[0]+r*Math.cos(a2),P[1]+r*Math.sin(a2)];
+ let s=fill?`<path d="M${P} L${p1} A${r},${r} 0 0 ${sw} ${p2} Z" fill="${col}" fill-opacity=".3" stroke="${col}" stroke-width="1.5"/>`
+  :`<path d="M${p1} A${r},${r} 0 0 ${sw} ${p2}" fill="none" stroke="${col}" stroke-width="2.2"/>`;
+ if(label){const am=a1+d/2,R=lr||r+15;s+=T(P[0]+R*Math.cos(am),P[1]+R*Math.sin(am)+5,label,{size:13,fill:col})}
+ return s}
+const BLUE='#1f5fbf',PINK='#c2188a',GREEN='#12874a';
+function sq(p,q1,q2,k=12){const u1=unit(q1,p),u2=unit(q2,p);return`<path d="M${p[0]+u1[0]*k},${p[1]+u1[1]*k} L${p[0]+(u1[0]+u2[0])*k},${p[1]+(u1[1]+u2[1])*k} L${p[0]+u2[0]*k},${p[1]+u2[1]*k}" fill="none" stroke="#d33" stroke-width="2"/>`}
+function tri(pts,names,vals,ox=0,oy=0,tag=''){
+ const c=[(pts[0][0]+pts[1][0]+pts[2][0])/3,(pts[0][1]+pts[1][1]+pts[2][1])/3];
+ let s=`<g transform="translate(${ox},${oy})"><polygon points="${pts.map(p=>p.join(',')).join(' ')}" fill="#fff8e6" stroke="#1d2433" stroke-width="2" stroke-linejoin="round"/>`;
+ pts.forEach((p,i)=>{const dx=c[0]-p[0],dy=c[1]-p[1],L=Math.hypot(dx,dy);
+  s+=T(p[0]-dx/L*15,p[1]-dy/L*15+5,names[i],{size:16});
+  const v=vals[i];
+  if(v==='R')s+=sq(p,pts[(i+1)%3],pts[(i+2)%3]);
+  else s+=T(p[0]+dx*.38,p[1]+dy*.38+5,v==='?'?'?':v+'°',{size:v==='?'?20:13,fill:v==='?'?PINK:BLUE,w:700})});
+ return s+tag+'</g>'}
+const tagT=t=>T(6,16,t,{a:'start',size:16,fill:'#888'});
+const PA=[[100,22],[18,130],[185,112]],PB=[[20,28],[185,15],[60,135]],PR=[[30,22],[170,8],[44,162]],PR2=[[90,20],[20,150],[220,90]];
+
+/* ---------- figures ---------- */
+function fig1(V){const Cp=[190,18],Ap=[50,172],Bp=[330,172],Mp=[Cp[0]+.45*(Ap[0]-Cp[0]),Cp[1]+.45*(Ap[1]-Cp[1])],Np=[Cp[0]+.45*(Bp[0]-Cp[0]),Cp[1]+.45*(Bp[1]-Cp[1])];
+ return svgWrap(380,195,`<polygon points="${Cp} ${Ap} ${Bp}" fill="none" stroke="#1d2433" stroke-width="2"/>`+LN([Mp[0]-12,Mp[1]],[Np[0]+12,Np[1]])+T(Cp[0],Cp[1]-5,'C')+T(Ap[0]-10,Ap[1]+8,'A')+T(Bp[0]+10,Bp[1]+8,'B')+T(Mp[0]-14,Mp[1]-4,'M')+T(Np[0]+14,Np[1]-4,'N')+sector(Mp,Ap,Np,22,GREEN,V.amn+'°',false,40)+sector(Ap,Cp,Bp,26,PINK,V.cab+'°',false,48))}
+function fig2(V){const Mp=[50,45],Jp=[240,45],Kp=[192,113],Lp=[170,145],Np=[260,145],Ip=[264,10];
+ return svgWrap(330,185,LN([30,45],[300,45],'#1f5fbf')+LN([130,145],[310,145],'#1f5fbf')+LN([Ip[0]+3,Ip[1]-5],[150,175])+LN(Mp,Np)+T(Ip[0]+12,Ip[1]+6,'I')+T(Jp[0]+8,Jp[1]-8,'J')+T(Mp[0],Mp[1]-8,'M')+T(Kp[0]-12,Kp[1]-4,'K')+T(Lp[0]-12,Lp[1]+16,'L')+T(Np[0]+10,Np[1]+16,'N')+sector(Jp,Mp,Ip,24,PINK,V.mji+'°',false,44)+sector(Lp,Kp,Np,28,BLUE,V.kln+'°',false,50))}
+function fig3(V){const J=[70,160],K_=[300,226],I=[170,75],x=[40,38],y=[340,124],z=[210,41];
+ return svgWrap(360,245,LN(x,y,'#1f5fbf')+LN([30,140],[330,226],'#1f5fbf')+LN(J,z)+LN(I,K_)+[['x',x,-12,0],['y',y,12,0],['z',z,10,-4],['I',I,-6,-12],['J',J,-12,14],['K',K_,8,18]].map(([n,p,dx,dy])=>T(p[0]+dx,p[1]+dy,n)).join('')+sector(I,J,K_,26,GREEN,V.i+'°',false,45)+sector(K_,J,I,40,BLUE,V.k+'°',false,60)+sector(I,y,z,26,'#d9731a','?',false,46)+T(310,64,'(xy) // (JK)',{fill:BLUE,size:13}))}
+function fig4(V){const O=[175,85],Ap=[105,40],Bp=[255,40],Cp=[245,130],Dp=[95,130];
+ return svgWrap(350,170,LN([60,40],[300,40],'#1f5fbf')+LN([50,130],[300,130],'#1f5fbf')+LN(Ap,Cp)+LN(Bp,Dp)+T(Ap[0]-10,Ap[1]-6,'A')+T(Bp[0]+10,Bp[1]-6,'B')+T(Cp[0]+10,Cp[1]+16,'C')+T(Dp[0]-10,Dp[1]+16,'D')+T(O[0]+12,O[1]+4,'O')+sector(Bp,Ap,O,28,PINK,V.abo+'°',false,48)+sector(O,Ap,Bp,18,GREEN,V.aob+'°',false,36)+sector(Cp,O,Dp,28,'#d9731a','?',false,48)+T(320,35,'(AB)',{fill:BLUE,size:13})+T(320,125,'(CD)',{fill:BLUE,size:13}))}
+function fig5(D){const th=22*Math.PI/180,u=[Math.cos(th),-Math.sin(th)],w=[-Math.sin(th),-Math.cos(th)];
+ const B=[60,178],Ap=[B[0]+85*w[0],B[1]+85*w[1]],k=85*Math.tan((90-D)*Math.PI/180),Dp=[B[0]+k*u[0],B[1]+k*u[1]],Cp=[(Ap[0]+Dp[0])/2,(Ap[1]+Dp[1])/2];
+ const tick=(p,q)=>{const mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2,v=unit(q,p),n=[-v[1],v[0]];return[-3,3].map(o=>LN([mx+n[0]*6+v[0]*o,my+n[1]*6+v[1]*o],[mx-n[0]*6+v[0]*o,my-n[1]*6+v[1]*o],'#c22',2)).join('')};
+ return svgWrap(300,210,`<polygon points="${Ap} ${B} ${Dp}" fill="#fff8e6" stroke="#1d2433" stroke-width="2"/>`+LN(B,Cp)+tick(B,Cp)+tick(Cp,Dp)+sq(B,Ap,Dp)+T(Ap[0]-10,Ap[1]-6,'A')+T(B[0],B[1]+20,'B')+T(Cp[0],Cp[1]-10,'C')+T(Dp[0]+10,Dp[1]-6,'D')+sector(Dp,B,Cp,26,BLUE,D+'°',false,48)+sector(B,Ap,Cp,22,'#d9731a','?',false,44))}
+function fig6(al){const Ap=[234,52],Bp=[150,152],xp=[20,52],yp=[340,52],zp=[20,152],tp=[340,152],up=[104,206],vp=[282,2];
+ return svgWrap(360,215,LN(xp,yp)+LN(zp,tp)+LN(up,vp)+[['x',xp,-12,-6],['y',yp,12,-6],['z',zp,-12,-6],['t',tp,12,-6],['u',up,-12,6],['v',vp,12,8]].map(([n,p,dx,dy])=>T(p[0]+dx,p[1]+dy,n)).join('')+T(Ap[0]+10,Ap[1]-8,'A')+T(Bp[0]-12,Bp[1]-8,'B')+sector(Ap,yp,up,24,PINK,al+'°',false,42)+sector(Bp,vp,tp,22,'#d9731a','?',false,40)+T(300,132,'(xy) // (tz)',{fill:BLUE,size:14}))}
+function fig7(V){const O=[175,85],Ap=[105,40],Bp=[255,40],Cp=[95,130],Dp=[245,130];
+ return svgWrap(350,170,LN([60,40],[300,40],'#1f5fbf')+LN([50,130],[300,130],'#1f5fbf')+LN(Ap,Dp)+LN(Bp,Cp)+T(Ap[0]-10,Ap[1]-6,'A')+T(Bp[0]+10,Bp[1]-6,'B')+T(Cp[0]-10,Cp[1]+16,'C')+T(Dp[0]+10,Dp[1]+16,'D')+T(O[0]+4,O[1]-8,'O')+sector(Bp,Ap,O,28,PINK,V.abo+'°',false,48)+sector(O,Ap,Bp,18,GREEN,V.aob+'°',false,36)+sector(Dp,Cp,O,28,BLUE,V.cdo+'°',false,48))}
+
+/* ---------- exercices ---------- */
+const EXS=[];
+const S=(id,t)=>({id,t});
+const PL=(steps,ok,why)=>({steps,ok,why});
+EXS.push({id:'s1',num:1,title:"Démontrer un parallélisme (angle plat, puis correspondants)",build(m){
+ const V=m==='g'?{amn:133,cab:47}:{amn:124,cab:56},cmn=180-V.amn;
+ return{fig:fig1(V),
+ stmt:[S('a','Les points C, M, A sont alignés'),' et ',S('b','les points C, N, B sont alignés'),'. On sait que ',S('c',`@AMN@ = ${V.amn}°`),' et ',S('d',`@CAB@ = ${V.cab}°`),'. ',S('e','Les droites (MN) et (AB) sont-elles parallèles ?')],
+ items:[
+  {id:'i1',t:'C, M et A sont alignés',j:'les points C, M et A sont alignés',cls:'use',seg:'a'},
+  {id:'i2',t:'C, N et B sont alignés',j:'',cls:'noise',seg:'b',why:"C'est vrai, mais aucun calcul ne passe par N et B : on n'en a pas besoin ici."},
+  {id:'i3',t:`@AMN@ = ${V.amn}°`,j:`@AMN@ = ${V.amn}°`,cls:'use',seg:'c'},
+  {id:'i4',t:`@CAB@ = ${V.cab}°`,j:`@CAB@ = ${V.cab}°`,cls:'use',seg:'d'},
+  {id:'i5',t:`@CMN@ = ${cmn}°`,j:`@CMN@ = ${cmn}°`,cls:'calc',why:"Cet angle n'est pas dans l'énoncé : il faut d'abord le calculer."},
+  {id:'i6',t:'(MN) // (AB)',j:'',cls:'goal',seg:'e',why:"C'est ce qu'on veut démontrer : on ne peut pas s'en servir comme donnée."}],
+ plans:[
+  PL(['Calculer @CMN@ avec l\'angle plat (C, M, A alignés)','Conclure : (MN) // (AB), car @CMN@ et @CAB@ sont correspondants et de même mesure (réciproque)'],true),
+  PL(['Dire que @CMN@ = @CAB@ (correspondants)','Conclure : (MN) // (AB)'],false,"Trop vite ! On ne connaît pas @CMN@ : il n'est pas dans l'énoncé."),
+  PL(['Calculer @CMN@ avec l\'angle plat','Conclure : (MN) // (AB), car @CMN@ et @CAB@ sont alternes-internes et de même mesure'],false,"@CMN@ et @CAB@ sont à la même place (en haut à gauche de chaque droite) : ce sont des correspondants (« F »), pas des alternes-internes."),
+  PL(['Calculer @CMN@ avec l\'angle plat','Comme (MN) // (AB), les angles correspondants sont égaux : conclure'],false,"On ne sait pas que (MN) et (AB) sont parallèles : c'est justement ce qu'on veut prouver. On utilise la réciproque.")],
+ steps:[
+  {title:'Calculer @CMN@',need:['i1','i3'],prop:'FLAT',donc:['@CMN@ + @AMN@ = 180°',`@CMN@ = 180 − ${V.amn} = ${cmn}°`],unlock:['i5']},
+  {title:'Conclure : (MN) // (AB)',need:['i5','i4'],prop:'RCORR',jtail:'ce sont des angles correspondants, de même mesure',donc:['(MN) // (AB)']}]}}});
+
+EXS.push({id:'s2',num:2,title:"Démontrer un parallélisme (angle plat, puis alternes-internes)",build(m){
+ const V=m==='g'?{mji:125,kln:55}:{mji:118,kln:62};
+ return{fig:fig2(V),
+ stmt:[S('a','Les points I, J, K, L sont alignés'),' et ',S('b','les points M, K, N sont alignés'),'. On sait que ',S('c',`@MJI@ = ${V.mji}°`),' et ',S('d',`@KLN@ = ${V.kln}°`),'. ',S('e','Les droites (MJ) et (LN) sont-elles parallèles ?')],
+ items:[
+  {id:'i1',t:'I, J, K et L sont alignés',j:'les points I, J, K et L sont alignés',cls:'use',seg:'a'},
+  {id:'i2',t:'M, K et N sont alignés',j:'',cls:'noise',seg:'b',why:"C'est vrai, mais cette information ne sert pas pour les angles qu'on va comparer."},
+  {id:'i3',t:`@MJI@ = ${V.mji}°`,j:`@MJI@ = ${V.mji}°`,cls:'use',seg:'c'},
+  {id:'i4',t:`@KLN@ = ${V.kln}°`,j:`@KLN@ = ${V.kln}°`,cls:'use',seg:'d'},
+  {id:'i5',t:`@KJM@ = ${V.kln}°`,j:`@KJM@ = ${V.kln}°`,cls:'calc',why:"Cet angle n'est pas dans l'énoncé : il faut d'abord le calculer."},
+  {id:'i6',t:'(MJ) // (LN)',j:'',cls:'goal',seg:'e',why:"C'est ce qu'on veut démontrer."}],
+ plans:[
+  PL(['Calculer @KJM@ avec l\'angle plat (I, J, K alignés)','Conclure : (MJ) // (LN), car @KJM@ et @KLN@ sont alternes-internes et de même mesure (réciproque)'],true),
+  PL(['Comparer @MJI@ et @KLN@','Conclure : ils sont différents, donc les droites ne sont pas parallèles'],false,"@MJI@ et @KLN@ ne sont pas des angles alternes-internes : on ne compare pas n'importe quels angles !"),
+  PL(['Calculer @KJM@ avec l\'angle plat','Conclure : (MJ) // (LN), car @KJM@ et @KLN@ sont correspondants et de même mesure'],false,"@KJM@ et @KLN@ sont de part et d'autre de la sécante, entre les deux droites : ce sont des alternes-internes (« Z »)."),
+  PL(['Dire que @KJM@ et @KLN@ sont alternes-internes et égaux','Conclure : (MJ) // (LN)'],false,"Trop vite ! On ne connaît pas @KJM@ : il faut d'abord le calculer.")],
+ steps:[
+  {title:'Calculer @KJM@',need:['i1','i3'],prop:'FLAT',donc:['@KJM@ + @MJI@ = 180°',`@KJM@ = 180 − ${V.mji} = ${V.kln}°`],unlock:['i5']},
+  {title:'Conclure : (MJ) // (LN)',need:['i5','i4'],prop:'RALT',jtail:'ce sont des angles alternes-internes, de même mesure',donc:['(MJ) // (LN)']}]}}});
+
+EXS.push({id:'s3',num:3,title:"Calculer un angle : triangle, puis droites parallèles",build(m){
+ const V=m==='g'?{i:87,k:32}:{i:74,k:38},ijk=180-V.i-V.k;
+ return{fig:fig3(V),
+ stmt:[S('a','Les droites (xy) et (JK) sont parallèles'),'. ',S('b','Le point I est à l\'intersection des droites (xy) et (Jz)'),'. On sait que ',S('c',`@KIJ@ = ${V.i}°`),' et ',S('d',`@JKI@ = ${V.k}°`),'. ',S('e','Calculer la mesure de l\'angle @yIz@.')],
+ items:[
+  {id:'i0',t:'IJK est un triangle',j:'IJK est un triangle',cls:'use'},
+  {id:'i1',t:'(xy) // (JK)',j:'(xy) // (JK)',cls:'use',seg:'a'},
+  {id:'i2',t:'(xy) et (JK) sont coupées par (Jz)',j:'(xy) et (JK) sont coupées par (Jz)',cls:'use',seg:'b'},
+  {id:'i3',t:`@KIJ@ = ${V.i}°`,j:`@KIJ@ = ${V.i}°`,cls:'use',seg:'c'},
+  {id:'i4',t:`@JKI@ = ${V.k}°`,j:`@JKI@ = ${V.k}°`,cls:'use',seg:'d'},
+  {id:'i5',t:`@IJK@ = ${ijk}°`,j:`@IJK@ = ${ijk}°`,cls:'calc',why:"Cet angle n'est pas dans l'énoncé : il faut d'abord le calculer."},
+  {id:'i6',t:'@yIz@ = ?',j:'',cls:'goal',seg:'e',why:"C'est l'angle qu'on cherche, pas une donnée."}],
+ plans:[
+  PL(['Calculer @IJK@ avec la somme des angles du triangle IJK','Calculer @yIz@ : (xy) // (JK), donc les angles correspondants @yIz@ et @IJK@ sont égaux'],true),
+  PL(['Dire que @yIz@ = @KIJ@ (correspondants)'],false,"@KIJ@ n'est pas à la même place que @yIz@ par rapport aux parallèles."),
+  PL(['Calculer @yIz@ avec la somme des angles du triangle IJK'],false,"@yIz@ n'est pas un angle du triangle IJK : il est à l'extérieur."),
+  PL(['Calculer @IJK@ avec la somme des angles','Prouver que (xy) // (JK) avec la réciproque'],false,"Ici le parallélisme est une donnée de l'énoncé : on utilise la propriété directe (parallèles ➜ angles égaux), pas la réciproque.")],
+ steps:[
+  {title:'Calculer @IJK@',need:['i0','i3','i4'],prop:'SUM',donc:['@IJK@ + @KIJ@ + @JKI@ = 180°',`@IJK@ = 180 − (${V.i} + ${V.k}) = ${ijk}°`],unlock:['i5']},
+  {title:'Calculer @yIz@',need:['i1','i2','i5'],prop:'CORR',jtail:'@yIz@ et @IJK@ sont des angles correspondants',donc:[`@yIz@ = @IJK@ = ${ijk}°`]}]}}});
+
+EXS.push({id:'s4',num:4,title:"Calculer un angle : triangle, puis alternes-internes",build(m){
+ const V=m==='g'?{abo:42,aob:78}:{abo:36,aob:82},oab=180-V.abo-V.aob;
+ return{fig:fig4(V),
+ stmt:[S('a','Les droites (AB) et (CD) sont parallèles'),'. ',S('b','Les droites (AC) et (BD) se coupent en O'),'. On sait que ',S('c',`@ABO@ = ${V.abo}°`),' et ',S('d',`@AOB@ = ${V.aob}°`),'. ',S('e','Déterminer la mesure de @OCD@.')],
+ items:[
+  {id:'i0',t:'OAB est un triangle',j:'OAB est un triangle',cls:'use'},
+  {id:'i1',t:'(AB) // (CD)',j:'(AB) // (CD)',cls:'use',seg:'a'},
+  {id:'i2',t:'(AB) et (CD) sont coupées par (AC)',j:'(AB) et (CD) sont coupées par (AC)',cls:'use',seg:'b'},
+  {id:'i3',t:`@ABO@ = ${V.abo}°`,j:`@ABO@ = ${V.abo}°`,cls:'use',seg:'c'},
+  {id:'i4',t:`@AOB@ = ${V.aob}°`,j:`@AOB@ = ${V.aob}°`,cls:'use',seg:'d'},
+  {id:'i5',t:`@OAB@ = ${oab}°`,j:`@OAB@ = ${oab}°`,cls:'calc',why:"Cet angle n'est pas dans l'énoncé : il faut d'abord le calculer."},
+  {id:'i7',t:'@COD@ et @AOB@ sont opposés par le sommet',j:'',cls:'noise',why:"C'est vrai, mais cela ne permet pas d'atteindre @OCD@."},
+  {id:'i6',t:'@OCD@ = ?',j:'',cls:'goal',seg:'e',why:"C'est l'angle qu'on cherche, pas une donnée."}],
+ plans:[
+  PL(['Calculer @OAB@ avec la somme des angles du triangle OAB','Calculer @OCD@ : (AB) // (CD), donc les angles alternes-internes @OAB@ et @OCD@ sont égaux'],true),
+  PL(['Dire que @OCD@ = @ABO@ (alternes-internes)'],false,"@OCD@ est alterne-interne avec @OAB@ (sécante (AC)). C'est @ABO@ qui l'est avec @CDO@ (sécante (BD))."),
+  PL(['Calculer @COD@ (opposé par le sommet à @AOB@)','Conclure : @OCD@ = @COD@'],false,"@COD@ et @OCD@ sont deux angles différents du triangle COD : rien ne les rend égaux."),
+  PL(['Calculer @OAB@ avec la somme des angles','Prouver que (AB) // (CD) avec la réciproque'],false,"Le parallélisme est donné par l'énoncé : on utilise la propriété directe, pas la réciproque.")],
+ steps:[
+  {title:'Calculer @OAB@',need:['i0','i3','i4'],prop:'SUM',donc:['@OAB@ + @ABO@ + @AOB@ = 180°',`@OAB@ = 180 − (${V.abo} + ${V.aob}) = ${oab}°`],unlock:['i5']},
+  {title:'Calculer @OCD@',need:['i1','i2','i5'],prop:'ALT',jtail:'@OAB@ et @OCD@ sont des angles alternes-internes',donc:[`@OCD@ = @OAB@ = ${oab}°`]}]}}});
+
+EXS.push({id:'s5',num:5,title:"Calculer un angle : triangle isocèle, puis angle droit",build(m){
+ const D=m==='g'?25:32,abc=90-D;
+ return{fig:fig5(D),
+ stmt:[S('a','ABD est un triangle rectangle en B'),' et ',S('b','BCD est un triangle isocèle en C'),'. ',S('c','C est un point du segment [AD]'),'. On donne ',S('d',`@BDC@ = ${D}°`),'. ',S('e','Déterminer @ABC@.')],
+ items:[
+  {id:'i1',t:'BCD est isocèle en C',j:'BCD est un triangle isocèle en C',cls:'use',seg:'b'},
+  {id:'i2',t:`@BDC@ = ${D}°`,j:`@BDC@ = ${D}°`,cls:'use',seg:'d'},
+  {id:'i3',t:'ABD est rectangle en B',j:'ABD est un triangle rectangle en B',cls:'use',seg:'a'},
+  {id:'i4',t:'C est un point de [AD]',j:'C est un point de [AD]',cls:'use',seg:'c'},
+  {id:'i5',t:`@CBD@ = ${D}°`,j:`@CBD@ = ${D}°`,cls:'calc',why:"Cet angle n'est pas dans l'énoncé : il faut d'abord le calculer."},
+  {id:'i7',t:`@BCD@ = ${180-2*D}°`,j:'',cls:'noise',why:"On pourrait le calculer, mais ce n'est pas utile pour trouver @ABC@."},
+  {id:'i6',t:'@ABC@ = ?',j:'',cls:'goal',seg:'e',why:"C'est l'angle qu'on cherche."}],
+ plans:[
+  PL(['Calculer @CBD@ : BCD est isocèle en C, donc les angles à la base sont égaux','Calculer @ABC@ : l\'angle droit @ABD@ est partagé en @ABC@ et @CBD@'],true),
+  PL(['Dire que @ABC@ = @BDC@ (angles à la base)'],false,"Le triangle isocèle est BCD (en C) : ce sont @CBD@ et @BDC@ qui sont égaux, pas @ABC@."),
+  PL(['Calculer @ABC@ avec la somme des angles du triangle ABC'],false,"On ne connaît encore aucun angle du triangle ABC."),
+  PL(['Calculer @CBD@ (isocèle)','Calculer @ABC@ avec un angle plat en B'],false,"Il n'y a pas d'angle plat en B : c'est l'angle droit @ABD@ qui est partagé en deux.")],
+ steps:[
+  {title:'Calculer @CBD@',need:['i1','i2'],prop:'ISO',donc:[`@CBD@ = @BDC@ = ${D}°`],unlock:['i5']},
+  {title:'Calculer @ABC@',need:['i3','i4','i5'],prop:'RIGHT',jtail:'l\'angle droit @ABD@ est partagé en @ABC@ et @CBD@',donc:['@ABC@ + @CBD@ = @ABD@ = 90°',`@ABC@ = 90 − ${D} = ${abc}°`]}]}}});
+
+EXS.push({id:'s6',num:6,title:"Calculer un angle : angle plat, puis correspondants",build(m){
+ const al=m==='g'?130:118,be=180-al;
+ return{fig:fig6(al),
+ stmt:[S('a','Les droites (xy) et (tz) sont parallèles'),'. ',S('b','La droite (uv) coupe (xy) en A et (tz) en B'),'. On sait que ',S('c',`@yAu@ = ${al}°`),'. ',S('e','Déterminer @vBt@.')],
+ items:[
+  {id:'i1',t:'(xy) // (tz)',j:'(xy) // (tz)',cls:'use',seg:'a'},
+  {id:'i2',t:'(xy) et (tz) sont coupées par (uv)',j:'(xy) et (tz) sont coupées par (uv)',cls:'use',seg:'b'},
+  {id:'i3',t:`@yAu@ = ${al}°`,j:`@yAu@ = ${al}°`,cls:'use',seg:'c'},
+  {id:'i4',t:'u, A et v sont alignés',j:'les points u, A et v sont alignés',cls:'use',seg:'b'},
+  {id:'i5',t:`@yAv@ = ${be}°`,j:`@yAv@ = ${be}°`,cls:'calc',why:"Cet angle n'est pas dans l'énoncé : il faut d'abord le calculer."},
+  {id:'i7',t:`@xAv@ = ${al}°`,j:'',cls:'noise',why:"C'est vrai (opposé par le sommet à @yAu@), mais cela ne mène pas à @vBt@."},
+  {id:'i6',t:'@vBt@ = ?',j:'',cls:'goal',seg:'e',why:"C'est l'angle qu'on cherche."}],
+ plans:[
+  PL(['Calculer @yAv@ avec l\'angle plat (u, A, v alignés)','Calculer @vBt@ : (xy) // (tz), donc les angles correspondants @vBt@ et @yAv@ sont égaux'],true),
+  PL(['Dire que @vBt@ = @yAu@ (correspondants)'],false,"@vBt@ est à la même place que @yAv@ (en haut à droite), pas que @yAu@."),
+  PL(['Dire que @vBt@ = @yAu@ (alternes-internes)'],false,"@vBt@ et @yAu@ ne sont pas alternes-internes."),
+  PL(['Calculer @yAv@ avec la somme des angles d\'un triangle','Calculer @vBt@ par les correspondants'],false,"Il n'y a aucun triangle sur cette figure : @yAv@ s'obtient avec l'angle plat.")],
+ steps:[
+  {title:'Calculer @yAv@',need:['i4','i3'],prop:'FLAT',donc:['@yAv@ + @yAu@ = 180°',`@yAv@ = 180 − ${al} = ${be}°`],unlock:['i5']},
+  {title:'Calculer @vBt@',need:['i1','i2','i5'],prop:'CORR',jtail:'@vBt@ et @yAv@ sont des angles correspondants',donc:[`@vBt@ = @yAv@ = ${be}°`]}]}}});
+
+EXS.push({id:'s7',num:7,title:"Démontrer un parallélisme : le piège des angles égaux",build(m){
+ const V=m==='g'?{abo:55,aob:70,cdo:55}:{abo:48,aob:66,cdo:66},bao=180-V.abo-V.aob;
+ return{fig:fig7(V),
+ stmt:[S('a','Les droites (AD) et (BC) se coupent en O'),'. On sait que ',S('c',`@ABO@ = ${V.abo}°`),', ',S('d',`@AOB@ = ${V.aob}°`),' et ',S('f',`@CDO@ = ${V.cdo}°`),'. ',S('e','Les droites (AB) et (CD) sont-elles parallèles ?')],
+ items:[
+  {id:'i0',t:'OAB est un triangle',j:'OAB est un triangle',cls:'use'},
+  {id:'i1',t:'(AB) et (CD) sont coupées par (AD)',j:'(AB) et (CD) sont coupées par (AD)',cls:'use',seg:'a'},
+  {id:'i2',t:`@ABO@ = ${V.abo}°`,j:`@ABO@ = ${V.abo}°`,cls:'use',seg:'c'},
+  {id:'i3',t:`@AOB@ = ${V.aob}°`,j:`@AOB@ = ${V.aob}°`,cls:'use',seg:'d'},
+  {id:'i4',t:`@CDO@ = ${V.cdo}°`,j:`@CDO@ = ${V.cdo}°`,cls:'use',seg:'f'},
+  {id:'i5',t:`@BAO@ = ${bao}°`,j:`@BAO@ = ${bao}°`,cls:'calc',why:"Cet angle n'est pas dans l'énoncé : il faut d'abord le calculer."},
+  {id:'i7',t:`@COD@ = ${V.aob}°`,j:'',cls:'noise',why:"C'est vrai (opposé par le sommet à @AOB@), mais cela ne sert pas à comparer les bons angles."},
+  {id:'i6',t:'(AB) // (CD)',j:'',cls:'goal',seg:'e',why:"C'est ce qu'on veut démontrer."}],
+ plans:[
+  PL(['Calculer @BAO@ avec la somme des angles du triangle OAB','Conclure : (AB) // (CD), car @BAO@ et @CDO@ sont alternes-internes et de même mesure (réciproque)'],true),
+  PL(['Comparer @ABO@ et @CDO@','Conclure : s\'ils sont égaux, (AB) // (CD)'],false,"@ABO@ et @CDO@ ne sont pas formés avec la même sécante : ils ne sont pas alternes-internes. Ce piège est classique !"),
+  PL(['Dire que @BAO@ et @CDO@ sont alternes-internes et égaux','Conclure : (AB) // (CD)'],false,"Trop vite ! On ne connaît pas @BAO@ : il faut d'abord le calculer."),
+  PL(['Calculer @BAO@ avec la somme des angles du triangle OAB','Conclure : (AB) // (CD), car @BAO@ et @CDO@ sont correspondants et de même mesure'],false,"@BAO@ et @CDO@ sont de part et d'autre de la sécante (AD), entre les droites : ce sont des alternes-internes (« Z »).")],
+ steps:[
+  {title:'Calculer @BAO@',need:['i0','i2','i3'],prop:'SUM',donc:['@BAO@ + @ABO@ + @AOB@ = 180°',`@BAO@ = 180 − (${V.abo} + ${V.aob}) = ${bao}°`],unlock:['i5']},
+  {title:'Conclure : (AB) // (CD)',need:['i1','i5','i4'],prop:'RALT',jtail:'ce sont des angles alternes-internes, de même mesure',donc:['(AB) // (CD)']}]}}});
+
+/* ---------- affichage ---------- */
+const CATS=[['use','Donné et utile'],['noise','Inutile ici'],['calc','À calculer d\'abord'],['goal','C\'est le but']];
+const GEN={ 'calc>use':"Est-ce écrit dans l'énoncé ? Non : on ne peut pas l'utiliser avant de l'avoir calculé.",'calc>noise':"Cet angle sera nécessaire : il n'est simplement pas donné, il faut le calculer.",'calc>goal':"Ce n'est pas le but final : c'est une étape intermédiaire à calculer.",
+ 'use>noise':"Regarde ce qu'on doit comparer ou calculer : cette information sert vraiment.",'use>calc':"Cette information est écrite dans l'énoncé (ou visible sur la figure).",'use>goal':"Ce n'est pas ce qu'on cherche : c'est une donnée.",
+ 'noise>use':"Réfléchis : en as-tu vraiment besoin pour avancer ?",'noise>calc':"On n'a pas besoin de cet angle.",'noise>goal':"Ce n'est pas le but de l'exercice.",
+ 'goal>use':"Attention : c'est ce qu'on veut trouver ou démontrer, ce n'est pas une donnée.",'goal>noise':"C'est la question posée !",'goal>calc':"C'est le but final, pas une étape."};
+const ui={ex:null,mode:'g',view:'methode'};
+const app=$('#app'),nav=$('#nav');
+const TOTAL=EXS.length;
+function updateProgress(){const n=Object.keys(prog).filter(k=>prog[k]).length;$('#pbar').style.width=(100*n/TOTAL)+'%';$('#ptxt').textContent=n+' / '+TOTAL+' exercices réussis'}
+function renderNav(){nav.innerHTML='';const m=el('button',ui.view==='methode'?'on':'','📘 Méthode');m.onclick=()=>{ui.view='methode';render()};nav.append(m);
+ EXS.forEach(e=>{const done=prog[e.id+':f'];const b=el('button',ui.view==='ex'&&ui.ex===e.id?'on':'',`Ex ${e.num}${done?' ✔':''}`);b.onclick=()=>{ui.view='ex';ui.ex=e.id;render()};nav.append(b)})}
+function render(){renderNav();updateProgress();app.innerHTML='';window.scrollTo(0,0);if(ui.view==='methode')return methode();exercise(EXS.find(e=>e.id===ui.ex))}
+function methode(){
+ const c=el('div','card',`<h2>Avant d'écrire : trouver la stratégie</h2>
+ <p>Le plus difficile n'est pas la propriété : c'est <b>savoir par où commencer</b> et <b>quelles informations reprendre</b>. Pour chaque exercice, on s'entraîne à répondre à 3 questions <u>avant</u> d'écrire :</p>
+ <div class="q"><b>1. Que cherche-t-on ?</b> Calculer un angle, ou démontrer que des droites sont parallèles ?</div>
+ <div class="q"><b>2. Que sait-on déjà ?</b> Pour chaque information : est-elle <i>donnée</i> (énoncé, figure) ? ou faut-il d'abord la <i>calculer</i> ? Est-elle <i>utile</i> ?</div>
+ <div class="q"><b>3. Quel est le plan ?</b> Souvent en 2 étapes : d'abord obtenir l'angle qui manque, ensuite conclure avec la propriété.</div>
+ <p>Ensuite le « <b style="color:var(--jsq)">Je sais que</b> » devient facile : ce sont les <b>informations de l'énoncé</b> (ou de ton résultat précédent) qui entrent dans la propriété que tu vas utiliser — et rien d'autre.</p>
+ <div class="warn">⚠ Deux pièges : <b>partir trop vite</b> (utiliser un angle qu'on n'a pas encore calculé) et <b>écrire ce qu'on veut démontrer</b> dans « Je sais que ».</div>
+ <p><b>Dans chaque exercice :</b> 1) choisir le plan, 2) pour chaque étape, choisir les bonnes informations du « Je sais que », puis la bonne propriété (ou réciproque) du « Or » : le calcul n'apparaît que si le choix est bon. À la première erreur, la page indique seulement le nombre d'erreurs ; le détail arrive à la deuxième.</p>
+ <button class="btn" id="go">Commencer l'exercice 1 ➜</button>`);
+ app.append(c);$('#go').onclick=()=>{ui.view='ex';ui.ex='s1';render()}}
+
+function exercise(ex){
+ const d=ex.build('g'),mode='f';const byId={};d.items.forEach(i=>byId[i.id]=i);
+ const card=el('div','card');card.append(el('h2','',`Exercice ${ex.num} — ${ex.title}`));
+ const head=el('div','exhead');
+ let sh='';d.stmt.forEach(s=>{sh+=typeof s==='string'?fmt(s):`<span class="seg" data-id="${s.id}">${fmt(s.t)}</span>`});
+ head.append(el('div','stmt',sh+''),el('div','',d.fig));card.append(head);
+
+ const flow=el('div');card.append(flow);app.append(card);
+ const hl=ids=>card.querySelectorAll('.seg').forEach(s=>s.classList.toggle('hl',ids.includes(s.dataset.id)));
+ function cont(parent,txt,fn){const b=el('button','btn',txt);b.onclick=()=>{b.remove();fn()};parent.append(b)}
+
+ /* ① tri des informations */
+ function phaseA(next){
+  const box=el('div','phase');box.append(el('h3','','① Trier les informations'),el('p','small',"Pour chaque information, quel est son rôle dans cet exercice ?"));
+  const rows=shuffle(d.items.slice());let ok=0;
+  rows.forEach(it=>{const r=el('div','trow');r.append(el('div','tt',fmt(it.t)));const bs=el('div','tb'),msg=el('div','tmsg');
+   CATS.forEach(([k,l])=>{const b=el('button','cb',l);b.onclick=()=>{
+    if(k===it.cls){bs.querySelectorAll('button').forEach(x=>x.disabled=true);b.classList.add('good');msg.innerHTML='✔ '+(it.why||'');ok++;if(ok===rows.length)cont(box,'Choisir le plan ➜',next)}
+    else{b.classList.add('bad');b.disabled=true;msg.innerHTML='✘ '+fmt((k==='use'&&(it.cls==='goal'||it.cls==='noise')&&it.why)?it.why:GEN[it.cls+'>'+k])}};bs.append(b)});
+   r.append(bs,msg);box.append(r)});
+  flow.append(box)}
+
+ /* ② plan */
+ function phaseB(next){
+  const box=el('div','phase');box.append(el('h3','','① '+'Choisir le plan'),el('p','small','Quel plan permet de résoudre l\'exercice, dans le bon ordre ?'));
+  const msg=el('div','msg'),list=el('div','opts');
+  shuffle(d.plans.slice()).forEach(p=>{const b=el('button','opt','<ol>'+p.steps.map(s=>`<li>${fmt(s)}</li>`).join('')+'</ol>');
+   b.onclick=()=>{if(p.ok){list.querySelectorAll('button').forEach(x=>x.disabled=true);b.classList.add('good');msg.innerHTML='✔ Bon plan : on avance étape par étape, sans rien utiliser qu\'on ne connaît pas encore.';cont(box,'Écrire le « Je sais que » ➜',next)}
+    else{b.classList.add('bad');b.disabled=true;msg.innerHTML='✘ '+fmt(p.why)}};list.append(b)});
+  box.append(list,msg);flow.append(box)}
+
+ /* ③ Je sais que par étape */
+ function phaseC(){
+  const box=el('div','phase');box.append(el('h3','','② '+'Écrire la rédaction, étape par étape'));
+  const copie=el('div','copie');box.append(copie);flow.append(box);
+  const unlocked=new Set(),N=d.steps.length;let k=0;const order=shuffle(d.items.slice());
+  function step(){
+   const s=d.steps[k],sb=el('div','sbox');sb.append(el('h4','',`Étape ${k+1}/${N} : ${fmt(s.title)}`),el('p','',`<b style="color:var(--jsq)">Je sais que…</b> Clique sur les informations à reprendre pour cette étape (et seulement celles-là).`));
+   const chips=el('div','chips2'),sel=new Set(),fb=el('div','msg');let tries=0;
+   order.forEach(it=>{const known=it.cls!=='calc'||unlocked.has(it.id);
+    const b=el('button','chip2'+(it.cls==='calc'?(known?' known':' unk'):''),(it.cls==='calc'?(known?'✔ ':'❓ '):'')+fmt(it.t));
+    b.onclick=()=>{if(b.disabled)return;if(sel.has(it.id))sel.delete(it.id);else sel.add(it.id);b.classList.toggle('on',sel.has(it.id));hl([...sel].map(i=>byId[i].seg).filter(Boolean))};chips.append(b)});
+   const v=el('button','btn','Valider');
+   v.onclick=()=>{tries++;const need=new Set(s.need);const wrong=[];
+    sel.forEach(id=>{if(need.has(id))return;const it=byId[id];let m;
+     if(it.cls==='goal')m=it.why;else if(it.cls==='calc'&&!unlocked.has(id))m="tu ne le connais pas encore, c'est ce que tu vas calculer ici ou plus tard.";
+     else if(it.cls==='noise')m=it.why||'inutile ici.';else if(it.cls==='calc')m="déjà connu, mais pas utile pour cette étape.";else m="utile, mais pas pour cette étape-ci.";
+     wrong.push(`<li>${fmt(it.t)} : ${fmt(m||'')}</li>`)});
+    const miss=s.need.filter(id=>!sel.has(id)).map(id=>byId[id]);
+    if(!wrong.length&&!miss.length){chips.querySelectorAll('button').forEach(x=>x.disabled=true);v.remove();hl([]);
+     const js=s.need.map(id=>byId[id].j).join(' et ')+(s.jtail?' : '+s.jtail:'');
+     const row=(l,c,h)=>copie.append(el('div','row '+c,`<span class="lab">${l}</span><span class="txt">${h}</span>`));
+     fb.innerHTML='✔ Les bonnes informations, rien de plus !';
+     row('Je sais que','jsq',fmt(js));
+     const DIS={SUM:['FLAT','ISO','OPP'],FLAT:['SUM','OPP','ALT'],RCORR:['CORR','RALT','OPP'],RALT:['ALT','RCORR','OPP'],CORR:['ALT','RCORR','OPP'],ALT:['CORR','RALT','OPP'],ISO:['SUM','RIGHT','OPP'],RIGHT:['SUM','FLAT','ISO']};
+     const ob=el('div','orbox');ob.append(el('p','',`<b style="color:var(--or)">Or…</b> Quelle propriété permet de passer des informations choisies à ce qu'on veut obtenir ?`));
+     const ol=el('div','opts'),om=el('div','msg');let oerr=0;
+     shuffle([s.prop,...DIS[s.prop]]).forEach(key=>{const ob2=el('button','opt',fmt(PROPS[key].t));
+      ob2.onclick=()=>{if(key===s.prop){ol.querySelectorAll('button').forEach(x=>x.disabled=true);ob2.classList.add('good');om.innerHTML='✔ '+fmt(PROPS[key].use);
+        row('Or','or',fmt(PROPS[key].t));row('Donc','donc',s.donc.map(fmt).join('<br>'));
+        (s.unlock||[]).forEach(id=>unlocked.add(id));sb.classList.add('done');k++;
+        if(k<N)cont(sb,'Étape suivante ➜',step);else finish()}
+       else{ob2.classList.add('bad');ob2.disabled=true;oerr++;om.innerHTML='✘ Cette propriété ne convient pas ici. '+(oerr>=2?'Indice : '+fmt(PROPS[s.prop].use):'Regarde ce que tu as et ce que tu veux obtenir.')}};ol.append(ob2)});
+     ob.append(ol,om);sb.append(ob);ob.scrollIntoView({behavior:'smooth',block:'nearest'})}
+    else{let h='';if(mode==='f'&&tries<2){h=`✘ ${wrong.length} information(s) en trop, ${miss.length} oubliée(s). Réessaie.`}
+     else{if(wrong.length)h+=`✘ En trop :<ul>${wrong.join('')}</ul>`;if(miss.length)h+=`✘ Il manque : <ul>${miss.map(it=>`<li>${fmt(it.t)} ${it.cls==='calc'?'<i>(résultat de l\'étape précédente)</i>':'<i>(dans l\'énoncé ou la figure)</i>'}</li>`).join('')}</ul>`}
+     fb.innerHTML=h}};
+   sb.append(chips,v,fb);box.append(sb);sb.scrollIntoView({behavior:'smooth',block:'nearest'})}
+  function finish(){prog[ex.id+':'+mode]=1;save();updateProgress();
+   const bn=el('div','banner','🏆 Exercice réussi !');
+   const k2=EXS.findIndex(e=>e.id===ex.id);if(EXS[k2+1]){const b=el('button','btn','Exercice suivant ➜');b.onclick=()=>{ui.ex=EXS[k2+1].id;render()};bn.append(document.createElement('br'),b)}
+   box.append(bn);bn.scrollIntoView({behavior:'smooth',block:'nearest'})}
+  step()}
+
+ phaseB(phaseC)}
+render();
+</script>
+</body>
+</html>
