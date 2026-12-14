@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Révision DS – Richesse et croissance</title>
+<meta name="claude:search" content="Page d'exercices interactifs de révision en économie (seconde) : méthode AEI (Argument, Explication, Illustration), calculs de chiffre d'affaires, bénéfice, valeur ajoutée, PIB, taux de variation et coefficient multiplicateur. Un onglet de connaissances propose des textes à trous, des définitions à écrire et un QCM de formules. Chaque thème propose un exercice guidé puis un exercice sans aide avec correction. Style sobre, lisible sur mobile.">
+<style>
+:root{--bg:#faf7f2;--card:#fff;--ink:#1f2430;--mut:#667085;--acc:#2f5bea;--accbg:#e9eefe;--ok:#1a7f4b;--okbg:#e5f5ec;--ko:#c2331f;--kobg:#fdecea;--line:#e4dfd5}
+@media(prefers-color-scheme:dark){:root{--bg:#15171c;--card:#1e2128;--ink:#eceef3;--mut:#9aa3b2;--acc:#8aa4ff;--accbg:#262d4a;--ok:#5fd18f;--okbg:#17301f;--ko:#ff8a78;--kobg:#3a1f1b;--line:#323744}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:20px 16px 8px;max-width:760px;margin:0 auto}
+h1{font-size:22px;margin:0 0 4px}
+header p{margin:0;color:var(--mut);font-size:14px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px 12px;max-width:760px;margin:0 auto}
+nav button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
+nav button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+main{max-width:760px;margin:0 auto;padding:12px 16px 60px}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+.card h3{margin:0 0 6px;font-size:16px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--accbg);color:var(--acc);margin-bottom:6px}
+.formula{font-family:ui-monospace,Menlo,monospace;font-size:14px;background:var(--accbg);border-radius:8px;padding:6px 10px;margin:6px 0;display:block}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{border:1px solid var(--line);padding:6px 8px;text-align:left}
+th{background:var(--accbg)}
+ul{padding-left:20px;margin:6px 0}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 12px;margin:6px 0;font:inherit;cursor:pointer}
+.opt.sel{border-color:var(--acc);background:var(--accbg)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.ko{border-color:var(--ko);background:var(--kobg)}
+.fb{font-size:14px;margin:4px 0 0;color:var(--mut)}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:10px 16px;font:inherit;cursor:pointer;margin:6px 6px 0 0}
+.btn.alt{background:var(--accbg);color:var(--acc)}
+.q{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0;padding-top:10px;border-top:1px dashed var(--line)}
+.q label{flex:1 1 100%;font-size:15px}
+.q input,.q select{width:130px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;background:var(--bg);color:var(--ink)}
+.q .st{font-weight:700;min-width:24px}
+.q .st.ok{color:var(--ok)}.q .st.ko{color:var(--ko)}
+.q .why{flex:1 1 100%;font-size:14px;color:var(--mut);display:none}
+.q .why.show{display:block}
+.q .why.show{color:var(--ink);background:var(--accbg);border-radius:8px;padding:6px 10px}
+.hintb{border:0;background:none;color:var(--acc);font:inherit;font-size:14px;cursor:pointer;padding:0}
+textarea{width:100%;min-height:90px;padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--bg);color:var(--ink);resize:vertical}
+.lbl{font-weight:700;margin-top:10px;display:block}
+.chk{list-style:none;padding:0}
+.chk li{padding:4px 0}
+.score{font-weight:700;margin-top:8px}
+.model{background:var(--okbg);border-radius:10px;padding:10px 12px;margin-top:8px;font-size:15px}
+.model b{color:var(--ok)}
+.tx select{padding:4px 6px;border:1px solid var(--line);border-radius:8px;font:inherit;background:var(--bg);color:var(--ink);max-width:100%}
+.tx select.ok{border-color:var(--ok);background:var(--okbg)}
+.tx select.ko{border-color:var(--ko);background:var(--kobg)}
+.tx p{line-height:2.1}
+</style>
+
+<header>
+<h1>Révision DS : créer des richesses et les mesurer</h1>
+<p>Pour chaque thème : un exercice guidé, puis un exercice sans aide.</p>
+</header>
+<nav id="nav">
+<button data-t="fiche" class="on">Fiche</button>
+<button data-t="aeig">1. AEI guidé</button>
+<button data-t="aeis">2. AEI seul</button>
+<button data-t="calg">3. Calculs guidés</button>
+<button data-t="cals">4. Calculs seuls</button>
+<button data-t="conn">5. Connaissances</button>
+</nav>
+<main>
+
+<section id="fiche" class="on">
+<div class="card"><span class="tag">Calculs</span>
+<span class="formula">CA = prix de vente × quantité vendue</span>
+<span class="formula">Coût total = consommations intermédiaires + salaires + autres charges</span>
+<span class="formula">Bénéfice = CA − coût total</span>
+<span class="formula">Valeur ajoutée = CA − consommations intermédiaires</span>
+<span class="formula">PIB = somme des valeurs ajoutées</span>
+<span class="formula">Taux de variation (%) = (VA − VD) / VD × 100</span>
+<span class="formula">Coefficient multiplicateur = VA / VD (sans unité)</span>
+<p class="fb">VD = valeur de départ, VA = valeur d'arrivée (à ne pas confondre avec la valeur ajoutée).</p>
+</div>
+<div class="card"><span class="tag">Définitions</span>
+<ul>
+<li><b>Entreprise</b> : organisation qui fait de la production marchande ; elle peut être privée ou publique.</li>
+<li><b>Production marchande</b> : vendue à un prix supérieur à la moitié des coûts de production. <b>Non marchande</b> : vendue en dessous de ce seuil ou gratuite (écoles, administrations publiques, souvent associations).</li>
+<li><b>Facteur travail</b> : activité humaine rémunérée qui produit ou entretient des biens et services.</li>
+<li><b>Facteur capital</b> : biens durables (plus d'un an) qui servent à produire : machines, four, logiciels.</li>
+<li><b>Consommations intermédiaires</b> : biens et services transformés ou détruits au cours de la production (farine, électricité).</li>
+<li><b>Progrès technique</b> : innovations de produits ou de procédés ; il augmente l'efficacité productive et crée de nouvelles productions.</li>
+<li><b>Croissance économique</b> : augmentation durable de la production de biens et services.</li>
+<li><b>Externalité négative</b> : coût subi par la société sans être payé par l'agent qui le cause (pollution, déforestation).</li>
+</ul></div>
+<div class="card"><span class="tag">Méthode AEI</span>
+<table>
+<tr><th>Argument</th><th>Explication</th><th>Illustration</th></tr>
+<tr><td>1 phrase affirmative qui reprend le sujet</td><td>Définitions et mécanismes, rédigés (pas en liste)</td><td>Exemple concret : cours, document (avec un chiffre) ou inventé</td></tr>
+</table></div>
+<div class="card"><span class="tag">Réflexes face à un document</span>
+<ul>
+<li>Titre, source, date, unité (%, $, €, milliards).</li>
+<li>Cite au moins un chiffre avec son unité.</li>
+<li>Compare deux données (écart, rang, évolution).</li>
+<li>Termine par une phrase qui répond à la question.</li>
+<li>Doc de chiffres : vérifie si la donnée est en valeur ou en %.</li>
+</ul></div>
+<div class="card"><span class="tag">Pièges</span>
+<ul>
+<li>Le transport par un prestataire est une consommation intermédiaire.</li>
+<li>Les salaires ne se retirent pas pour la valeur ajoutée.</li>
+<li>PIB = indicateur global ; PIB par habitant = moyenne qui cache les inégalités.</li>
+<li>Taux de variation en %, coefficient multiplicateur sans unité.</li>
+</ul></div>
+</section>
+
+<section id="aeig">
+<div class="card"><span class="tag">AEI guidé</span>
+<h3>Sujet : « Le PIB est un indicateur imparfait pour mesurer le niveau de vie. »</h3>
+<p class="fb">Construis ton paragraphe étape par étape : Argument, puis Explication, puis Illustration.</p></div>
+<div id="aeiSteps"></div>
+<div id="aeiFinal"></div>
+</section>
+
+<section id="aeis">
+<div class="card"><span class="tag">AEI sans aide</span>
+<h3>Sujet : « La croissance économique a des conséquences négatives sur l'environnement. »</h3>
+<p class="fb">Appuie-toi sur les docs 4, 5 et 6 de ton cours. Rédige, puis vérifie.</p>
+<label class="lbl" for="a1">A : Argument (1 phrase)</label><textarea id="a1" style="min-height:60px"></textarea>
+<label class="lbl" for="a2">E : Explication (rédigée, sans liste)</label><textarea id="a2"></textarea>
+<label class="lbl" for="a3">I : Illustration (exemple concret, avec un chiffre)</label><textarea id="a3"></textarea>
+<button class="btn" id="aeiCheck">Vérifier ma checklist</button>
+<button class="btn alt" id="aeiModel">Voir un modèle</button>
+<ul class="chk" id="aeiRes"></ul>
+<div id="aeiMod"></div></div>
+</section>
+
+<section id="calg">
+<div id="calgBox"></div>
+</section>
+
+<section id="cals">
+<div id="calsBox"></div>
+</section>
+
+<section id="conn">
+<div class="card"><span class="tag">Guidé</span>
+<h3>Textes à trous avec banque de mots</h3>
+<p class="fb">Choisis le bon mot dans chaque liste, puis vérifie.</p></div>
+<div id="trousBox"></div>
+<div class="card"><span class="tag">Sans aide</span>
+<h3>Définis chaque terme avec tes mots</h3>
+<p class="fb">Écris la définition sans regarder la fiche. La vérification repère les idées clés, puis tu compares avec la définition du cours.</p></div>
+<div id="defsBox"></div>
+<div class="card"><span class="tag">Sans aide</span>
+<h3>QCM : formules et classements</h3></div>
+<div id="qcmBox"></div>
+</section>
+
+</main>
+
+<script>
+const $=s=>document.querySelector(s);
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===b.dataset.t));
+  window.scrollTo(0,0);
+});
+
+/* ---------- AEI guidé ---------- */
+const steps=[
+ {tag:'A comme Argument',q:'Quelle phrase est le meilleur argument ?',type:'single',opts:[
+  {t:'Le PIB mesure la richesse produite par un pays en un an.',ok:false,fb:'C\'est une définition, pas une réponse au sujet : il faut reprendre le sujet et affirmer.'},
+  {t:'Le PIB est un indicateur imparfait du niveau de vie.',ok:true,fb:'Phrase affirmative qui reprend le sujet.'},
+  {t:'Est-ce que le PIB mesure bien le niveau de vie ?',ok:false,fb:'Un argument n\'est pas une question.'}]},
+ {tag:'E comme Explication',q:'Coche les idées qui expliquent pourquoi le PIB est imparfait (plusieurs réponses).',type:'multi',opts:[
+  {t:'Le PIB par habitant est une moyenne : il ne dit rien de la répartition des revenus.',ok:true},
+  {t:'Il ne compte que les activités rémunérées : bénévolat et travail domestique sont exclus.',ok:true},
+  {t:'Il ne tient pas compte des externalités négatives, comme la pollution.',ok:true},
+  {t:'Il est égal à la somme des valeurs ajoutées.',ok:false,fb:'Vrai, mais c\'est la définition du calcul, pas une limite.'},
+  {t:'Il mesure la qualité de vie de chaque habitant.',ok:false,fb:'Faux : il ne mesure pas la qualité de vie.'}]},
+ {tag:'I comme Illustration',q:'Quel exemple illustre le mieux l\'argument ?',type:'single',opts:[
+  {t:'En 2020, la Chine est 2e du classement des PIB.',ok:false,fb:'Ce chiffre ne montre pas une limite du PIB.'},
+  {t:'Le Danemark et Singapour ont le même PIB par habitant (53 000 $/an), mais le Danemark est parmi les 30 pays les plus égalitaires et Singapour parmi les 40 moins égalitaires (doc 13).',ok:true,fb:'Exemple tiré d\'un document, avec chiffres, qui montre que la moyenne cache les inégalités.'},
+  {t:'Un iPhone X coûte 999 $ à son lancement.',ok:false,fb:'Hors sujet : cela illustre la valeur ajoutée, pas les limites du PIB.'}]}
+];
+const aeiBox=$('#aeiSteps');
+steps.forEach((s,i)=>{
+  const d=document.createElement('div');d.className='card';d.id='st'+i;
+  if(i>0)d.style.display='none';
+  d.innerHTML='<span class="tag">'+s.tag+'</span><h3>'+s.q+'</h3><div class="o"></div><div class="fb"></div>';
+  const o=d.querySelector('.o'),fb=d.querySelector('.fb');
+  const btns=s.opts.map(op=>{const b=document.createElement('button');b.className='opt';b.textContent=op.t;o.appendChild(b);return b});
+  if(s.type==='single'){
+    btns.forEach((b,k)=>b.onclick=()=>{
+      const op=s.opts[k];b.classList.add(op.ok?'ok':'ko');fb.textContent=op.fb;
+      if(op.ok)done(i);
+    });
+  }else{
+    btns.forEach(b=>b.onclick=()=>b.classList.toggle('sel'));
+    const v=document.createElement('button');v.className='btn';v.textContent='Valider';
+    v.onclick=()=>{
+      let all=true,msg=[];
+      btns.forEach((b,k)=>{
+        const op=s.opts[k],sel=b.classList.contains('sel');
+        b.classList.remove('ok','ko');
+        if(sel&&op.ok)b.classList.add('ok');
+        else if(sel&&!op.ok){b.classList.add('ko');all=false;msg.push(op.fb)}
+        else if(!sel&&op.ok){all=false;msg.push('Il manque une idée.')}
+      });
+      fb.textContent=all?'Parfait, tu as repéré les trois limites.':msg.filter((m,x,a)=>a.indexOf(m)===x).join(' ');
+      if(all)done(i);
+    };
+    d.appendChild(v);
+  }
+  aeiBox.appendChild(d);
+});
+function done(i){
+  if(i<steps.length-1){const n=$('#st'+(i+1));n.style.display='block'}
+  else{
+    $('#aeiFinal').innerHTML='<div class="card"><span class="tag">Ton paragraphe</span><div class="model"><p><b>A</b> Le PIB est un indicateur imparfait du niveau de vie.</p><p><b>E</b> Le PIB par habitant est une moyenne : elle ne rend pas compte des inégalités de revenus. De plus, il ne compte que les activités rémunérées, donc le bénévolat et le travail domestique sont exclus, et il ignore les externalités négatives comme la pollution.</p><p><b>I</b> Par exemple, d\'après le doc 13, le Danemark et Singapour ont le même PIB par habitant (53 000 $/an), mais le Danemark est parmi les 30 pays les plus égalitaires alors que Singapour est parmi les 40 moins égalitaires.</p></div><p class="fb">Passe maintenant à l\'exercice 2 : même méthode, sans aide.</p></div>';
+  }
+}
+
+/* ---------- AEI seul ---------- */
+$('#aeiCheck').onclick=()=>{
+  const a=$('#a1').value.trim(),e=$('#a2').value.trim(),i=$('#a3').value.trim();
+  const sent=a.split(/[.!?]+/).filter(x=>x.trim()).length;
+  const words=t=>t.split(/\s+/).filter(Boolean).length;
+  const concepts=[/ressource|épuis/i,/pollu|déchet|plastique/i,/réchauffement|climat|gaz à effet de serre/i,/externalit/i,/empreinte|dépassement|planète/i];
+  const nc=concepts.filter(r=>r.test(e)).length;
+  const list=/^\s*([-•*]|\d+[.)])/m.test(e);
+  const checks=[
+   [a&&sent===1,'Argument : une seule phrase'],
+   [/croissance/i.test(a)&&/environnement|écolog|planète|nature/i.test(a),'Argument : reprend le sujet (croissance et environnement)'],
+   [words(e)>=25&&!list,'Explication : rédigée, sans liste'],
+   [nc>=2,'Explication : au moins 2 notions du cours (ressources, pollution, réchauffement, externalités, empreinte)'],
+   [/\d/.test(i)||/everest|dépassement|microplastique/i.test(i),'Illustration : exemple concret ou chiffre tiré des documents'],
+   [/doc|document|d\'après|selon/i.test(i),'Illustration : source du document citée']
+  ];
+  $('#aeiRes').innerHTML=checks.map(c=>'<li>'+(c[0]?'✅ ':'⬜ ')+c[1]+'</li>').join('');
+};
+$('#aeiModel').onclick=()=>{
+  $('#aeiMod').innerHTML='<div class="model"><p><b>A</b> La croissance économique a des conséquences négatives sur l\'environnement.</p><p><b>E</b> Pour produire plus, les entreprises utilisent davantage de ressources naturelles, qui s\'épuisent, et rejettent davantage de déchets et de gaz à effet de serre. Ces effets sont des externalités négatives : ils sont subis par la société sans être payés par ceux qui les causent, ce qui dégrade les écosystèmes et accélère le réchauffement climatique.</p><p><b>I</b> Par exemple, d\'après le doc 4, en 2020 le jour du dépassement tombe le 22 août : à partir de cette date, l\'humanité a consommé toutes les ressources que la planète peut renouveler en un an. Le doc 5 montre aussi que des microplastiques ont été retrouvés jusqu\'au sommet de l\'Everest.</p></div>';
+};
+
+/* ---------- Moteur de calculs ---------- */
+const num=s=>parseFloat(String(s).replace(/[\s €$%]/g,'').replace(',','.'));
+function calc(boxId,items,guided){
+  const box=$(boxId);let html='';
+  items.forEach((it,k)=>{
+    if(it.info){html+='<div class="card">'+it.info+'</div>';return}
+    if(it.title){html+='<h3 style="margin:18px 0 0">'+it.title+'</h3>';return}
+    html+='<div class="q" data-k="'+k+'"><label>'+it.q+'</label>';
+    if(it.choices)html+='<select><option value="">Choisis</option>'+it.choices.map(c=>'<option>'+c+'</option>').join('')+'</select>';
+    else html+='<input inputmode="decimal" autocomplete="off" placeholder="?"> <span>'+(it.unit||'')+'</span>';
+    html+='<span class="st"></span>';
+    if(it.f){html+=guided?'<span class="formula" style="flex:1 1 100%">'+it.f+'</span>':'<button class="hintb">Indice</button><span class="formula hf" style="flex:1 1 100%;display:none">'+it.f+'</span>'}
+    html+='<div class="why"></div></div>';
+  });
+  html+='<button class="btn">Vérifier</button><button class="btn alt rs">Recommencer</button><div class="score"></div>';
+  box.innerHTML=html;
+  box.querySelectorAll('.hintb').forEach(b=>b.onclick=()=>{b.nextElementSibling.style.display='block'});
+  box.querySelector('.btn').onclick=()=>{
+    let ok=0,tot=0;
+    box.querySelectorAll('.q').forEach(q=>{
+      const it=items[q.dataset.k];tot++;
+      const inp=q.querySelector('input,select'),st=q.querySelector('.st'),why=q.querySelector('.why');
+      let good=false;
+      if(it.choices)good=inp.value===it.ans;
+      else{const v=num(inp.value);good=!isNaN(v)&&Math.abs(v-it.ans)<=(it.tol||0.5)}
+      if(good)ok++;
+      st.textContent=inp.value===''?'':(good?'✓':'✗');st.className='st '+(good?'ok':'ko');
+      why.textContent=(!good&&guided)?(it.err||'Revois la formule ci-dessus.'):(it.why||'');
+      why.classList.toggle('show',inp.value!=='');
+    });
+    box.querySelector('.score').textContent='Score : '+ok+' / '+tot;
+  };
+  box.querySelector('.rs').onclick=()=>calc(boxId,items,guided);
+}
+
+const lap='<span class="tag">Document 11</span><h3>L\'entreprise « Lapatate » produit des frites</h3><ul><li>Cornet de frites : 5 €</li><li>1 000 cornets produits et vendus par mois</li><li>4 salariés à mi-temps, 800 € brut/mois chacun</li><li>Consommations intermédiaires : 400 €/mois (patates, sauces, huile, électricité, eau)</li><li>Location du local : 550 €/mois</li></ul>';
+calc('#calgBox',[
+ {info:'<span class="tag">Guidé</span>'+lap+'<p class="fb">Les formules sont affichées. Remplis chaque étape puis clique sur Vérifier.</p>'},
+ {title:'Q1. Chiffre d\'affaires'},
+ {q:'CA mensuel',f:'CA = prix × quantité = 5 × 1 000',ans:5000,unit:'€',why:'5 × 1 000 = 5 000 €.',err:'Multiplie le prix d\'un cornet par le nombre de cornets.'},
+ {q:'CA annuel',f:'CA annuel = CA mensuel × 12',ans:60000,unit:'€',why:'5 000 × 12 = 60 000 €.',err:'Multiplie le CA mensuel par 12.'},
+ {title:'Q2. Coût total'},
+ {q:'Salaires mensuels',f:'4 salariés × 800 €',ans:3200,unit:'€',why:'4 × 800 = 3 200 €.',err:'4 salariés, 800 € chacun.'},
+ {q:'Coût total mensuel',f:'salaires + consommations intermédiaires + loyer',ans:4150,unit:'€',why:'3 200 + 400 + 550 = 4 150 €.',err:'N\'oublie aucune des trois dépenses.'},
+ {q:'Coût total annuel',f:'coût mensuel × 12',ans:49800,unit:'€',why:'4 150 × 12 = 49 800 €.',err:'Multiplie le coût mensuel par 12.'},
+ {title:'Q3. Bénéfice'},
+ {q:'Bénéfice mensuel',f:'Bénéfice = CA − coût total',ans:850,unit:'€',why:'5 000 − 4 150 = 850 €.',err:'CA mensuel moins coût total mensuel.'},
+ {q:'Bénéfice annuel',f:'bénéfice mensuel × 12',ans:10200,unit:'€',why:'850 × 12 = 10 200 €.',err:'Multiplie par 12.'},
+ {title:'Q4. Rentabilité'},
+ {q:'Lapatate est-elle rentable ?',choices:['Oui','Non'],ans:'Oui',why:'Oui, car le bénéfice est supérieur à 0.',err:'Regarde le signe du bénéfice.'},
+ {title:'Q5. Valeur ajoutée'},
+ {q:'Valeur ajoutée mensuelle',f:'VA = CA − consommations intermédiaires',ans:4600,unit:'€',why:'5 000 − 400 = 4 600 €. Les salaires et le loyer ne sont pas retirés.',err:'Retire uniquement les consommations intermédiaires (400 €).'}
+],true);
+
+calc('#calsBox',[
+ {info:'<span class="tag">Sans aide</span><h3>Exercice A : la pâtisserie « Chez Léa »</h3><ul><li>2 000 gâteaux vendus par mois à 4 € l\'un</li><li>2 salariés payés 1 200 € par mois chacun</li><li>Consommations intermédiaires : 2 500 €/mois (farine, beurre, électricité)</li><li>Loyer du local : 600 €/mois</li></ul><p class="fb">Pas de formules affichées. Utilise « Indice » si tu bloques.</p>'},
+ {q:'CA mensuel',ans:8000,unit:'€',f:'prix × quantité',why:'4 × 2 000 = 8 000 €.'},
+ {q:'Coût total mensuel',ans:5500,unit:'€',f:'salaires + CI + loyer',why:'2 400 + 2 500 + 600 = 5 500 €.'},
+ {q:'Bénéfice mensuel',ans:2500,unit:'€',f:'CA − coût total',why:'8 000 − 5 500 = 2 500 €.'},
+ {q:'Bénéfice annuel',ans:30000,unit:'€',f:'× 12',why:'2 500 × 12 = 30 000 €.'},
+ {q:'Valeur ajoutée mensuelle',ans:5500,unit:'€',f:'CA − consommations intermédiaires',why:'8 000 − 2 500 = 5 500 €.'},
+ {q:'L\'entreprise est-elle rentable ?',choices:['Oui','Non'],ans:'Oui',why:'Bénéfice > 0.'},
+ {info:'<h3>Exercice B : les tote bags</h3><p>10 000 tote bags vendus 6 € pièce. Coûts : tissu et encre 12 700 € ; électricité 6 000 € ; livraison par un transporteur 7 300 € ; salaires et cotisations 22 000 € ; intérêts et dividendes 2 000 € ; impôts 3 400 €.</p>'},
+ {q:'Chiffre d\'affaires',ans:60000,unit:'€',f:'6 × 10 000',why:'60 000 €.'},
+ {q:'Consommations intermédiaires',ans:26000,unit:'€',f:'tissu + électricité + livraison par un transporteur',why:'12 700 + 6 000 + 7 300 = 26 000 €. Le transport par un prestataire est une CI.'},
+ {q:'Valeur ajoutée',ans:34000,unit:'€',f:'CA − CI',why:'60 000 − 26 000 = 34 000 €.'},
+ {q:'Bénéfice',ans:6600,unit:'€',f:'CA − somme de tous les coûts (53 400 €)',why:'60 000 − 53 400 = 6 600 €.'},
+ {info:'<h3>Exercice C : le PIB de Petitland (une année)</h3><table><tr><th>Entreprise</th><th>Production</th><th>Prix unitaire</th><th>CI</th></tr><tr><td>Blé</td><td>50</td><td>10</td><td>0</td></tr><tr><td>Farine</td><td>40</td><td>20</td><td>300</td></tr><tr><td>Pain</td><td>200</td><td>6</td><td>500</td></tr></table>'},
+ {q:'VA de l\'entreprise Blé',ans:500,f:'50 × 10 − 0',why:'500.'},
+ {q:'VA de l\'entreprise Farine',ans:500,f:'40 × 20 − 300',why:'800 − 300 = 500.'},
+ {q:'VA de l\'entreprise Pain',ans:700,f:'200 × 6 − 500',why:'1 200 − 500 = 700.'},
+ {q:'PIB de Petitland',ans:1700,f:'somme des VA',why:'500 + 500 + 700 = 1 700.'},
+ {info:'<h3>Exercice D : comparer deux PIB (doc 2, Banque mondiale, 2020)</h3><p>PIB de la France : 2 582,5 milliards de $. PIB de l\'Italie : 1 934,8 milliards de $. On compare la France (valeur d\'arrivée) à l\'Italie (valeur de départ).</p>'},
+ {q:'Taux de variation (arrondi à 0,1)',ans:33.5,tol:0.2,unit:'%',f:'(VA − VD) / VD × 100',why:'(2 582,5 − 1 934,8) / 1 934,8 × 100 ≈ 33,5 %.'},
+ {q:'Coefficient multiplicateur (arrondi à 0,01)',ans:1.33,tol:0.02,f:'VA / VD',why:'2 582,5 / 1 934,8 ≈ 1,33 : le PIB de la France vaut environ 1,33 fois celui de l\'Italie.'}
+],false);
+/* ---------- Connaissances ---------- */
+const shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+const trous=[
+ {t:'Les facteurs de production désignent les moyens mis en œuvre dans le cadre du processus de {0}. L\'analyse économique distingue habituellement {1} facteurs de production : le facteur {2}, activité humaine, et le facteur {3}, stock de biens durables.',a:['production','deux','travail','capital'],bank:['production','consommation','deux','trois','travail','capital']},
+ {t:'Le facteur capital est un stock de biens {0} permettant de produire d\'autres biens et services. Ils sont destinés à être utilisés pendant plus d\'{1} dans le processus de production. Un four de boulangerie en est un exemple.',a:['durables','un an'],bank:['durables','périssables','un an','un mois']},
+ {t:'Les consommations intermédiaires désignent la valeur des biens et services transformés ou {0} au cours du processus de {1}. La farine du boulanger en est un exemple.',a:['détruits','production'],bank:['détruits','vendus','production','consommation']},
+ {t:'Une production est {0} quand elle est vendue à un prix supérieur à la moitié de ses coûts de production. Elle est {1} quand elle est vendue à un prix inférieur à cette moitié, ou gratuite. Une école publique en est un exemple.',a:['marchande','non marchande'],bank:['marchande','non marchande','publique','privée']},
+ {t:'La valeur ajoutée est égale au {0} moins les {1}. Le PIB d\'un pays est la {2} des valeurs ajoutées.',a:['chiffre d\'affaires','consommations intermédiaires','somme'],bank:['chiffre d\'affaires','bénéfice','consommations intermédiaires','salaires','somme','moyenne']},
+ {t:'Une externalité négative est un effet {0} à l\'activité de production, comme la {1}, dont le coût est subi par la {2} sans être payé par le producteur.',a:['externe','pollution','société'],bank:['externe','interne','pollution','innovation','société','entreprise']}
+];
+(function(){
+  const box=$('#trousBox');
+  trous.forEach((x,n)=>{
+    const d=document.createElement('div');d.className='card tx';
+    d.innerHTML='<p>'+x.t.replace(/\{(\d)\}/g,(m,i)=>'<select data-i="'+i+'"></select>')+'</p><button class="btn">Vérifier</button><span class="score"></span>';
+    d.querySelectorAll('select').forEach(s=>{
+      s.innerHTML='<option value="">…</option>';
+      shuf(x.bank).forEach(w=>{const o=document.createElement('option');o.value=w;o.textContent=w;s.appendChild(o)});
+    });
+    d.querySelector('.btn').onclick=()=>{
+      let ok=0;
+      d.querySelectorAll('select').forEach(s=>{
+        const g=s.value===x.a[+s.dataset.i];
+        s.classList.remove('ok','ko');if(s.value!=='')s.classList.add(g?'ok':'ko');
+        if(g)ok++;
+      });
+      d.querySelector('.score').textContent=ok+' / '+x.a.length;
+    };
+    box.appendChild(d);
+  });
+})();
+
+const defs=[
+ {t:'Entreprise',k:[[/organisation/i,'une organisation'],[/marchande|vend/i,'qui fait une production marchande'],[/priv|publi/i,'privée ou publique']],m:'Organisation qui effectue une production marchande ; elle peut être privée ou publique.'},
+ {t:'Production non marchande',k:[[/inf[ée]rieur|moins|moiti/i,'vendue à un prix inférieur à la moitié des coûts'],[/gratuit/i,'ou gratuite']],m:'Production vendue à un prix inférieur à la moitié des coûts de production, ou gratuite (exemple : écoles, administrations publiques).'},
+ {t:'Facteur travail',k:[[/humain|salari|hommes/i,'activité humaine'],[/produc|entretien/i,'production ou entretien de biens et services']],m:'Activité humaine rémunérée conduisant à la production ou à l\'entretien de biens et services.'},
+ {t:'Facteur capital',k:[[/durable|stock/i,'stock de biens durables'],[/un an|1 an|ann[ée]e/i,'utilisés plus d\'un an'],[/produire|production/i,'servent à produire']],m:'Stock de biens durables permettant de produire d\'autres biens et services, utilisés pendant plus d\'un an dans le processus de production (capital fixe).'},
+ {t:'Consommations intermédiaires',k:[[/transform/i,'transformés'],[/d[ée]truit/i,'détruits'],[/production|produire/i,'au cours de la production']],m:'Valeur des biens et services transformés ou détruits au cours du processus de production.'},
+ {t:'Valeur ajoutée',k:[[/\bCA\b|chiffre/i,'chiffre d\'affaires'],[/consommations? interm|\bCI\b/i,'moins les consommations intermédiaires'],[/richesse|cr[ée]/i,'richesse réellement créée']],m:'Richesse réellement créée par l\'entreprise : CA − consommations intermédiaires.'},
+ {t:'PIB',k:[[/somme|total|ensemble/i,'somme'],[/valeur/i,'des valeurs ajoutées'],[/an\b|ann[ée]e|pays/i,'d\'un pays sur 1 an']],m:'Indicateur qui mesure la richesse d\'un pays : somme des valeurs ajoutées sur 1 an.'},
+ {t:'Croissance économique',k:[[/augment/i,'augmentation'],[/production|PIB|richesse/i,'de la production (PIB)'],[/durable|long|plusieurs|ann[ée]es/i,'durable']],m:'Augmentation durable de la production de biens et services d\'un pays, mesurée par la hausse du PIB.'},
+ {t:'Externalité négative',k:[[/effet|co[uû]t|cons[ée]quence/i,'effet ou coût externe'],[/pas pris|pas pay|sans|subi/i,'non pris en compte ou non payé'],[/pollution|d[ée]forest|d[ée]chet/i,'exemple (pollution, déforestation)']],m:'Effet externe d\'une activité économique, non pris en compte par le marché, dont le coût est subi par la société (exemple : pollution).'},
+ {t:'Jour du dépassement',k:[[/jour|date/i,'un jour de l\'année'],[/ressources/i,'ressources naturelles'],[/plan[èe]te|terre/i,'que la planète peut renouveler'],[/ann[ée]e|\ban\b/i,'en une année']],m:'Jour de l\'année où l\'humanité a consommé l\'équivalent des ressources que la planète peut générer en une année.'}
+];
+(function(){
+  const box=$('#defsBox');
+  defs.forEach(x=>{
+    const d=document.createElement('div');d.className='card';
+    d.innerHTML='<b>'+x.t+'</b><textarea style="min-height:56px;margin-top:6px"></textarea><button class="btn">Vérifier</button><ul class="chk"></ul><div class="mod"></div>';
+    d.querySelector('.btn').onclick=()=>{
+      const v=d.querySelector('textarea').value;
+      const r=x.k.map(k=>[k[0].test(v),k[1]]);
+      const got=r.filter(a=>a[0]).length;
+      const need=x.k.length>=3?x.k.length-1:x.k.length;
+      d.querySelector('.chk').innerHTML=r.map(a=>'<li>'+(a[0]?'✅ ':'⬜ ')+a[1]+'</li>').join('')+'<li><b>'+(got>=need?'Bien : les idées clés sont là.':'Il manque des idées clés.')+'</b></li>';
+      d.querySelector('.mod').innerHTML='<div class="model"><b>Cours :</b> '+x.m+'</div>';
+    };
+    box.appendChild(d);
+  });
+})();
+
+const qcm=[
+ ['Que calcule-t-on avec CA − CI ?','La valeur ajoutée',['Le bénéfice','Le PIB','Le coût total']],
+ ['Comment calcule-t-on le chiffre d\'affaires ?','Prix de vente × quantité vendue',['Prix de vente − coûts','Bénéfice × 12','Quantité vendue − quantité produite']],
+ ['Le bénéfice est égal à…','CA − coût total',['CA − consommations intermédiaires','CA + coût total','Salaires − CI']],
+ ['Le PIB d\'un pays est égal à…','la somme des valeurs ajoutées',['la somme des chiffres d\'affaires','la moyenne des bénéfices','la somme des salaires']],
+ ['(VA − VD) / VD × 100 donne…','un taux de variation en %',['un coefficient multiplicateur','une valeur ajoutée','un PIB par habitant']],
+ ['Le coefficient multiplicateur se calcule avec…','VA / VD',['(VA − VD) / VD','VA − VD','VD / VA']],
+ ['La livraison de marchandises par un transporteur est…','une consommation intermédiaire',['du capital fixe','du travail','un bénéfice']],
+ ['Un four de boulangerie est…','du capital (fixe)',['une consommation intermédiaire','du travail','une production non marchande']],
+ ['Le PIB par habitant…','est une moyenne qui cache les inégalités',['mesure la qualité de vie','est la somme des valeurs ajoutées','inclut le bénévolat']]
+];
+(function(){
+  const box=$('#qcmBox');let score=0,done=0;
+  const sc=document.createElement('div');sc.className='score';
+  qcm.forEach(q=>{
+    const d=document.createElement('div');d.className='card';
+    d.innerHTML='<b>'+q[0]+'</b><div class="o"></div>';
+    const o=d.querySelector('.o');let fin=false;
+    shuf([[q[1],true]].concat(q[2].map(t=>[t,false]))).forEach(op=>{
+      const b=document.createElement('button');b.className='opt';b.textContent=op[0];
+      b.onclick=()=>{
+        if(fin)return;
+        b.classList.add(op[1]?'ok':'ko');
+        if(op[1]){fin=true;done++;if(!d.dataset.miss)score++;sc.textContent='Score : '+score+' / '+qcm.length+' ('+done+' terminées)'}
+        else b.dataset.miss=1,d.dataset.miss=1;
+      };
+      o.appendChild(b);
+    });
+    box.appendChild(d);
+  });
+  box.appendChild(sc);
+})();
+</script>
+</body>
+</html>
