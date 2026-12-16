@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Révision : le circuit en série</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#1c2233;--mut:#5d667c;--ac:#2f55d4;--ok:#157a47;--ko:#b3332b;--line:#d9ddea;--soft:#eef1fc}
+@media(prefers-color-scheme:dark){:root{--bg:#12141c;--card:#1b1e29;--ink:#eceef5;--mut:#a3abc0;--ac:#8ea6ff;--ok:#5fd095;--ko:#ff8a80;--line:#333849;--soft:#242a40}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:680px;margin:auto;padding:14px}h1{font-size:1.4rem;margin:8px 0}h2{font-size:1.15rem;margin:26px 0 8px;color:var(--ac)}
+nav{position:sticky;top:0;background:var(--bg);display:flex;gap:8px;padding:8px 14px;z-index:2;max-width:680px;margin:auto}
+nav button{flex:1}
+button{font:inherit;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 12px;cursor:pointer}
+button.on{background:var(--ac);border-color:var(--ac);color:var(--card);font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+.opts{display:grid;gap:8px;margin-top:8px}.opts button{text-align:left}
+button.good{border-color:var(--ok);color:var(--ok);font-weight:600}button.bad{border-color:var(--ko);color:var(--ko)}
+.fb{margin-top:8px;color:var(--mut)}.tag{display:inline-block;background:var(--soft);border-radius:99px;padding:2px 10px;font-size:.8rem;font-weight:600}
+textarea{width:100%;min-height:80px;font:inherit;border:1.5px solid var(--line);border-radius:10px;padding:8px;background:var(--bg);color:var(--ink);margin:8px 0}
+.cor{border-left:4px solid var(--ok);background:var(--soft);padding:8px 12px;border-radius:8px;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px}
+.flip{min-height:84px;font-weight:600}.flip.back{font-weight:400;font-size:.9rem;background:var(--soft)}
+svg{display:block;width:100%;max-width:340px;margin:6px auto;stroke:var(--ink);fill:none;stroke-width:2.2}
+svg text{fill:var(--ink);stroke:none;font:600 14px system-ui;text-anchor:middle}
+.sym svg{max-width:120px}.sym{text-align:center;font-size:.9rem}
+label{display:block;margin:6px 0}
+</style></head><body>
+<nav><button id="t1" class="on" onclick="tab(1)">Séance 1 · Comprendre</button><button id="t2" onclick="tab(2)">Séance 2 · S'entraîner</button></nav>
+<main><h1>⚡ Le circuit en série</h1><div id="score" class="tag"></div>
+<section id="s1"></section><section id="s2" hidden></section>
+<p><button onclick="reset()">Tout recommencer</button></p></main>
+<script>
+const store={get(){try{return JSON.parse(localStorage.getItem('serie-v1'))||{}}catch(e){return{}}},set(v){try{localStorage.setItem('serie-v1',JSON.stringify(v))}catch(e){}}};
+let st=store.get();
+/* ---------- schémas ---------- */
+const bg='style="fill:var(--card);stroke:none"';
+function sym(k,rot,lit){
+ const cut=w=>`<rect x="${-w}" y="-14" width="${2*w}" height="28" ${bg}/>`;
+ const t=s=>`<text transform="rotate(${-rot})" y="5">${s}</text>`;
+ if(k==='L'||k==='Lon'){let r=cut(15)+`<circle r="15"/><path d="M-10.6-10.6L10.6 10.6M-10.6 10.6L10.6-10.6"/>`;if(k==='Lon')r+='<path d="M0-20v-9M-12-18l-6-7M12-18l6-7"/>';return r}
+ if(k==='M'||k==='G')return cut(15)+'<circle r="15"/>'+t(k);
+ if(k==='P'||k==='Pr'){const s=k==='P'?1:-1;return cut(5)+`<path d="M${-5*s}-18V18"/><path d="M${5*s}-9V9" stroke-width="5"/><g transform="translate(${-17*s},-16)">${t('+')}</g><g transform="translate(${17*s},-16)">${t('−')}</g>`}
+ if(k==='R')return cut(20)+'<rect x="-20" y="-8" width="40" height="16"/>';
+ if(k==='D'||k==='DEL'){let r=cut(12)+'<path d="M-12-11L10 0L-12 11ZM-12 0H10M11-11V11"/>';if(k==='DEL')r+='<path d="M0-13l8-10m-6 1l6-1v6M9-9l8-10m-6 1l6-1v6"/>';return r}
+ if(k==='So'||k==='Sf')return cut(18)+`<circle cx="-18" r="2.5"/><circle cx="18" r="2.5"/><path d="M-18 0L${k==='So'?'14-16':'18 0'}"/>`;
+ return ''}
+function on(list,x1,y1,x2,y2,names){return list.map((k,i)=>{const f=(i+1)/(list.length+1),x=x1+(x2-x1)*f,y=y1+(y2-y1)*f,rot=x1===x2?90:0;
+ const n=names&&names[i]?`<text x="${x+(rot?32:0)}" y="${y+(rot?5:34)}">${names[i]}</text>`:'';
+ return `<g transform="translate(${x},${y}) rotate(${rot})">${sym(k,rot)}</g>${n}`}).join('')}
+/* c={t,r,b,l,n:{b:[..]},mid:[..] (fil horizontal en dérivation),vmid:[..],short:bool} */
+function circ(c,label){const n=c.n||{};let s=`<svg viewBox="0 0 340 ${c.short?265:240}" role="img" aria-label="${label||'schéma électrique'}"><rect x="50" y="40" width="240" height="140"/>`;
+ if(c.mid)s+='<path d="M50 115H290"/>'+on(c.mid,50,115,290,115,n.mid);
+ if(c.vmid)s+='<path d="M170 40V180"/>'+on(c.vmid,170,40,170,180);
+ if(c.short)s+='<path d="M120 180V235H220V180"/><circle cx="120" cy="180" r="3"/><circle cx="220" cy="180" r="3"/>';
+ s+=on(c.t||[],50,40,290,40,n.t)+on(c.r||[],290,40,290,180,n.r)+on(c.b||[],50,180,290,180,n.b)+on(c.l||[],50,40,50,180,n.l);
+ return s+(label?`<text x="170" y="${c.short?260:234}">${label}</text>`:'')+'</svg>'}
+/* dessins « comme en vrai » */
+function photo(second){const pile='<rect x="135" y="30" width="70" height="55" rx="4"/><text x="170" y="65">4,5 V</text><text x="148" y="45">+</text><text x="192" y="45">−</text><path d="M150 30v-12M190 30v-12"/>';
+ const base=(x,y,name)=>`<rect x="${x}" y="${y}" width="76" height="36" rx="4"/><circle cx="${x+10}" cy="${y}" r="4"/><circle cx="${x+66}" cy="${y}" r="4"/><text x="${x+38}" y="${y+54}">${name}</text>`;
+ const bulb=(x,y)=>`<circle cx="${x+38}" cy="${y-6}" r="11" style="stroke:#d99a00"/><path d="M${x+32} ${y+5}h12"/>`;
+ const sw=(x,y)=>`<path d="M${x+14} ${y+14}L${x+62} ${y+14}"/><circle cx="${x+14}" cy="${y+14}" r="3"/><circle cx="${x+62}" cy="${y+14}" r="3"/>`;
+ const mot=(x,y)=>[0,90,180,270].map(a=>`<ellipse cx="${x+38}" cy="${y-18}" rx="5" ry="9" transform="rotate(${a+45} ${x+38} ${y-8})" style="fill:#5b8fd9;stroke:none"/>`).join('')+`<circle cx="${x+38}" cy="${y-8}" r="3"/>`;
+ const a=second?base(12,130,'moteur')+mot(12,130):base(12,130,'lampe')+bulb(12,130);
+ const b=second?base(132,175,'lampe')+bulb(132,175):base(132,175,'interrupteur fermé')+sw(132,175);
+ const c=second?base(252,130,'inter. ouvert')+`<path d="M266 144L312 126"/><circle cx="266" cy="144" r="3"/><circle cx="328" cy="144" r="3"/>`:base(252,130,'moteur')+mot(252,130);
+ return `<svg viewBox="0 0 340 235" role="img" aria-label="dessin d'un montage"><path d="M150 18C90 0 0 60 22 130" style="stroke:#d33"/><path d="M78 130C105 90 135 130 142 175"/><path d="M198 175C205 130 240 90 262 130"/><path d="M318 130C340 60 250 0 190 18"/>${pile}${a}${b}${c}</svg>`}
+/* ---------- briques ---------- */
+let total=0,id=0;const items={};
+const el=(sec,h)=>{const d=document.createElement('div');d.innerHTML=h;document.getElementById('s'+sec).appendChild(d);return d};
+const title=(s,h)=>el(s,`<h2>${h}</h2>`);
+function qcm(sec,q,opts,good,why,extra){const k='q'+(id++);total++;
+ const d=el(sec,`<div class="card">${extra||''}<b>${q}</b><div class="opts">${opts.map((o,i)=>`<button data-i="${i}">${o}</button>`).join('')}</div><div class="fb"></div></div>`);
+ const bs=[...d.querySelectorAll('.opts button')];
+ const show=i=>{bs.forEach((b,j)=>{b.className=j===good?'good':j===i?'bad':'';});d.querySelector('.fb').innerHTML=(i===good?'✅ Bravo ! ':'❌ Pas tout à fait. ')+why};
+ bs.forEach((b,i)=>b.onclick=()=>{if(st[k]===undefined){st[k]=i;items[k]=i===good;save()}show(i)});
+ if(st[k]!==undefined){items[k]=st[k]===good;show(st[k])}}
+const vf=(s,q,v,why)=>qcm(s,q,['Vrai','Faux'],v?0:1,why);
+function ecrit(sec,q,model,keys,extra,help){const k='e'+(id++);total++;const s=st[k]||{t:'',c:[],v:false};
+ const d=el(sec,`<div class="card">${extra||''}<b>${q}</b>${help?`<div class="fb">🧭 ${help}</div>`:''}<textarea placeholder="J'écris ma réponse (ou sur mon brouillon)…"></textarea><button>Voir la correction</button><div class="cor" hidden>${model}<p><b>Dans ma réponse, il y a :</b></p>${keys.map((x,i)=>`<label><input type="checkbox" data-i="${i}"> ${x}</label>`).join('')}</div></div>`);
+ const ta=d.querySelector('textarea'),cor=d.querySelector('.cor'),cbs=[...d.querySelectorAll('input')];ta.value=s.t;cor.hidden=!s.v;
+ const up=()=>{st[k]=s;items[k]=s.v&&cbs.every(c=>c.checked);save()};
+ cbs.forEach((c,i)=>{c.checked=!!s.c[i];c.onchange=()=>{s.c[i]=c.checked;up()}});
+ ta.oninput=()=>{s.t=ta.value;up()};d.querySelector('button').onclick=()=>{s.v=true;cor.hidden=false;up()};items[k]=s.v&&cbs.every(c=>c.checked)}
+const flips=(sec,list)=>{const d=el(sec,'<div class="grid"></div>').firstChild;list.forEach(([a,b])=>{const x=document.createElement('button');x.className='flip';x.textContent=a;x.onclick=()=>{const back=x.classList.toggle('back');x.textContent=back?b:a};d.appendChild(x)})};
+function save(){store.set(st);maj()}
+function maj(){document.getElementById('score').textContent=`Réussites : ${Object.values(items).filter(Boolean).length} / ${total}`}
+function tab(n){[1,2].forEach(i=>{document.getElementById('s'+i).hidden=i!==n;document.getElementById('t'+i).className=i===n?'on':''});scrollTo(0,0)}
+function reset(){if(!window.confirm||confirm('Effacer toutes les réponses ?')){st={};store.set(st);location.reload()}}
+
+/* ========== SÉANCE 1 ========== */
+el(1,'<p>Environ 40 minutes. Prépare un brouillon, un <b>crayon à papier</b> et une <b>règle</b>.</p>');
+title(1,'1. Les mots-clés (touche une carte)');
+flips(1,[['Générateur','Il fournit l\'électricité au circuit (pile, alimentation). Il la « partage » entre les appareils en série.'],['Dipôle','Composant qui a 2 bornes : lampe, moteur, pile, interrupteur…'],['Boucle','Chemin fermé qui part d\'une borne du générateur et revient à l\'autre.'],['Circuit en série','Les dipôles sont les uns à la suite des autres : UNE seule boucle.'],['Circuit ouvert','La boucle est coupée : le courant ne passe pas.'],['Circuit fermé','La boucle est complète : le courant passe.'],['Sens du courant','Hors du générateur : de la borne + vers la borne −.'],['Court-circuit d\'une lampe','Un fil relie ses 2 bornes : le courant passe par le fil, la lampe ne brille pas.']]);
+title(1,'2. Les notions à retenir');
+el(1,`<div class="card">${circ({t:['P'],r:['Sf'],b:['L','L'],n:{b:['L1','L2']}},'Un circuit en série : 1 boucle')}<ol><li>Les éléments sont <b>les uns à la suite des autres</b> : une seule boucle.</li><li>L'<b>ordre</b> des éléments n'a <b>pas d'importance</b>.</li><li><b>Plus il y a d'éléments</b> récepteurs, <b>moins</b> chacun fonctionne bien (les lampes brillent moins).</li><li>Si <b>un appareil est défectueux</b>, le circuit est <b>ouvert</b> : plus rien ne fonctionne.</li><li>Le <b>générateur partage</b> l'électricité entre les appareils.</li></ol></div>`);
+title(1,'3. Le tableau des symboles');
+const S=[['P','Pile'],['G','Générateur'],['L','Lampe'],['M','Moteur'],['So','Interrupteur ouvert'],['Sf','Interrupteur fermé'],['R','Résistance'],['D','Diode'],['DEL','DEL']];
+el(1,'<div class="grid">'+S.map(([k,n])=>`<div class="card sym"><svg viewBox="-42 -34 84 62"><path d="M-40 0H40"/>${sym(k,0)}</svg>${n}</div>`).join('')+'</div><p class="fb">Cache les noms avec ta main, puis redessine chaque symbole sur ton brouillon.</p>');
+const sq=(k)=>`<svg viewBox="-42 -34 84 62" style="max-width:130px"><path d="M-40 0H40"/>${sym(k,0)}</svg>`;
+[['R',['Résistance','Fil','Interrupteur fermé'],0],['M',['Lampe','Moteur','Générateur'],1],['So',['Interrupteur fermé','Diode','Interrupteur ouvert'],2],['DEL',['DEL','Diode','Lampe'],0]].forEach(([k,o,g])=>qcm(1,'Quel est ce symbole ?',o,g,'C\'est : '+o[g]+'.',sq(k)));
+title(1,'4. Vrai ou faux ?');
+vf(1,'Dans un circuit en série, il y a une seule boucle.',true,'C\'est la définition du circuit en série.');
+vf(1,'Si on échange deux lampes, leur éclat change.',false,'L\'ordre des éléments n\'a pas d\'importance.');
+vf(1,'Si une lampe est grillée, les autres continuent de briller.',false,'La lampe grillée ouvre le circuit : plus rien ne fonctionne.');
+vf(1,'Ajouter une lampe en série fait briller les lampes davantage.',false,'Elles brillent moins : le générateur partage.');
+vf(1,'Dévisser une lampe revient à ouvrir un interrupteur.',true,'Dans les deux cas, la boucle est coupée.');
+title(1,'5. Schématiser à partir d\'un dessin');
+el(1,'<div class="card"><b>Méthode</b><ol><li>Repérer tous les dipôles.</li><li>Suivre les fils à partir de la borne + pour avoir l\'ordre.</li><li>Tracer un <b>rectangle</b> à la règle, au crayon.</li><li>Placer les symboles au milieu des côtés, jamais dans les coins.</li><li>Vérifier : + et −, interrupteur ouvert ou fermé, pas de trou.</li></ol></div>');
+qcm(1,'Guidé : il y a une pile, une lampe, un interrupteur fermé et un moteur. Quel schéma correspond ?',['Schéma 1','Schéma 2','Schéma 3'],1,'Le 2 a les 4 dipôles, en une seule boucle, avec l\'interrupteur fermé. Dans le 1, l\'interrupteur est ouvert. Dans le 3, il manque le moteur.',photo(false)+circ({t:['P'],l:['L'],b:['So'],r:['M']},'Schéma 1')+circ({t:['P'],l:['L'],b:['Sf'],r:['M']},'Schéma 2')+circ({t:['P'],l:['L'],b:['Sf']},'Schéma 3'));
+ecrit(1,'Sans aide : dessine sur ton brouillon le schéma de ce montage. Puis écris : la lampe brille-t-elle ? Pourquoi ?','<p>Voici un schéma juste :</p>'+circ({t:['P'],l:['M'],b:['L'],r:['So']})+'<p>La lampe ne brille pas, car l\'interrupteur est <b>ouvert</b> : le circuit est ouvert.</p>',['Mon schéma est un rectangle tracé à la règle','La pile avec + et −, le moteur, la lampe, l\'interrupteur ouvert','La lampe ne brille pas car le circuit est ouvert'],photo(true));
+el(1,'<div class="card">🎉 Fin de la séance 1. Demain : les exercices et les justifications !</div>');
+
+/* ========== SÉANCE 2 ========== */
+el(2,'<p>Environ 40 minutes. Pour chaque idée : un exercice <b>guidé</b>, puis un <b>sans aide</b>. Une bonne justification = <b>ma réponse + « car » + la règle</b>.</p>');
+title(2,'A. Reconnaître un circuit en série');
+qcm(2,'Guidé : suis les fils avec ton doigt. Combien y a-t-il de chemins ? Les lampes sont-elles en série ?',['Oui, une seule boucle','Non, plusieurs boucles'],1,'Il y a une branche au milieu : plusieurs boucles, donc pas en série.',circ({t:['P'],mid:['L'],b:['L']}));
+qcm(2,'Sans aide : dans quel schéma TOUTES les lampes sont-elles en série ?',['Schéma X','Schéma Y','Schéma Z'],2,'Seul Z n\'a qu\'une seule boucle. Un schéma sans coupure n\'est pas forcément en série : il faut compter les boucles.',circ({l:['L'],vmid:['P'],r:['L']},'Schéma X')+circ({t:['P'],mid:['L'],b:['L']},'Schéma Y')+circ({t:['L','P','L'],r:['L'],l:['L']},'Schéma Z'));
+title(2,'B. L\'ordre des éléments');
+ecrit(2,'Guidé : on échange L et M. La lampe brille-t-elle autrement ? Justifie.','<p><b>Non</b>, la lampe brille pareil, <b>car</b> dans un circuit en série l\'ordre des éléments n\'a pas d\'importance.</p>',['J\'ai répondu non','J\'ai écrit « car »','J\'ai cité la règle sur l\'ordre'],circ({t:['P'],l:['L'],r:['M']},'Avant')+circ({t:['P'],l:['M'],r:['L']},'Après'),'Complète : « … , la lampe brille … car dans un circuit en série … »');
+ecrit(2,'Sans aide : Léa place l\'interrupteur après la lampe au lieu d\'avant. Elle pense que la lampe ne s\'éteindra plus quand elle ouvrira. A-t-elle raison ?','<p><b>Non</b>, Léa a tort : la lampe s\'éteint, <b>car</b> en série l\'ordre n\'a pas d\'importance. L\'interrupteur ouvert coupe l\'unique boucle.</p>',['Léa a tort','L\'ordre n\'a pas d\'importance','Interrupteur ouvert = circuit ouvert']);
+title(2,'C. Le nombre d\'éléments');
+ecrit(2,'Guidé : quelle lampe brille le plus (piles et lampes identiques) ? Justifie.','<p>La lampe du <b>montage 1</b> brille le plus, <b>car</b> il y a moins de lampes en série : plus il y a d\'éléments, moins chacun fonctionne bien.</p>',['Montage 1','Il a moins d\'éléments','Plus il y a d\'éléments, moins chacun fonctionne bien'],circ({t:['P'],b:['L']},'Montage 1')+circ({t:['P'],b:['L','L','L']},'Montage 2'),'Compte les lampes, puis utilise « plus il y a… moins… »');
+ecrit(2,'Sans aide : dans quel montage le moteur tourne-t-il le plus vite ? Justifie.','<p>Dans le <b>montage B</b>, <b>car</b> il contient moins d\'éléments en série que le A : le moteur fonctionne mieux.</p>',['Montage B','Moins d\'éléments','Une phrase avec « car »'],circ({t:['P','Sf'],l:['R'],b:['L','M']},'Montage A')+circ({t:['P','Sf'],b:['M']},'Montage B'));
+qcm(2,'Sans aide : une lampe seule avec la pile brille « normalement ». Dans ce circuit, son éclat est…',['normal','faible','très faible','éteinte'],2,'Il y a deux autres récepteurs (moteur et résistance) avec la lampe : éclat très faible.',circ({t:['P'],l:['R'],r:['M'],b:['L']}));
+title(2,'D. La panne');
+ecrit(2,'Guidé : L2 est grillée. Que fait L1 ? Justifie.','<p>L1 <b>ne brille pas</b>, <b>car</b> L2 grillée ouvre le circuit. Dans un circuit en série, si un appareil est en panne, plus rien ne fonctionne.</p>',['L1 ne brille pas','Le circuit est ouvert','La règle sur la panne'],circ({t:['P'],b:['L','L'],n:{b:['L1','L2']}}),'Commence par : « L1 … car le circuit est … »');
+ecrit(2,'Sans aide : trois lampes en série sont éteintes. Une seule est grillée. Comment la trouver avec un fil ?','<p>Je <b>court-circuite les lampes une par une</b> (le fil relie les 2 bornes). Quand les deux autres s\'allument, la lampe court-circuitée est la grillée : le courant passe par le fil.</p><p>⚠️ Il ne faut pas <b>enlever</b> une lampe : le circuit resterait ouvert et rien ne s\'allumerait.</p>',['Je court-circuite une lampe à la fois','Je regarde si les autres s\'allument','Je n\'enlève pas la lampe']);
+title(2,'E. Le court-circuit d\'une lampe');
+ecrit(2,'Guidé : pourquoi dit-on que L2 est court-circuitée ? Que fait L1 ?','<p>L2 est court-circuitée <b>car un fil relie ses deux bornes</b> : le courant passe par le fil, L2 ne brille pas. L1 brille <b>davantage</b>, comme si elle était seule.</p>',['Un fil relie les deux bornes de L2','L2 ne brille pas','L1 brille davantage'],circ({t:['P'],b:['L'],l:['L'],short:true,n:{l:['L1'],b:['L2']}}),'Regarde les 2 bornes de L2 : qu\'est-ce qui les relie ?');
+ecrit(2,'Sans aide : on ferme l\'interrupteur. La lampe brille-t-elle ? Le moteur tourne-t-il ? Justifie.','<p>La lampe <b>ne brille pas</b>, car elle est <b>court-circuitée</b> par le fil de l\'interrupteur fermé. Le moteur <b>tourne</b>, car il reste dans une boucle fermée.</p>',['La lampe est court-circuitée','Le moteur tourne','Deux justifications avec « car »'],circ({t:['P'],r:['M'],mid:['L'],b:['So']}));
+title(2,'F. Bilan : suis-je prêt ?');
+el(2,`<div class="card">${['Je sais dessiner les symboles sans regarder','Je sais schématiser à partir d\'un dessin ou d\'une photo','Je connais les règles : ordre, nombre, panne','Je justifie avec « car » et une règle','J\'ai refait les activités et exercices du cahier','Pour vendredi : crayon à papier, gomme et règle'].map((x,i)=>`<label><input type="checkbox" class="bil" data-i="${i}"> ${x}</label>`).join('')}</div>`);
+document.querySelectorAll('.bil').forEach(c=>{const k='b'+c.dataset.i;c.checked=!!st[k];c.onchange=()=>{st[k]=c.checked;store.set(st)}});
+title(2,'🔎 Avant de relire ton cahier : les pièges');
+el(2,'<div class="card"><ul><li><b>Exercice 1 (6 circuits)</b> : les circuits en série sont <b>A et F</b> (une seule boucle). B a deux boucles.</li><li><b>Trouver la lampe grillée</b> : on la court-circuite, on ne l\'enlève pas.</li><li><b>Exercice 14</b> : sur le schéma, il faut dessiner le <b>fil qui court-circuite L1</b>, et écrire la réponse à la question c.</li><li><b>Activité III</b> : « <b>Plus</b> il y a de lampes, <b>moins</b> elles brillent ».</li></ul></div>');
+maj();
+</script></body></html>
