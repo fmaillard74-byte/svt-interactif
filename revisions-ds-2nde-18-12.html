@@ -151,6 +151,13 @@ label.chk input{width:20px;height:20px;margin-top:1px;accent-color:var(--acc)}
 .pal svg{width:100%;max-width:70px;margin:auto}
 details.mod{margin-top:10px;border:1px dashed var(--line);border-radius:10px;padding:8px 10px;font-size:.9rem}
 details.mod summary{cursor:pointer;font-weight:600;color:var(--acc)}
+
+.doc p{font-size:.93rem;margin:8px 0 0}
+.tb{width:100%;border-collapse:collapse;font-size:.88rem}.tb th,.tb td{border:1px solid var(--line);padding:6px 8px;text-align:left}.tb th{background:var(--acc2)}
+.xr{margin-bottom:10px}.xr .q{font-size:.92rem;margin-bottom:4px}.xr .src{font-size:.72rem;color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:0 6px;white-space:nowrap}
+.xr select{width:100%;font:inherit;font-size:.9rem;padding:8px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.xr select.ok,.xr .inp.ok{border-color:var(--ok);background:var(--okbg)}.xr select.ko,.xr .inp.ko{border-color:var(--ko);background:var(--kobg)}
+.xr .inp{width:100%}
 </style>
 </head>
 <body>
@@ -166,6 +173,7 @@ details.mod summary{cursor:pointer;font-weight:600;color:var(--acc)}
   <button data-t="tp">4 · TP mélanine</button>
   <button data-t="t4">5 · Respiration</button>
   <button data-t="t5">6 · Entraînement DS</button>
+  <button data-t="td">7 · Étude de documents</button>
 </nav>
 <main>
 
@@ -253,6 +261,68 @@ details.mod summary{cursor:pointer;font-weight:600;color:var(--acc)}
     <li><b>Respiration</b> : glucose + O₂ → CO₂ + H₂O + énergie ; dans les <b>mitochondries</b>.</li>
     <li><b>Photosynthèse</b> : CO₂ + H₂O + énergie lumineuse → glucides + O₂ ; dans les <b>chloroplastes</b>, seulement si éclairé.</li>
     <li><b>Hétérotrophe</b> : respire de la matière organique prélevée. <b>Autotrophe</b> : fabrique sa matière organique par photosynthèse.</li></ul></div>
+</section>
+
+<section class="panel" id="td">
+  <div class="card"><h2>Étude de documents · la phénylcétonurie</h2>
+    <p class="hint"><b>Problème :</b> la phénylcétonurie est-elle une maladie d'origine génétique due à une enzyme défectueuse ? Comment peut-on en limiter les effets ?</p>
+    <div class="msg show">Même démarche que pour l'albinisme, en 4 temps : <b>1</b> extraire les informations de chaque document · <b>2</b> bâtir un <b>plan détaillé</b> · <b>3</b> rédiger un <b>paragraphe argumenté</b> · <b>4</b> comparer avec le modèle. Chaque temps existe en version guidée, puis sans aide.</div></div>
+
+  <div class="card doc"><h2>Document 1 · la voie de la phénylalanine</h2>
+    <svg viewBox="0 0 340 200" role="img" aria-label="Voie de la phénylalanine : phénylalanine, PAH, tyrosine, mélanine, phénylpyruvate">
+      <defs><marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="var(--ink)"/></marker></defs>
+      <text x="6" y="12" style="font:600 10px system-ui;fill:var(--mut)">protéines des aliments</text>
+      <path d="M50 20 L50 44" stroke="var(--ink)" stroke-width="2" fill="none" marker-end="url(#ah)"/>
+      <rect x="6" y="48" width="88" height="40" rx="10" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/><text x="50" y="68" text-anchor="middle" dominant-baseline="central" style="font:700 12px system-ui;fill:var(--ink)">Phénylalanine</text>
+      <path d="M96 68 L148 68" stroke="var(--ink)" stroke-width="2" fill="none" marker-end="url(#ah)"/>
+      <rect x="100" y="34" width="44" height="22" rx="6" style="fill:var(--acc2);stroke:var(--acc);stroke-width:1.6"/><text x="122" y="45" text-anchor="middle" dominant-baseline="central" style="font:700 11px system-ui;fill:var(--ink)">PAH</text>
+      <text x="122" y="84" text-anchor="middle" style="font:600 9px system-ui;fill:var(--mut)">(foie)</text>
+      <rect x="152" y="48" width="80" height="40" rx="10" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/><text x="192" y="68" text-anchor="middle" dominant-baseline="central" style="font:700 12px system-ui;fill:var(--ink)">Tyrosine</text>
+      <path d="M234 68 L262 68" stroke="var(--ink)" stroke-width="2" fill="none" stroke-dasharray="4 3" marker-end="url(#ah)"/>
+      <rect x="266" y="48" width="70" height="40" rx="10" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/><text x="301" y="68" text-anchor="middle" dominant-baseline="central" style="font:700 12px system-ui;fill:var(--ink)">Mélanine</text>
+      <text x="248" y="104" text-anchor="middle" style="font:600 9px system-ui;fill:var(--mut)">autres voies (dont mélanine, dans la peau)</text>
+      <path d="M50 90 L50 140" stroke="var(--ko)" stroke-width="2" fill="none" stroke-dasharray="5 4" marker-end="url(#ah)"/>
+      <text x="58" y="120" style="font:600 10px system-ui;fill:var(--ko)">si la PAH est inactive</text>
+      <rect x="6" y="144" width="110" height="40" rx="10" style="fill:var(--kobg);stroke:var(--ko);stroke-width:2"/><text x="61" y="164" text-anchor="middle" dominant-baseline="central" style="font:700 12px system-ui;fill:var(--ink)">Phénylpyruvate</text>
+      <path d="M118 164 L168 164" stroke="var(--ko)" stroke-width="2" fill="none" marker-end="url(#ah)"/><text x="172" y="168" style="font:600 11px system-ui;fill:var(--ink)">éliminé dans les urines</text>
+    </svg>
+    <p>La phénylalanine est un acide aminé apporté par les protéines des aliments. Dans les cellules du foie, l'enzyme <b>phénylalanine hydroxylase (PAH)</b> la transforme en <b>tyrosine</b>, qui sert ensuite à d'autres voies métaboliques, par exemple la synthèse de mélanine. Quand la PAH ne fonctionne pas, une partie de la phénylalanine est transformée en <b>phénylpyruvate</b>, éliminé dans les urines : d'où le nom de <i>phénylcétonurie</i>.</p></div>
+
+  <div class="card doc"><h2>Document 2 · mesures chez un individu sain et chez un patient non traité</h2>
+    <table class="tb"><thead><tr><th></th><th>Individu sain</th><th>Patient non traité</th></tr></thead><tbody>
+      <tr><td>Activité de la PAH dans le foie</td><td>100 %</td><td>moins de 5 %</td></tr>
+      <tr><td>Phénylalanine dans le sang (µmol/L)</td><td>≈ 60</td><td>≈ 1 500</td></tr>
+      <tr><td>Tyrosine dans le sang (µmol/L)</td><td>≈ 60</td><td>≈ 30</td></tr>
+      <tr><td>Phénylpyruvate dans les urines</td><td>absent</td><td>présent</td></tr></tbody></table>
+    <p class="hint" style="margin-top:6px">Valeurs moyennes simplifiées, à but pédagogique.</p></div>
+
+  <div class="card doc"><h2>Document 3 · une famille étudiée</h2>
+    <svg viewBox="0 0 340 200" role="img" aria-label="Arbre généalogique : père et mère sains, fille malade">
+      <rect x="62" y="22" width="36" height="36" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>
+      <circle cx="260" cy="40" r="18" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>
+      <path d="M98 40 H242 M170 40 V128" stroke="var(--ink)" stroke-width="2" fill="none"/>
+      <circle cx="170" cy="150" r="18" style="fill:var(--ko);stroke:var(--ink);stroke-width:2"/>
+      <text x="80" y="76" text-anchor="middle" style="font:700 11px system-ui;fill:var(--ink)">Père (sain)</text><text x="80" y="91" text-anchor="middle" style="font:600 11px system-ui;fill:var(--mut)">PAH+ // PAH-</text>
+      <text x="260" y="76" text-anchor="middle" style="font:700 11px system-ui;fill:var(--ink)">Mère (saine)</text><text x="260" y="91" text-anchor="middle" style="font:600 11px system-ui;fill:var(--mut)">PAH+ // PAH-</text>
+      <text x="170" y="186" text-anchor="middle" style="font:700 11px system-ui;fill:var(--ink)">Fille (malade) · PAH- // PAH-</text>
+    </svg>
+    <p>Le gène <b>PAH</b>, situé sur le chromosome 12, code la phénylalanine hydroxylase. On en connaît plus de 1 000 versions (allèles). Certains codent une enzyme fonctionnelle (<b>PAH+</b>), d'autres une enzyme non fonctionnelle (<b>PAH-</b>), à cause d'une modification de la séquence de nucléotides. Le séquençage du gène chez les trois membres de cette famille donne les résultats du schéma ci-dessus ; seule la fille est atteinte de phénylcétonurie.</p></div>
+
+  <div class="card doc"><h2>Document 4 · dépistage et traitement</h2>
+    <p>En France, quelques gouttes de sang sont prélevées au talon de chaque nouveau-né, vers le 3<sup>e</sup> jour, pour mesurer la phénylalanine. Si la maladie est dépistée, un <b>régime pauvre en phénylalanine</b> (peu de viande, poisson, œufs, produits laitiers, complétés par des aliments spéciaux) est mis en place dès les premières semaines. Sous régime, la phénylalanine reste proche des valeurs normales et le développement est normal.</p>
+    <p>Sans traitement, l'excès de phénylalanine est <b>toxique pour le cerveau en développement</b> et provoque une déficience intellectuelle. De nombreux patients ont aussi la peau et les cheveux plus clairs que le reste de leur famille. Le régime ne modifie pas le gène : il doit être suivi longtemps.</p></div>
+
+  <div id="exG"></div>
+  <div id="exF"></div>
+  <div id="plG"></div>
+  <div id="plF"></div>
+  <div id="paG"></div>
+  <div id="paF"></div>
+  <div class="card"><h2>À retenir : la méthode</h2><ul class="key">
+    <li><b>Extraire</b> : pour chaque document, noter l'information utile et sa source (doc 1, doc 2…).</li>
+    <li><b>Un argument</b> = information du document + notion du cours + petite conclusion (« donc… »).</li>
+    <li>Toujours enchaîner : <b>gène → enzyme → réaction → conséquence</b>, comme pour la tyrosinase.</li>
+    <li>Finir par une <b>conclusion</b> qui répond au problème posé.</li></ul></div>
 </section>
 
 <section class="panel" id="tp">
@@ -598,10 +668,10 @@ const PLAN=[
  {d:"2026-12-14",lab:"Lundi 14/12 · J-4",t:"Expression différenciée des gènes",tabs:[["t2","Ouvrir l'onglet Gènes"]],min:40,tasks:["Démo : mêmes gènes, expression différente","Texte à trous « spécialisation des cellules », guidé puis sans aide","Vrai/Faux (onglet Entraînement) : viser 80 %"]},
  {d:"2026-12-15",lab:"Mardi 15/12 · J-3",t:"Enzymes, voies métaboliques, métabolisme",tabs:[["t3","Ouvrir l'onglet Enzymes"]],min:40,tasks:["Simulateur : bloquer une enzyme, prédire avant de regarder","Texte à trous enzymes / voies / métabolisme, guidé puis sans aide","Lexique express : 10 mots récités sans regarder"]},
  {d:"2026-12-16",lab:"Mercredi 16/12 · J-2",t:"TP4 : mélanine et tyrosinase",tabs:[["tp","Ouvrir l'onglet TP mélanine"]],min:60,tasks:["Activité 1 : bilan du Genially (guidé puis sans aide)","Activité 2 : concevoir l'expérience, justifier les témoins, interpréter","Activité 3 : trouver la mutation, écrire les génotypes"]},
- {d:"2026-12-17",lab:"Jeudi 17/12 · J-1",t:"Respiration, photosynthèse, puis entraînement DS",tabs:[["t4","Respiration"],["t5","Entraînement DS"]],min:70,tasks:["Légender la cellule de feuille, tri autotrophe / hétérotrophe","Quiz complet puis Vrai/Faux (refaire les erreurs)","Rédaction sans aide : conclusion du TP4 (au moins 10 lignes)"]},
+ {d:"2026-12-17",lab:"Jeudi 17/12 · J-1",t:"Respiration, photosynthèse, puis entraînement DS",tabs:[["t4","Respiration"],["t5","Entraînement DS"],["td","Étude de documents"]],min:90,tasks:["Légender la cellule de feuille, tri autotrophe / hétérotrophe","Quiz complet puis Vrai/Faux (refaire les erreurs)","Rédaction sans aide : conclusion du TP4 (au moins 10 lignes)","Étude de documents (phénylcétonurie) : fiche, plan détaillé, paragraphe argumenté"]},
  {d:"2026-12-18",lab:"Vendredi 18/12 · jour du DS",t:"10 minutes de relecture, pas plus",tabs:[],min:10,tasks:["Relire les « À retenir » de chaque onglet","Réciter le lexique express"]}
 ];
-const SKILLS=["Légender de mémoire le schéma chromosome → gène → ADN → nucléotide","Compléter le brin complémentaire d'un fragment d'ADN (A–T, C–G)","Expliquer l'expression différenciée des gènes dans deux cellules spécialisées","Définir enzyme, substrat, produit, voie métabolique, métabolisme","Concevoir et justifier un protocole avec témoins (TP4)","Interpréter les tubes : présence de A, activité de la tyrosinase","Écrire les génotypes Tyr+ / Tyr- (homozygote, hétérozygote)","Relier gène, enzyme, réaction et caractère (albinisme)","Distinguer respiration et photosynthèse (lieu, équation, échanges)","Distinguer autotrophe et hétérotrophe","Rédiger une conclusion de 10 lignes qui reprend tous les éléments du TP"];
+const SKILLS=["Légender de mémoire le schéma chromosome → gène → ADN → nucléotide","Compléter le brin complémentaire d'un fragment d'ADN (A–T, C–G)","Expliquer l'expression différenciée des gènes dans deux cellules spécialisées","Définir enzyme, substrat, produit, voie métabolique, métabolisme","Concevoir et justifier un protocole avec témoins (TP4)","Interpréter les tubes : présence de A, activité de la tyrosinase","Écrire les génotypes Tyr+ / Tyr- (homozygote, hétérozygote)","Relier gène, enzyme, réaction et caractère (albinisme)","Distinguer respiration et photosynthèse (lieu, équation, échanges)","Distinguer autotrophe et hétérotrophe","Rédiger une conclusion de 10 lignes qui reprend tous les éléments du TP","Extraire des documents, bâtir un plan détaillé et rédiger un paragraphe argumenté"];
 const LEX=[["Chromosome","Structure du noyau constituée d'une seule molécule d'ADN très enroulée."],["Caryotype","Ensemble des chromosomes d'une cellule."],["ADN","Acide désoxyribonucléique : deux brins complémentaires de nucléotides en double hélice."],["Nucléotide","Groupement phosphate + désoxyribose + une base azotée (A, T, C ou G)."],["Gène","Fragment (séquence) de la molécule d'ADN dont l'information permet de fabriquer une molécule."],["Expression d'un gène","Utilisation de l'information du gène : elle conduit à la synthèse d'une molécule (protéine, enzyme…)."],["Expression différenciée","Chaque cellule spécialisée n'exprime qu'une partie de ses gènes, pas les mêmes d'une cellule à l'autre."],["Enzyme","Protéine qui favorise ou accélère une réaction biochimique ; elle n'est pas transformée."],["Substrat / produit","Le substrat est la molécule transformée ; le produit est la molécule obtenue."],["Voie métabolique","Succession de réactions biochimiques, chacune catalysée par une enzyme (A → B → C → D)."],["Voies interconnectées","Voies qui ont une molécule en commun (substrat, intermédiaire ou produit final)."],["Métabolisme","Ensemble de toutes les voies métaboliques qui se déroulent dans une cellule."],["Mutation","Modification de la séquence de nucléotides d'un gène."],["Allèle","Version d'un gène. Tyr+ : tyrosinase fonctionnelle. Tyr- : tyrosinase défectueuse."],["Homozygote / hétérozygote","Homozygote : deux allèles identiques. Hétérozygote : deux allèles différents."],["Tyrosinase","Enzyme qui transforme la tyrosine en molécule A, première étape vers la mélanine."],["Mélanine","Pigment de la peau, fabriqué dans le mélanosome des mélanocytes."],["Respiration","Glucose + O₂ → CO₂ + H₂O + énergie ; dans les mitochondries."],["Photosynthèse","CO₂ + H₂O + énergie lumineuse → glucides + O₂ ; dans les chloroplastes, si la cellule est éclairée."],["Autotrophe / hétérotrophe","Autotrophe : fabrique sa matière organique à partir de matière minérale (photosynthèse). Hétérotrophe : respire une matière organique prélevée."]];
 (function(){
   const done=store.get("ds_done",{}),sk=store.get("ds_skill",{});
@@ -899,6 +969,84 @@ makeWrite($("#wr2"),{step:"Rédaction · sans aide",title:"Expliquer « expressi
   ["Ce ne sont pas les mêmes gènes qui s'expriment d'une cellule à l'autre",p=>/(pas les memes|different|selon la cellule|d une cellule a une autre|chaque type)/.test(p)],
   ["Un gène exprimé fabrique une molécule : organites et fonction différents (spécialisation)",p=>/(molecule|proteine|enzyme)/.test(p)&&/(fonction|organite|specialis|chloroplaste|amyloplaste)/.test(p)]],
  model:"Toutes les cellules d'une plante possèdent exactement le même patrimoine génétique, donc les mêmes gènes. Mais dans chaque cellule, certains gènes sont actifs, c'est-à-dire exprimés, et d'autres restent inactifs. Ce ne sont pas les mêmes gènes qui sont exprimés dans la cellule de feuille et dans la cellule de racine : elles fabriquent donc des molécules différentes, qui permettent de construire des organites différents (chloroplastes dans la feuille, amyloplastes dans la racine) et expliquent leurs fonctions différentes."});
+
+</script>
+<script>
+"use strict";
+/* ============ ÉTUDE DE DOCUMENTS : phénylcétonurie ============ */
+const docRef=(p,n)=>new RegExp('doc\\w*\\.?\\s*(\\d\\s*(et|,|-|/|\\+)\\s*)*'+n+'\\b').test(p);
+function makeExtract(root,rows,guided){
+  const c=mk("div","card",`<span class="step${guided?"":" free"}">${guided?"Étape 1 · guidé":"Étape 1 bis · sans aide"}</span><h2>Extraire les informations</h2><p class="hint">${guided?"Pour chaque ligne, choisis l'information qui figure dans les documents.":"Même fiche, sans propositions : réponds en quelques mots (le sens compte, pas l'orthographe exacte)."}</p><div class="xt"></div><div class="msg"></div>`);
+  const L=$(".xt",c),ctrls=[];
+  rows.forEach((r,i)=>{const d=mk("div","xr",`<div class="q">${i+1}. ${r.q} <span class="src">${r.doc}</span></div>`);let el;
+    if(guided){el=mk("select");el.innerHTML='<option value="">— choisir —</option>'+shuffle(r.opts).map(o=>`<option>${o}</option>`).join("")}
+    else{el=mk("input","inp");el.type="text";el.autocomplete="off";el.spellcheck=false}
+    el.oninput=el.onchange=()=>el.classList.remove("ok","ko");d.appendChild(el);L.appendChild(d);ctrls.push(el)});
+  root.appendChild(c);
+  const good=(r,v)=>guided?v===r.opts[0]:r.t(plain(v));
+  btnRow(c,[["Vérifier",0,()=>{let n=0;rows.forEach((r,i)=>{const e=ctrls[i],g=!!e.value&&good(r,e.value);if(g)n++;e.classList.remove("ok","ko");e.classList.add(g?"ok":"ko")});
+      showMsg($(".msg",c),`${n} / ${rows.length} informations correctes.`+(n===rows.length?" Fiche parfaite : tu peux construire ton plan.":" Retourne chercher dans le document indiqué."),n===rows.length?"good":"bad")}],
+    ["Solution",1,()=>{rows.forEach((r,i)=>{ctrls[i].value=guided?r.opts[0]:r.sol;ctrls[i].classList.remove("ko");ctrls[i].classList.add("ok")})}],
+    ["Effacer",1,()=>{ctrls.forEach(e=>{e.value="";e.classList.remove("ok","ko")});$(".msg",c).className="msg"}]]);
+}
+const XROWS=[
+ {q:"Quelle enzyme transforme la phénylalanine ?",doc:"doc 1",opts:["la phénylalanine hydroxylase (PAH)","la tyrosinase","l'amylase","la lactase"],t:p=>/(hydroxylase|pah)/.test(p),sol:"la phénylalanine hydroxylase (PAH)"},
+ {q:"Quel est le substrat et quel est le produit de cette réaction ?",doc:"doc 1",opts:["substrat : phénylalanine · produit : tyrosine","substrat : tyrosine · produit : phénylalanine","substrat : phénylalanine · produit : mélanine","substrat : PAH · produit : tyrosine"],t:p=>/phenylalanine.*tyrosine/.test(p),sol:"substrat : phénylalanine ; produit : tyrosine"},
+ {q:"Dans quelles cellules cette enzyme agit-elle ?",doc:"doc 1",opts:["les cellules du foie","les cellules de peau","les cellules de l'estomac","les neurones"],t:p=>/foie/.test(p),sol:"les cellules du foie"},
+ {q:"Que devient la phénylalanine chez le patient non traité ?",doc:"doc 1 et 2",opts:["elle s'accumule dans le sang et du phénylpyruvate apparaît dans les urines","elle disparaît complètement du sang","elle est entièrement transformée en mélanine","elle est stockée sans conséquence"],t:p=>/(accumul|eleve|augment|phenylpyruvate|plus de)/.test(p),sol:"elle s'accumule (≈ 1 500 contre 60 µmol/L) et du phénylpyruvate apparaît dans les urines"},
+ {q:"Quelle est l'activité de la PAH dans le foie du patient ?",doc:"doc 2",opts:["très faible (moins de 5 % de la normale)","normale","doublée","impossible à mesurer"],t:p=>/(faible|quasi|presque|nulle|inferieur|< ?5|reduit|basse|5 ?%)/.test(p),sol:"très faible (< 5 %)"},
+ {q:"Quels sont les génotypes des parents et de l'enfant malade ?",doc:"doc 3",opts:["parents PAH+/PAH- (hétérozygotes) ; enfant PAH-/PAH- (homozygote)","parents PAH-/PAH- ; enfant PAH+/PAH+","parents PAH+/PAH+ ; enfant PAH-/PAH-","tous PAH+/PAH-"],t:p=>/heterozygote/.test(p)&&/homozygote/.test(p),sol:"parents hétérozygotes PAH+/PAH- ; enfant homozygote PAH-/PAH-"},
+ {q:"Pourquoi les parents ne sont-ils pas malades ?",doc:"doc 3 + cours",opts:["leur allèle PAH+ fournit assez d'enzyme fonctionnelle","ils n'ont pas le gène PAH","leur ADN est différent dans chaque cellule","ils sont plus âgés"],t:p=>/(pah ?\+|allele (normal|fonctionnel)|fonctionnel|suffi|compense|assez)/.test(p),sol:"leur allèle normal PAH+ fournit assez d'enzyme fonctionnelle"},
+ {q:"Pourquoi un régime pauvre en phénylalanine protège-t-il le cerveau ?",doc:"doc 4",opts:["il limite l'apport de substrat, donc l'accumulation de phénylalanine toxique","il répare le gène PAH","il remplace l'enzyme dans le foie","il supprime la tyrosine"],t:p=>/(apport|substrat|moins de phenylalanine|accumul|limite|reduit|diminue)/.test(p),sol:"il limite l'apport de substrat, donc l'accumulation de phénylalanine toxique"},
+ {q:"Le régime guérit-il l'anomalie génétique ?",doc:"doc 4 + cours",opts:["non : il limite les effets, mais le gène reste muté","oui : il corrige l'allèle","oui : il fabrique l'enzyme manquante","non : il est inutile"],t:p=>/(non|pas).*(gene|allele|mute|guer|corrig)|limite|effets/.test(p),sol:"non : il limite les effets, mais le gène reste muté"},
+ {q:"Pourquoi les patients ont-ils souvent la peau et les cheveux plus clairs ?",doc:"doc 4 + cours",opts:["moins de tyrosine disponible, donc moins de mélanine (voies interconnectées)","ils n'ont pas de mélanocytes","ils ont une tyrosinase défectueuse","ils vivent à l'ombre"],t:p=>/(tyrosine|melanine)/.test(p),sol:"moins de tyrosine disponible, donc moins de mélanine (voies interconnectées)"}
+];
+makeExtract($("#exG"),XROWS,true);
+makeExtract($("#exF"),XROWS,false);
+makeOrder($("#plG"),{step:"Étape 2 · guidé",title:"Construire le plan détaillé",hint:"Un bon plan répond au problème en 3 temps : introduction, arguments appuyés sur les documents, conclusion. Remets les 7 parties dans l'ordre.",
+ items:["Introduction : maladie génétique du métabolisme ; problème posé (origine génétique ? enzyme défectueuse ? comment limiter les effets ?)",
+  "Argument 1 (docs 1 et 2) : la PAH transforme la phénylalanine en tyrosine ; chez le patient, activité très faible, phénylalanine accumulée, tyrosine plus basse : la réaction est bloquée",
+  "Argument 2 (doc 3) : gène PAH ; enfant PAH-/PAH-, parents PAH+/PAH- en bonne santé : l'anomalie est héréditaire et vient du gène",
+  "Argument 3 (doc 3 + cours) : allèle muté → séquence de nucléotides modifiée → enzyme défectueuse → voie bloquée ; un seul allèle PAH+ suffit aux parents",
+  "Argument 4 (doc 4 + cours) : conséquences : excès de phénylalanine toxique pour le cerveau ; moins de tyrosine, donc moins de mélanine (voies interconnectées)",
+  "Argument 5 (doc 4) : dépistage à la naissance et régime pauvre en phénylalanine : moins de substrat, donc pas d'accumulation",
+  "Conclusion : maladie génétique due à une PAH défectueuse ; le traitement limite les effets sans corriger le gène"],
+ why:"Fil conducteur : la voie → la preuve génétique → le lien gène/enzyme → les conséquences → le traitement."});
+makeWrite($("#plF"),{step:"Étape 2 bis · sans aide",title:"Écris ton plan détaillé",min:50,h:200,
+ prompt:"Sans aide : écris ton plan (parties et arguments), en précisant pour chaque argument le ou les documents utilisés et la connaissance du cours à mobiliser.",
+ hints:["Introduction : contexte + problème.","Un argument = une information d'un document + une notion du cours.","Conclusion : réponse directe au problème."],
+ crit:[["Une introduction qui pose le problème",p=>/(introduction|probleme|intro)/.test(p)],
+  ["Le document 1 est exploité (voie, enzyme PAH)",p=>docRef(p,1)],
+  ["Le document 2 est exploité (mesures patient / sain)",p=>docRef(p,2)],
+  ["Le document 3 est exploité (gène PAH, génotypes)",p=>docRef(p,3)],
+  ["Le document 4 est exploité (dépistage, régime)",p=>docRef(p,4)],
+  ["Les notions du cours sont mobilisées (gène/allèle, enzyme, mutation, substrat)",p=>/(gene|allele)/.test(p)&&/enzyme/.test(p)&&/(mutation|substrat|nucleotide)/.test(p)],
+  ["Une conclusion annoncée",p=>/conclusion/.test(p)]],
+ model:"Introduction : la phénylcétonurie, maladie du métabolisme ; est-elle génétique, due à une enzyme défectueuse, et comment limiter ses effets ? — Argument 1 (docs 1 et 2) : la PAH transforme la phénylalanine en tyrosine ; chez le patient elle est très peu active, la phénylalanine s'accumule, la tyrosine baisse. — Argument 2 (doc 3) : gène PAH, enfant PAH-/PAH-, parents PAH+/PAH- sains : anomalie héréditaire. — Argument 3 (doc 3 + cours) : mutation → séquence modifiée → enzyme défectueuse ; un allèle PAH+ suffit. — Argument 4 (doc 4 + cours) : excès de phénylalanine toxique pour le cerveau ; moins de tyrosine donc moins de mélanine. — Argument 5 (doc 4) : dépistage et régime pauvre en phénylalanine. — Conclusion : maladie génétique due à une enzyme défectueuse ; le traitement limite les effets sans corriger le gène."});
+const PARA=[
+ "La phénylcétonurie est une maladie du métabolisme : on cherche à montrer qu'elle est d'origine génétique et due à une enzyme défectueuse.",
+ "D'après le document 1, l'enzyme phénylalanine hydroxylase (PAH) transforme, dans le foie, la phénylalanine en tyrosine ; or le document 2 montre que, chez le patient, l'activité de la PAH est très faible, que la phénylalanine s'accumule dans le sang (environ 1 500 contre 60 µmol/L) et que la tyrosine est moins abondante : la réaction est donc bloquée.",
+ "Le document 3 indique que la fille malade possède deux allèles mutés PAH-, alors que ses parents, en bonne santé, sont hétérozygotes PAH+/PAH- : l'anomalie est donc héréditaire et son origine se situe dans le gène PAH.",
+ "En effet, une mutation modifie la séquence de nucléotides du gène : l'enzyme fabriquée n'est plus fonctionnelle, alors qu'un seul allèle PAH+ suffit à fournir assez d'enzyme fonctionnelle aux parents.",
+ "Les conséquences s'expliquent par le blocage de la voie : l'excès de phénylalanine est toxique pour le cerveau en développement, et le manque de tyrosine, substrat d'une autre voie, réduit la production de mélanine, ce qui explique la peau et les cheveux plus clairs.",
+ "Le document 4 montre qu'un dépistage à la naissance, suivi d'un régime pauvre en phénylalanine, limite l'apport de substrat et évite son accumulation : le développement reste normal.",
+ "Ce traitement ne corrige pas le gène : il limite seulement les effets de l'enzyme défectueuse.",
+ "Ainsi, la phénylcétonurie est bien une maladie génétique due à une enzyme défectueuse, la PAH, qui ne permet plus de transformer la phénylalanine en tyrosine."
+];
+makeOrder($("#paG"),{step:"Étape 3 · guidé",title:"Assembler le paragraphe argumenté",hint:"Chaque phrase = information du document + notion du cours + conclusion partielle. Remets les 8 phrases dans l'ordre.",items:PARA,why:"Ordre attendu : problème → doc 1-2 → doc 3 → lien gène/enzyme → conséquences → doc 4 → limite du traitement → conclusion."});
+makeWrite($("#paF"),{step:"Étape 3 bis · sans aide",title:"Rédige le paragraphe argumenté",min:120,h:300,
+ prompt:"À partir de ta fiche et de ton plan, rédige un paragraphe argumenté (au moins 10 lignes) qui répond au problème : « La phénylcétonurie est-elle une maladie d'origine génétique due à une enzyme défectueuse ? Comment limiter ses effets ? »",
+ hints:["Cite les documents (« d'après le document 2… »).","Utilise des connecteurs : or, donc, en effet, ainsi, car.","Relie toujours : gène → enzyme → réaction → conséquence.","Termine en répondant explicitement au problème."],
+ crit:[["Le problème est posé (maladie, origine génétique)",p=>/(phenylcetonurie|maladie)/.test(p)&&/genetique/.test(p)],
+  ["Doc 1 : la PAH transforme la phénylalanine en tyrosine",p=>/(phenylalanine hydroxylase|pah)/.test(p)&&/(transforme|transformation|catalys|convertit)/.test(p)&&/tyrosine/.test(p)],
+  ["Doc 2 : phénylalanine accumulée, tyrosine plus faible, activité de la PAH très faible",p=>/(accumul|eleve|augment|forte)/.test(p)&&/phenylalanine/.test(p)&&/(faible|basse|diminu|reduit)/.test(p)],
+  ["Doc 3 : parents hétérozygotes, enfant homozygote (deux allèles mutés)",p=>/heterozygote/.test(p)&&/(homozygote|deux allele)/.test(p)],
+  ["Lien gène → enzyme : mutation, séquence de nucléotides, enzyme défectueuse",p=>/(mutation|modification|sequence|nucleotide)/.test(p)&&/(enzyme|proteine)/.test(p)&&/(defectueu|non fonctionnel|ne fonctionne pas|inactive)/.test(p)],
+  ["Conséquences : toxicité pour le cerveau et/ou manque de mélanine",p=>/(cerveau|neuro|intellectuel|toxique)/.test(p)||/melanine/.test(p)],
+  ["Doc 4 : dépistage et régime pauvre en phénylalanine (moins de substrat)",p=>/(regime|depistage)/.test(p)&&/(phenylalanine|substrat)/.test(p)],
+  ["Connecteurs logiques (or, donc, ainsi, en effet, car)",p=>/(\bdonc\b|\bcar\b|\bor\b|ainsi|par consequent|en effet|parce que)/.test(p)],
+  ["Conclusion qui répond au problème (génétique + enzyme défectueuse)",p=>/(donc|ainsi|en conclusion|on peut conclure)/.test(p)&&/genetique/.test(p)&&/enzyme/.test(p)]],
+ model:PARA.join(" ")});
 
 </script>
 </body>
